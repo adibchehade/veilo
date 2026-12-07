@@ -107,8 +107,8 @@ func runScriptConfig(t *testing.T, script, path string, defaults bool, mode stri
 	}
 	for name, value := range map[string]string{
 		"path": path, "username": username, "password": password,
-		"default": fmt.Sprint(defaults), "port": "54321", "alreef": settingsCLIMock,
-		"writes": "", "path-writes": "", "restarts": "", "lifecycle": "", "alreef.service": "test unit",
+		"default": fmt.Sprint(defaults), "port": "54321", "veilo": settingsCLIMock,
+		"writes": "", "path-writes": "", "restarts": "", "lifecycle": "", "veilo.service": "test unit",
 	} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(value), 0o700); err != nil {
 			t.Fatal(err)
@@ -154,9 +154,9 @@ fail2ban_mode=install
 		}
 	}
 	if continueSetup {
-		parent := "update_alreef"
+		parent := "update_veilo"
 		if script == "install.sh" {
-			parent = "install_alreef"
+			parent = "install_veilo"
 		}
 		body := scriptFunction(t, script, parent)
 		startCall := function
@@ -175,12 +175,12 @@ fail2ban_mode=install
 	cmd := exec.Command(bash, "-c", driver)
 	cmd.Dir = dir
 	for _, value := range os.Environ() {
-		if !strings.HasPrefix(value, "ALREEF_") && !strings.HasPrefix(value, "TEST_") {
+		if !strings.HasPrefix(value, "VEILO_") && !strings.HasPrefix(value, "TEST_") {
 			cmd.Env = append(cmd.Env, value)
 		}
 	}
 	cmd.Env = append(cmd.Env, "TEST_SETTINGS_DIR="+dir, "TEST_READ_MODE="+mode,
-		"ALREEF_DB_TYPE=sqlite", "ALREEF_PANEL_PORT=41234")
+		"VEILO_DB_TYPE=sqlite", "VEILO_PANEL_PORT=41234")
 	out, err := cmd.CombinedOutput()
 	return dir, string(out), err
 }
@@ -236,7 +236,7 @@ func TestScriptConfigPreservesCustomBasePaths(t *testing.T) {
 					}
 					wantRestarts := ""
 					if initialize && script == "update.sh" {
-						wantRestarts = "restart alreef\n"
+						wantRestarts = "restart veilo\n"
 					}
 					if actual := readScriptState(t, dir, "restarts"); actual != wantRestarts {
 						t.Errorf("path-related restarts = %q, want %q", actual, wantRestarts)
@@ -291,9 +291,9 @@ func TestScriptConfigReadFailureKeepsServiceSetup(t *testing.T) {
 			if err != nil || !strings.Contains(out, "Unable to read webBasePath") {
 				t.Errorf("service setup should continue after the settings warning: %v\n%s", err, out)
 			}
-			wantLifecycle, wantServices := "migrate\nfail2ban\nunit\n", "daemon-reload\nenable alreef\nstart alreef\n"
+			wantLifecycle, wantServices := "migrate\nfail2ban\nunit\n", "daemon-reload\nenable veilo\nstart veilo\n"
 			if script == "install.sh" {
-				wantServices = "daemon-reload\nenable alreef\nrestart alreef\n"
+				wantServices = "daemon-reload\nenable veilo\nrestart veilo\n"
 			}
 			for name, want := range map[string]string{
 				"path": "/a/", "username": "admin", "password": "admin", "writes": "",
@@ -316,7 +316,7 @@ func TestInstallerSSLFailureKeepsServiceSetup(t *testing.T) {
 		t.Fatalf("SSL setup was not attempted: %v\n%s", err, out)
 	}
 	for name, want := range map[string]string{
-		"lifecycle": "ssl\nmigrate\nfail2ban\nunit\n", "restarts": "daemon-reload\nenable alreef\nrestart alreef\n",
+		"lifecycle": "ssl\nmigrate\nfail2ban\nunit\n", "restarts": "daemon-reload\nenable veilo\nrestart veilo\n",
 	} {
 		if actual := readScriptState(t, dir, name); actual != want {
 			t.Errorf("%s after a failed certificate = %q, want %q: the panel must still be installed and started", name, actual, want)
@@ -348,12 +348,12 @@ func TestUpdateMigrationFailureKeepsServiceUnitForRetry(t *testing.T) {
 	for _, distro := range []struct {
 		name, unit, stopped, started string
 	}{
-		{"ubuntu", "systemd/alreef.service", "systemctl stop alreef\nsystemctl disable alreef\n", "systemctl daemon-reload\nsystemctl enable alreef\nsystemctl start alreef\n"},
-		{"alpine", "init.d/alreef", "rc-service alreef stop\nrc-update del alreef\n", "rc-update add alreef\nrc-service alreef start\n"},
+		{"ubuntu", "systemd/veilo.service", "systemctl stop veilo\nsystemctl disable veilo\n", "systemctl daemon-reload\nsystemctl enable veilo\nsystemctl start veilo\n"},
+		{"alpine", "init.d/veilo", "rc-service veilo stop\nrc-update del veilo\n", "rc-update add veilo\nrc-service veilo start\n"},
 	} {
 		t.Run(distro.name, func(t *testing.T) {
 			dir := t.TempDir()
-			for _, folder := range []string{"alreef", "systemd", "init.d", "release/alreef", "bin"} {
+			for _, folder := range []string{"veilo", "systemd", "init.d", "release/veilo", "bin"} {
 				if err := os.MkdirAll(filepath.Join(dir, folder), 0o700); err != nil {
 					t.Fatal(err)
 				}
@@ -367,18 +367,18 @@ else
 fi
 `
 			for name, value := range map[string]string{
-				distro.unit: "old unit\n", "alreef/alreef": binary, "release/alreef/alreef": binary,
-				"release/alreef/alreef.sh": "#!/bin/bash\n", "release/alreef/alreef.service": "new unit\n",
+				distro.unit: "old unit\n", "veilo/veilo": binary, "release/veilo/veilo": binary,
+				"release/veilo/veilo.sh": "#!/bin/bash\n", "release/veilo/veilo.service": "new unit\n",
 			} {
 				if err := os.WriteFile(filepath.Join(dir, name), []byte(value), 0o700); err != nil {
 					t.Fatal(err)
 				}
 			}
 			driver := `red= green= yellow= blue= plain=
-xui_folder="$TEST_ROOT/alreef"
+xui_folder="$TEST_ROOT/veilo"
 xui_service="$TEST_ROOT/systemd"
 release="$TEST_DISTRO"
-ALREEF_UPDATE_TAG=test
+VEILO_UPDATE_TAG=test
 curl_bin=fake_curl
 load_xui_env() { :; }
 setup_fail2ban() { :; }
@@ -393,18 +393,18 @@ rc-update() { printf 'rc-update %s\n' "$*" >> "$TEST_ROOT/events"; }
 fake_curl() {
     case "$*" in
         *.sha256) printf 404 ;;
-        */alreef.rc) printf 'new unit\n' > "$2" ;;
-        *) tar -czf "$2" -C "$TEST_ROOT/release" alreef ;;
+        */veilo.rc) printf 'new unit\n' > "$2" ;;
+        *) tar -czf "$2" -C "$TEST_ROOT/release" veilo ;;
     esac
 }
 `
 			driver += scriptFunction(t, "update.sh", "_fail") + scriptFunction(t, "update.sh", "_install_xui_service_unit")
 			driver += strings.NewReplacer(
-				"/etc/init.d/alreef", "$TEST_ROOT/init.d/alreef",
-				"/usr/bin/alreef", "$TEST_ROOT/bin/alreef",
-				"/var/log/alreef", "$TEST_ROOT/log",
-			).Replace(scriptFunction(t, "update.sh", "update_alreef"))
-			driver += "update_alreef\n"
+				"/etc/init.d/veilo", "$TEST_ROOT/init.d/veilo",
+				"/usr/bin/veilo", "$TEST_ROOT/bin/veilo",
+				"/var/log/veilo", "$TEST_ROOT/log",
+			).Replace(scriptFunction(t, "update.sh", "update_veilo"))
+			driver += "update_veilo\n"
 
 			run := func(failMigration string) (string, error) {
 				t.Helper()

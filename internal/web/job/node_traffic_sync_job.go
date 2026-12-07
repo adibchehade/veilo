@@ -10,14 +10,14 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/snapshotdiag"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/websocket"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/snapshotdiag"
+	"github.com/adibchehade/veilo/v3/internal/web/websocket"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 const (

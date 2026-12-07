@@ -51,17 +51,17 @@ func TestGetPortOverride(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			if tt.set {
-				t.Setenv("ALREEF_PORT", tt.value)
+				t.Setenv("VEILO_PORT", tt.value)
 			} else {
-				original, existed := os.LookupEnv("ALREEF_PORT")
-				if err := os.Unsetenv("ALREEF_PORT"); err != nil {
-					t.Fatalf("unset ALREEF_PORT: %v", err)
+				original, existed := os.LookupEnv("VEILO_PORT")
+				if err := os.Unsetenv("VEILO_PORT"); err != nil {
+					t.Fatalf("unset VEILO_PORT: %v", err)
 				}
 				t.Cleanup(func() {
 					if existed {
-						_ = os.Setenv("ALREEF_PORT", original)
+						_ = os.Setenv("VEILO_PORT", original)
 					} else {
-						_ = os.Unsetenv("ALREEF_PORT")
+						_ = os.Unsetenv("VEILO_PORT")
 					}
 				})
 			}

@@ -1,4 +1,4 @@
-module github.com/adibchehade/alreef-ui/v3
+module github.com/adibchehade/veilo/v3
 
 go 1.27.4
 

@@ -13,7 +13,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 type wireguardDeviceServer struct {

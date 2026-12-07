@@ -1,17 +1,17 @@
 ---
 title: Установка
-description: Установите alreef-ui с помощью официального скрипта (стабильная, фиксированная или dev-сборка), в автоматическом режиме / через cloud-init либо в Docker — и выберите SQLite или PostgreSQL.
+description: Установите veilo с помощью официального скрипта (стабильная, фиксированная или dev-сборка), в автоматическом режиме / через cloud-init либо в Docker — и выберите SQLite или PostgreSQL.
 icon: Download
 ---
 
-alreef-ui работает на широком спектре дистрибутивов Linux — Ubuntu, Debian, Armbian,
+veilo работает на широком спектре дистрибутивов Linux — Ubuntu, Debian, Armbian,
 Fedora, CentOS, RHEL, AlmaLinux, Rocky Linux, Oracle Linux, Amazon Linux,
 Virtuozzo, Arch, Manjaro, openSUSE (Tumbleweed/Leap), Alpine — а также в Windows,
 на архитектурах `amd64`, `386`, `arm64`, `armv7`, `armv6`, `armv5` и `s390x`.
 
 <Callout type="warn">
   Запускайте установочный скрипт от имени **root** (или через `sudo`). Он
-  устанавливает службу, настраивает команду управления `alreef` и включает
+  устанавливает службу, настраивает команду управления `veilo` и включает
   автозапуск панели при загрузке.
 </Callout>
 
@@ -21,27 +21,27 @@ Virtuozzo, Arch, Manjaro, openSUSE (Tumbleweed/Leap), Alpine — а также �
 
 Официальный скрипт — рекомендуемый способ. В процессе установки он генерирует
 **случайные** имя пользователя, пароль и путь доступа (базовый веб-путь),
-настраивает службу и устанавливает команду управления `alreef`.
+настраивает службу и устанавливает команду управления `veilo`.
 
 ```bash title="latest stable"
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/install.sh)
+bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh)
 ```
 
 Чтобы установить **конкретную версию**, добавьте её тег:
 
 ```bash title="pinned version"
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/install.sh) v3.4.0
+bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh) v3.4.0
 ```
 
 Чтобы установить скользящую **dev**-сборку (последний предварительный релиз по
 каждому коммиту из `main` — не стабильный релиз), передайте `dev-latest`:
 
 ```bash title="rolling dev build"
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/install.sh) dev-latest
+bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh) dev-latest
 ```
 
-По завершении запишите выведенные данные для входа и выполните `alreef`, чтобы
-открыть [меню управления](/docs/guide/update-uninstall#the-alreef-management-menu),
+По завершении запишите выведенные данные для входа и выполните `veilo`, чтобы
+открыть [меню управления](/docs/guide/update-uninstall#the-veilo-management-menu),
 а затем переходите к разделу [Первый вход](/docs/guide/first-login).
 
 </Tab>
@@ -56,7 +56,7 @@ docker compose up -d
 ```
 
 Чтобы запустить со встроенной службой **PostgreSQL**, раскомментируйте две
-строки `ALREEF_DB_*` в `docker-compose.yml` и запустите с соответствующим профилем:
+строки `VEILO_DB_*` в `docker-compose.yml` и запустите с соответствующим профилем:
 
 ```bash
 docker compose --profile postgres up -d
@@ -71,16 +71,16 @@ docker compose --profile postgres up -d
 docker run -d \
   --cap-add=NET_ADMIN \
   --cap-add=NET_RAW \
-  -e ALREEF_ENABLE_FAIL2BAN=true \
-  -v $PWD/db/:/etc/alreef/ \
+  -e VEILO_ENABLE_FAIL2BAN=true \
+  -v $PWD/db/:/etc/veilo/ \
   -v $PWD/cert/:/root/cert/ \
   --network=host \
   --restart=unless-stopped \
-  --name alreef-ui \
-  ghcr.io/adibchehade/alreef-ui:latest
+  --name veilo \
+  ghcr.io/adibchehade/veilo:latest
 ```
 
-Том `db/` хранит базу данных SQLite (`/etc/alreef/alreef.db`), а `cert/` — TLS-сертификаты,
+Том `db/` хранит базу данных SQLite (`/etc/veilo/veilo.db`), а `cert/` — TLS-сертификаты,
 поэтому ваши данные сохраняются при обновлениях.
 
 </Tab>
@@ -88,7 +88,7 @@ docker run -d \
 <Tab value="Manual">
 
 Опытные пользователи могут скачать архив релиза для своей архитектуры со
-[страницы релизов](https://github.com/adibchehade/alreef-ui/releases), распаковать его и
+[страницы релизов](https://github.com/adibchehade/veilo/releases), распаковать его и
 запустить бинарный файл как службу systemd. Установочный скрипт автоматизирует
 ровно эти шаги, поэтому он предпочтительнее, если только у вас нет особой причины
 устанавливать вручную.
@@ -107,7 +107,7 @@ docker run -d \
 
 Хранилище выбирается на этапе установки:
 
-- **SQLite** (по умолчанию) — единственный файл по пути `/etc/alreef/alreef.db`. Без
+- **SQLite** (по умолчанию) — единственный файл по пути `/etc/veilo/veilo.db`. Без
   какой-либо настройки.
 - **PostgreSQL** — для большого числа клиентов или конфигураций с несколькими
   узлами. Установщик может развернуть её локально либо использовать
@@ -118,15 +118,15 @@ docker run -d \
 ## Автоматическая установка / cloud-init
 
 Установщик также работает **в неинтерактивном режиме** для автоматизации.
-Задайте `ALREEF_NONINTERACTIVE=1` (или запустите без TTY), и он выполнит установку
+Задайте `VEILO_NONINTERACTIVE=1` (или запустите без TTY), и он выполнит установку
 от начала до конца без единого запроса, сгенерировав случайные учётные данные и
-записав их в `/etc/alreef/install-result.env`:
+записав их в `/etc/veilo/install-result.env`:
 
 ```bash
-ALREEF_NONINTERACTIVE=1 bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/install.sh)
+VEILO_NONINTERACTIVE=1 bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh)
 ```
 
-В каталоге [`deploy/`](https://github.com/adibchehade/alreef-ui/tree/main/deploy)
+В каталоге [`deploy/`](https://github.com/adibchehade/veilo/tree/main/deploy)
 репозитория есть готовые **cloud-init** user-data для автоматической установки в
 любом облаке (Hetzner, AWS, DigitalOcean, Vultr, GCP, Azure, Oracle).
 
@@ -141,7 +141,7 @@ ALREEF_NONINTERACTIVE=1 bash <(curl -Ls https://raw.githubusercontent.com/adibch
   <Card
     title="Обновление и удаление"
     href="/docs/guide/update-uninstall"
-    description="Меню alreef, обновления и удаление."
+    description="Меню veilo, обновления и удаление."
   />
   <Card
     title="REALITY"

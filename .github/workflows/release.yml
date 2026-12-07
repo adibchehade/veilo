@@ -1,4 +1,4 @@
-name: Release Alreef
+name: Release Veilo
 
 on:
   workflow_dispatch:
@@ -15,9 +15,9 @@ on:
       - "go.sum"
       - "**.sh"
       - "frontend/**"
-      - "alreef.service.debian"
-      - "alreef.service.arch"
-      - "alreef.service.rhel"
+      - "veilo.service.debian"
+      - "veilo.service.arch"
+      - "veilo.service.rhel"
       - ".github/workflows/release.yml"
 
 jobs:
@@ -64,7 +64,7 @@ jobs:
           npm run build
         working-directory: frontend
 
-      - name: Build Alreef
+      - name: Build Veilo
         run: |
           CURL_RETRY="--retry 5 --retry-all-errors --retry-delay 3"
           fetch() { wget -q --tries=5 --waitretry=10 --retry-on-http-error=429,500,502,503 "$@"; }
@@ -98,21 +98,21 @@ jobs:
           # stable releases stay unstamped so config.IsDevBuild() returns false.
           LDFLAGS="-w -s -linkmode external -extldflags '-static'"
           if [[ "$GITHUB_REF" != refs/tags/* ]]; then
-            LDFLAGS="$LDFLAGS -X github.com/adibchehade/alreef-ui/v3/internal/config.buildCommit=${GITHUB_SHA::8} -X github.com/adibchehade/alreef-ui/v3/internal/config.buildDate=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            LDFLAGS="$LDFLAGS -X github.com/adibchehade/veilo/v3/internal/config.buildCommit=${GITHUB_SHA::8} -X github.com/adibchehade/veilo/v3/internal/config.buildDate=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           fi
           go build -buildvcs=true -ldflags "$LDFLAGS" -o xui-release -v .
           file xui-release
           ldd xui-release || echo "Static binary confirmed"
 
-          mkdir alreef
-          cp xui-release alreef/
-          cp alreef.service.debian alreef/
-          cp alreef.service.arch alreef/
-          cp alreef.service.rhel alreef/
-          cp alreef.sh alreef/
-          mv alreef/xui-release alreef/alreef
-          mkdir alreef/bin
-          cd alreef/bin
+          mkdir veilo
+          cp xui-release veilo/
+          cp veilo.service.debian veilo/
+          cp veilo.service.arch veilo/
+          cp veilo.service.rhel veilo/
+          cp veilo.sh veilo/
+          mv veilo/xui-release veilo/veilo
+          mkdir veilo/bin
+          cd veilo/bin
 
           # Download dependencies
           Xray_URL="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/"
@@ -175,16 +175,16 @@ jobs:
 
       - name: Package
         run: |
-          tar -zcvf alreef-linux-${{ matrix.platform }}.tar.gz alreef
-          sha256sum alreef-linux-${{ matrix.platform }}.tar.gz > alreef-linux-${{ matrix.platform }}.tar.gz.sha256
+          tar -zcvf veilo-linux-${{ matrix.platform }}.tar.gz veilo
+          sha256sum veilo-linux-${{ matrix.platform }}.tar.gz > veilo-linux-${{ matrix.platform }}.tar.gz.sha256
 
       - name: Upload files to Artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: alreef-linux-${{ matrix.platform }}
+          name: veilo-linux-${{ matrix.platform }}
           path: |
-            ./alreef-linux-${{ matrix.platform }}.tar.gz
-            ./alreef-linux-${{ matrix.platform }}.tar.gz.sha256
+            ./veilo-linux-${{ matrix.platform }}.tar.gz
+            ./veilo-linux-${{ matrix.platform }}.tar.gz.sha256
 
       - name: Upload files to GH release
         uses: svenstaro/upload-release-action@v2
@@ -192,7 +192,7 @@ jobs:
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           tag: ${{ github.ref_name }}
-          file: alreef-linux-${{ matrix.platform }}.tar.gz*
+          file: veilo-linux-${{ matrix.platform }}.tar.gz*
           file_glob: true
           overwrite: true
           prerelease: true
@@ -247,7 +247,7 @@ jobs:
             mingw-w64-ucrt-x86_64-sqlite3
             mingw-w64-ucrt-x86_64-pkg-config
 
-      - name: Build Alreef for Windows (CGO)
+      - name: Build Veilo for Windows (CGO)
         shell: msys2 {0}
         run: |
           export PATH="/c/hostedtoolcache/windows/go/$(ls /c/hostedtoolcache/windows/go | sort -V | tail -n1)/x64/bin:$PATH"
@@ -269,7 +269,7 @@ jobs:
           # Stamp the commit into per-commit (dev channel) builds only.
           LDFLAGS="-w -s"
           if [[ "$GITHUB_REF" != refs/tags/* ]]; then
-            LDFLAGS="$LDFLAGS -X github.com/adibchehade/alreef-ui/v3/internal/config.buildCommit=${GITHUB_SHA:0:8} -X github.com/adibchehade/alreef-ui/v3/internal/config.buildDate=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            LDFLAGS="$LDFLAGS -X github.com/adibchehade/veilo/v3/internal/config.buildCommit=${GITHUB_SHA:0:8} -X github.com/adibchehade/veilo/v3/internal/config.buildDate=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           fi
           go build -buildvcs=true -ldflags "$LDFLAGS" -o xui-release.exe -v .
 
@@ -277,10 +277,10 @@ jobs:
         shell: pwsh
         run: |
           $retry = @{ MaximumRetryCount = 5; RetryIntervalSec = 10 }
-          mkdir alreef
-          Copy-Item xui-release.exe alreef\alreef-ui.exe
-          mkdir alreef\bin
-          cd alreef\bin
+          mkdir veilo
+          Copy-Item xui-release.exe veilo\veilo.exe
+          mkdir veilo\bin
+          cd veilo\bin
 
           # Download Xray for Windows
           $Xray_URL = "https://github.com/XTLS/Xray-core/releases/download/v26.11.9/"
@@ -315,17 +315,17 @@ jobs:
       - name: Package to Zip
         shell: pwsh
         run: |
-          Compress-Archive -Path .\alreef -DestinationPath "alreef-windows-amd64.zip"
-          $hash = (Get-FileHash alreef-windows-amd64.zip -Algorithm SHA256).Hash.ToLower()
-          [IO.File]::WriteAllText("$PWD\alreef-windows-amd64.zip.sha256", "$hash  alreef-windows-amd64.zip`n")
+          Compress-Archive -Path .\veilo -DestinationPath "veilo-windows-amd64.zip"
+          $hash = (Get-FileHash veilo-windows-amd64.zip -Algorithm SHA256).Hash.ToLower()
+          [IO.File]::WriteAllText("$PWD\veilo-windows-amd64.zip.sha256", "$hash  veilo-windows-amd64.zip`n")
 
       - name: Upload files to Artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: alreef-windows-amd64
+          name: veilo-windows-amd64
           path: |
-            ./alreef-windows-amd64.zip
-            ./alreef-windows-amd64.zip.sha256
+            ./veilo-windows-amd64.zip
+            ./veilo-windows-amd64.zip.sha256
 
       - name: Upload files to GH release
         uses: svenstaro/upload-release-action@v2
@@ -333,7 +333,7 @@ jobs:
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           tag: ${{ github.ref_name }}
-          file: alreef-windows-amd64.zip*
+          file: veilo-windows-amd64.zip*
           file_glob: true
           overwrite: true
           prerelease: true

@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/driver/sqlite"
@@ -22,7 +22,7 @@ import (
 )
 
 // migrationModels is the FK-aware order in which tables are created and copied
-// during `alreef migrate-db --dsn` (SQLite → PostgreSQL data migration) and in
+// during `veilo migrate-db --dsn` (SQLite → PostgreSQL data migration) and in
 // related tests.
 //
 // Important: When adding a new top-level model (like OutboundSubscription),
@@ -199,7 +199,7 @@ func copyMigrationData(src, dst *gorm.DB) error {
 	}
 
 	log.Printf("Migration complete: %d rows across %d tables.", totalRows, len(migrationModels()))
-	log.Println("Set ALREEF_DB_TYPE=postgres and ALREEF_DB_DSN=... in /etc/default/alreef, then restart alreef.")
+	log.Println("Set VEILO_DB_TYPE=postgres and VEILO_DB_DSN=... in /etc/default/veilo, then restart veilo.")
 	return nil
 }
 
@@ -453,7 +453,7 @@ func PrepareSQLiteForMigration(dbPath string) error {
 
 	for _, table := range []string{"users", "settings", "inbounds"} {
 		if !sqliteTableExists(sqlDB, table) {
-			return fmt.Errorf("not a alreef-ui panel database: required table %q is missing", table)
+			return fmt.Errorf("not a veilo panel database: required table %q is missing", table)
 		}
 	}
 	for _, m := range migrationModels() {

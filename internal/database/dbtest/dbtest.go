@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/database"
 )
 
 var migrated struct {

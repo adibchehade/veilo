@@ -10,7 +10,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/wirecodec"
+	"github.com/adibchehade/veilo/v3/internal/util/wirecodec"
 )
 
 func envelopeTestEngine(t *testing.T, onHandler func()) *gin.Engine {

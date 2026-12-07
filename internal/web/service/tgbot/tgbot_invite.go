@@ -8,10 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/locale"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/web/locale"
 
 	"github.com/mymmrac/telego"
 )

@@ -21,7 +21,7 @@ import (
 	"github.com/xtls/xray-core/app/proxyman/command"
 	wireguard "github.com/xtls/xray-core/proxy/wireguard"
 
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
 )
 
 // e2eCore is a real xray-core process plus a connected panel API client.

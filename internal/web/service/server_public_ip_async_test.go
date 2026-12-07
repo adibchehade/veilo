@@ -13,7 +13,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
 
 	"github.com/shirou/gopsutil/v4/load"
 )
@@ -22,8 +22,8 @@ import (
 // that waits for that is a panel reporting nothing for the first ~15s.
 func TestStatusSampleDoesNotWaitOnPublicIPLookup(t *testing.T) {
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 
 	release := make(chan struct{})
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -294,8 +294,8 @@ func TestPublicIPStatusUsesRefreshedAddressWithoutBlocking(t *testing.T) {
 	// Windows starts a process-wide sampler; it must outlive the virtual clock.
 	_, _ = load.Avg()
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 	savedHistory := systemMetrics
 	systemMetrics = newMetricHistory()
 	t.Cleanup(func() { systemMetrics = savedHistory })

@@ -4,15 +4,15 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestSyncInbound_UpdatesMtprotoSecretAndAdTag(t *testing.T) {
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 
 	db := database.GetDB()
 

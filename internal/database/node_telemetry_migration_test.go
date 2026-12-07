@@ -3,7 +3,7 @@ package database
 import (
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestMigrateNodeTelemetryColumn(t *testing.T) {

@@ -12,16 +12,16 @@ import (
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestClientKeepAlivePostgresMigrationPreservesLegacyScalars(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("ALREEF_TEST_PG_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("VEILO_TEST_PG_DSN"))
 	if dsn == "" {
-		dsn = strings.TrimSpace(os.Getenv("ALREEF_DB_DSN"))
+		dsn = strings.TrimSpace(os.Getenv("VEILO_DB_DSN"))
 	}
 	if dsn == "" {
-		t.Skip("set ALREEF_TEST_PG_DSN or ALREEF_DB_DSN to run the PostgreSQL keepAlive migration test")
+		t.Skip("set VEILO_TEST_PG_DSN or VEILO_DB_DSN to run the PostgreSQL keepAlive migration test")
 	}
 	admin, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	if err != nil {
@@ -55,8 +55,8 @@ func TestClientKeepAlivePostgresMigrationPreservesLegacyScalars(t *testing.T) {
 		parsed.RawQuery = query.Encode()
 		scoped = parsed.String()
 	}
-	t.Setenv("ALREEF_DB_TYPE", "postgres")
-	t.Setenv("ALREEF_DB_DSN", scoped)
+	t.Setenv("VEILO_DB_TYPE", "postgres")
+	t.Setenv("VEILO_DB_DSN", scoped)
 
 	legacy, err := gorm.Open(postgres.Open(scoped), &gorm.Config{})
 	if err != nil {

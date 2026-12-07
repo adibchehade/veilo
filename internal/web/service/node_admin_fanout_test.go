@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 // fanoutGate holds every node call open until released, so a test sees how many

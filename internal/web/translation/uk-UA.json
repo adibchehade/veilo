@@ -122,8 +122,6 @@
     "routing": "Маршрутизація",
     "outbounds": "Вихідні",
     "apiDocs": "Документація API",
-    "donate": "Підтримати",
-    "sponsors": "Спонсори",
     "hosts": "Хости",
     "docs": "Документація",
     "openMenu": "Відкрити меню",
@@ -165,7 +163,7 @@
       "xrayUpdates": "Оновлення Xray",
       "xraySwitchClickDesk": "Вибирайте уважно, оскільки старіші версії можуть бути несумісними з поточними конфігураціями.",
       "updatePanel": "Оновити панель",
-      "panelUpdateDesc": "Це оновить Alreef до останнього релізу та перезапустить сервіс панелі.",
+      "panelUpdateDesc": "Це оновить Veilo до останнього релізу та перезапустить сервіс панелі.",
       "currentPanelVersion": "Поточна версія панелі",
       "latestPanelVersion": "Остання версія панелі",
       "panelUpToDate": "Панель оновлено",
@@ -230,10 +228,10 @@
       "xraySwitchVersionDialogDesc": "Це змінить версію Xray на #version#.",
       "xraySwitchVersionPopover": "Xray успішно оновлено",
       "panelUpdateDialog": "Ви дійсно хочете оновити панель?",
-      "panelUpdateDialogDesc": "Це оновить Alreef до #version# та перезапустить сервіс панелі.",
+      "panelUpdateDialogDesc": "Це оновить Veilo до #version# та перезапустить сервіс панелі.",
       "panelUpdateStartedPopover": "Розпочато оновлення панелі",
       "panelUpdateFailedTitle": "Не вдалося оновити панель",
-      "panelUpdateFailedDesc": "Оновлення не завершилося успішно. Перевірте журнали сервера або виконайте 'alreef update' у командному рядку.",
+      "panelUpdateFailedDesc": "Оновлення не завершилося успішно. Перевірте журнали сервера або виконайте 'veilo update' у командному рядку.",
       "panelUpdateUnknownTitle": "Не вдалося підтвердити завершення оновлення",
       "panelUpdateUnknownDesc": "Панель не повідомила результат вчасно. Перезавантажте сторінку, щоб перевірити поточну версію, або перевірте журнали сервера.",
       "geofileUpdateDialog": "Ви дійсно хочете оновити геофайл?",
@@ -969,7 +967,7 @@
       "unblockHwidConfirm": "Знову дозволити цьому пристрою отримувати цю підписку?",
       "hwidBlockHint": "Блокування діє для цієї підписки навіть за ліміту HWID 0. Очищення списку зберігає блокування.",
       "clearHwidsConfirm": "Видалити всі незаблоковані пристрої? Вони зареєструються знову під час наступного запиту підписки. Заблоковані пристрої залишаться заблокованими.",
-      "limitIpFail2banMissing": "Fail2ban не встановлено, тому обмеження за IP не може бути застосоване. Встановіть Fail2ban із bash-меню alreef, щоб увімкнути цю опцію.",
+      "limitIpFail2banMissing": "Fail2ban не встановлено, тому обмеження за IP не може бути застосоване. Встановіть Fail2ban із bash-меню veilo, щоб увімкнути цю опцію.",
       "limitIpFail2banWindows": "Fail2ban недоступний у Windows, тому обмеження за IP не може бути застосоване.",
       "limitIpDisabled": "Функцію обмеження за IP вимкнено на цьому сервері.",
       "password": "Пароль",
@@ -1521,7 +1519,7 @@
       "subAnnounce": "Оголошення",
       "subAnnounceDesc": "Текст оголошення, що відображається у VPN-клієнті. Підтримує токени ідентифікації клієнта: {{EMAIL}}, {{ID}}, {{SHORT_ID}}, {{SUB_ID}}, {{TELEGRAM_ID}}.",
       "subThemeDir": "Каталог теми підписки",
-      "subThemeDirDesc": "Абсолютний шлях до теки з користувацьким шаблоном (index.html/sub.html) для сторінки підписки (наприклад, /etc/alreef-ui/sub_templates/my-theme/). Залиште порожнім, щоб використовувати сторінку за замовчуванням.",
+      "subThemeDirDesc": "Абсолютний шлях до теки з користувацьким шаблоном (index.html/sub.html) для сторінки підписки (наприклад, /etc/veilo/sub_templates/my-theme/). Залиште порожнім, щоб використовувати сторінку за замовчуванням.",
       "subThemeDirDocs": "Посібник із шаблонів ↗",
       "subEnableRouting": "Увімкнути маршрутизацію",
       "happLinkEnable": "Зашифровані посилання на підписку",
@@ -2756,15 +2754,6 @@
         "badVlessRoute": "Введіть одне число від 0 до 65535"
       },
       "dragToReorder": "Перетягніть, щоб змінити порядок {name}"
-    },
-    "sponsors": {
-      "title": "Спонсори",
-      "intro": "Компанії, що підтримують розробку Alreef. Спонсорські посилання відкриваються в новій вкладці.",
-      "become": "Стати спонсором",
-      "tag": "Спонсор",
-      "visit": "Перейти",
-      "yourBrand": "Тут може бути ваш бренд",
-      "yourBrandText": "Покажіть свою компанію тисячам адміністраторів серверів, які щодня відкривають Alreef."
     }
   },
   "tgbot": {
@@ -2808,7 +2797,7 @@
       "report": "🕰 Заплановані звіти: {{ .RunTime }}\r\n",
       "datetime": "⏰ Дата й час: {{ .DateTime }}\r\n",
       "hostname": "💻 Хост: {{ .Hostname }}\r\n",
-      "version": "🚀 Alreef Версія: {{ .Version }}\r\n",
+      "version": "🚀 Veilo Версія: {{ .Version }}\r\n",
       "xrayVersion": "📡 Xray Версія: {{ .XrayVersion }}\r\n",
       "ipv6": "🌐 IPv6: {{ .IPv6 }}\r\n",
       "ipv4": "🌐 IPv4: {{ .IPv4 }}\r\n",
@@ -3031,10 +3020,10 @@
   },
   "discord": {
     "test": {
-      "title": "Тестове сповіщення Discord від alreef-ui",
+      "title": "Тестове сповіщення Discord від veilo",
       "body": "Це тестове сповіщення підтверджує, що сповіщення Discord налаштовано правильно."
     },
-    "footer": "Панель alreef-ui",
+    "footer": "Панель veilo",
     "fields": {
       "panelVersion": "Версія панелі",
       "xrayCore": "Ядро Xray",
@@ -3069,13 +3058,13 @@
       "loginFailed": "Невдалий вхід"
     },
     "report": {
-      "title": "📊 Звіт про стан alreef-ui",
+      "title": "📊 Звіт про стан veilo",
       "summary": "Періодичний звіт про стан сервера та проксі для **{{ .Host }}**",
-      "footer": "Плановий звіт alreef-ui • Розклад: {{ .RunTime }}"
+      "footer": "Плановий звіт veilo • Розклад: {{ .RunTime }}"
     },
     "commands": {
-      "helpTitle": "🤖 Команди Discord-бота alreef-ui",
-      "helpDescription": "Доступні команди для моніторингу та керування сервером alreef-ui:",
+      "helpTitle": "🤖 Команди Discord-бота veilo",
+      "helpDescription": "Доступні команди для моніторингу та керування сервером veilo:",
       "helpStatus": "Показати навантаження системи, RAM, CPU, з'єднання та користувачів онлайн",
       "helpReport": "Сформувати повний звіт про стан (з резервною копією БД, якщо увімкнено)",
       "helpBackup": "Негайно надіслати файл резервної копії бази даних",
@@ -3083,10 +3072,10 @@
       "helpInbounds": "Список усіх налаштованих вхідних підключень із портами та статистикою клієнтів",
       "helpRestart": "Перезапустити ядро Xray",
       "helpHelp": "Показати цей список команд",
-      "statusTitle": "⚡ Стан сервера alreef-ui",
+      "statusTitle": "⚡ Стан сервера veilo",
       "statusDescription": "Поточні робочі показники **{{ .Host }}**",
       "backupTitle": "🗄️ Резервна копія бази даних",
-      "backupDescription": "Резервну копію alreef-ui створено `{{ .Time }}`",
+      "backupDescription": "Резервну копію veilo створено `{{ .Time }}`",
       "backupUnavailable": "❌ Служба резервного копіювання недоступна",
       "backupFailed": "❌ Не вдалося прочитати резервну копію бази даних: {{ .Error }}",
       "usageHint": "⚠️ Використання: `!usage <email>` або `/usage <email>`",
@@ -3136,14 +3125,14 @@
   },
   "wechat": {
     "test": {
-      "title": "Тест сповіщень WeChat від alreef-ui",
-      "body": "Це тестове сповіщення від alreef-ui. Файли бази даних і конфігурації не додаються."
+      "title": "Тест сповіщень WeChat від veilo",
+      "body": "Це тестове сповіщення від veilo. Файли бази даних і конфігурації не додаються."
     },
     "report": {
-      "title": "Звіт про стан alreef-ui",
+      "title": "Звіт про стан veilo",
       "counts": "Усього: {{ .Total }} | Вимкнено: {{ .Disabled }} | Термін минув: {{ .Expired }} | Вичерпано: {{ .Depleted }}",
-      "trafficUsed": "Використаний трафік alreef-ui",
-      "trafficRemaining": "Залишок трафіку alreef-ui",
+      "trafficUsed": "Використаний трафік veilo",
+      "trafficRemaining": "Залишок трафіку veilo",
       "trafficQuotaUnset": "Ліміт не задано"
     }
   }

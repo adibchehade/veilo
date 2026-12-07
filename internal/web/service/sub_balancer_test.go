@@ -8,9 +8,9 @@ import (
 
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	xuilogger "github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 var subBalancerLoggerOnce sync.Once
@@ -19,8 +19,8 @@ func setupSubBalancerDB(t *testing.T) {
 	t.Helper()
 	subBalancerLoggerOnce.Do(func() { xuilogger.InitLogger(logging.ERROR) })
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 }
 
 func TestSubBalancerServiceCRUD(t *testing.T) {

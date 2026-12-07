@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/mtproto"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/mtproto"
 )
 
 func TestDesiredMtprotoInstancesFiltersDepleted(t *testing.T) {

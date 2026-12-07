@@ -8,9 +8,9 @@ import (
 
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	xuilogger "github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 // seedDiagInbound also links one client: a client-less inbound is its own advisory,

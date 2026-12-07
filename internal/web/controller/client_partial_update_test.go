@@ -4,10 +4,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 // A handler that binds the body straight into model.Client turns every omitted
@@ -15,8 +15,8 @@ import (
 func TestUpdateHandlerKeepsFieldsTheBodyOmits(t *testing.T) {
 	const email = "partial-body@example.com"
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 	db := database.GetDB()
 	ib := &model.Inbound{
 		UserId: 1, Enable: true, Port: 43350, Tag: "in-partial-body",

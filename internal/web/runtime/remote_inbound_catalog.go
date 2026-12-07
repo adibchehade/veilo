@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
 )
 
 type inboundCatalogFlight struct {

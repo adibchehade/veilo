@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/web/session"
+	"github.com/adibchehade/veilo/v3/internal/web/session"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-contrib/sessions/cookie"
@@ -34,7 +34,7 @@ func TestCSRFMiddlewareRejectsMissingTokenAndAcceptsValidToken(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	router := gin.New()
 	store := cookie.NewStore([]byte("01234567890123456789012345678901"))
-	router.Use(sessions.Sessions("alreef-ui", store))
+	router.Use(sessions.Sessions("veilo", store))
 	router.GET("/token", func(c *gin.Context) {
 		token, err := session.EnsureCSRFToken(c)
 		if err != nil {

@@ -422,7 +422,7 @@ export default function SubscriptionGeneralTab({
                   <>
                     {t('pages.settings.subThemeDirDesc')}{' '}
                     <a
-                      href="https://github.com/adibchehade/alreef-ui/blob/main/docs/custom-subscription-templates.md"
+                      href="https://github.com/adibchehade/veilo/blob/main/docs/custom-subscription-templates.md"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -433,7 +433,7 @@ export default function SubscriptionGeneralTab({
               >
                 <Input
                   value={allSetting.subThemeDir}
-                  placeholder="/etc/alreef-ui/sub_templates/my-theme/"
+                  placeholder="/etc/veilo/sub_templates/my-theme/"
                   onChange={(e) => updateSetting({ subThemeDir: e.target.value })}
                 />
               </SettingListItem>

@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 type mockServerProvider struct {
@@ -52,7 +52,7 @@ func (m *mockServerProvider) BackupFilename(requestHost string) string {
 	if m.filename != "" {
 		return m.filename
 	}
-	return "alreef_test.db"
+	return "veilo_test.db"
 }
 
 type mockInboundProvider struct {
@@ -149,7 +149,7 @@ func TestBuildReport_WithBackup(t *testing.T) {
 	mockServer := &mockServerProvider{
 		status:   mockStatus,
 		dbData:   []byte("test-db-content"),
-		filename: "alreef_backup.db",
+		filename: "veilo_backup.db",
 	}
 
 	svc := NewDiscordService(settingService)
@@ -161,8 +161,8 @@ func TestBuildReport_WithBackup(t *testing.T) {
 	if len(files) == 0 {
 		t.Fatal("expected at least 1 backup file, got 0")
 	}
-	if files[0].Filename != "alreef_backup.db" {
-		t.Errorf("expected filename 'alreef_backup.db', got %q", files[0].Filename)
+	if files[0].Filename != "veilo_backup.db" {
+		t.Errorf("expected filename 'veilo_backup.db', got %q", files[0].Filename)
 	}
 	if string(files[0].Data) != "test-db-content" {
 		t.Errorf("expected db content 'test-db-content', got %q", string(files[0].Data))

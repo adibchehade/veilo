@@ -1,15 +1,15 @@
 ---
 title: Multi-node & Managed Hosts
-description: Manage multiple alreef-ui panels from one master, with API-token or mTLS trust, heartbeats, and per-inbound host overrides for subscriptions.
+description: Manage multiple veilo panels from one master, with API-token or mTLS trust, heartbeats, and per-inbound host overrides for subscriptions.
 icon: Boxes
 ---
 
-alreef-ui can manage **multiple servers** from a single master panel, and override
+veilo can manage **multiple servers** from a single master panel, and override
 how each inbound is advertised in subscriptions with **managed hosts**.
 
 ## Nodes
 
-A **node** is another alreef-ui panel that your master panel manages over the node's
+A **node** is another veilo panel that your master panel manages over the node's
 API. The master polls each node and shows its status, versions, CPU/memory,
 uptime, and traffic in one place.
 
@@ -195,7 +195,7 @@ memberships on the receiver, then apply the scoped edit there and reflect that
 intent on the master. Preserve the pending generation for verification.
 Runtime-only users whose identity cannot be established need operator verification.
 A database restore can lose or rewind the original evidence and requires the
-restore/replay precautions tracked in [#7391](https://github.com/adibchehade/alreef-ui/issues/7391).
+restore/replay precautions tracked in [#7391](https://github.com/adibchehade/veilo/issues/7391).
 
 A replay with a saved receiver binding can remove local settings-only
 memberships when their stored credentials and creation identity match that

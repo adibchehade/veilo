@@ -5,15 +5,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
 )
 
 // A panel restarts with an empty snapshot until the @2s ticker fires, and a
 // master probing that window reads the empty answer as an offline node.
 func TestCurrentStatusSamplesBeforeFirstTick(t *testing.T) {
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 
 	// A settled IP cache keeps GetStatus from starting a public-IP resolver that
 	// outlives this test and races http.DefaultTransport in later ones.

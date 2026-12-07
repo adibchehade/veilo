@@ -13,8 +13,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/robfig/cron/v3"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/global"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/web/global"
 )
 
 /*
@@ -34,7 +34,6 @@ var contractExtraRoutes = map[string]bool{
 	"POST /login":              true,
 	"POST /logout":             true,
 	"GET /csrf-token":          true,
-	"GET /sponsors":            true,
 	"POST /getTwoFactorEnable": true,
 	"GET /ws":                  true,
 }
@@ -46,7 +45,7 @@ func inContractScope(method, path string) bool {
 // newTestEngine builds the real panel router on a throwaway database.
 func newTestEngine(t *testing.T) *gin.Engine {
 	t.Helper()
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 
 	previous := global.GetWebServer()
 	s := NewServer(nil)

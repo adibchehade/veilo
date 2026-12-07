@@ -6,8 +6,8 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 const subscriptionFetchCursorLimit = 256

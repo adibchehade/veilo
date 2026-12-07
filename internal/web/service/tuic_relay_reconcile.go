@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // Renames and port swaps share one rollback boundary; independent inbounds do not.

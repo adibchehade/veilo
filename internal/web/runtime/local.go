@@ -13,14 +13,14 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawg"
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawgkern"
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawgnet"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/mtproto"
-	"github.com/adibchehade/alreef-ui/v3/internal/tuic"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/amneziawg"
+	"github.com/adibchehade/veilo/v3/internal/amneziawgkern"
+	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/mtproto"
+	"github.com/adibchehade/veilo/v3/internal/tuic"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 type LocalDeps struct {

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 // The bulk ops walked their inbounds one node round-trip at a time, so a client

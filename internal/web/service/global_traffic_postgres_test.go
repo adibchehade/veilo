@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
 )
 
 func initGlobalHeartbeatDB(t *testing.T) *gorm.DB {
@@ -20,8 +20,8 @@ func initGlobalHeartbeatDB(t *testing.T) *gorm.DB {
 }
 
 func TestGlobalTrafficHeartbeatPostgres(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || os.Getenv("ALREEF_DB_DSN") == "" {
-		t.Skip("set ALREEF_DB_TYPE=postgres and ALREEF_DB_DSN")
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || os.Getenv("VEILO_DB_DSN") == "" {
+		t.Skip("set VEILO_DB_TYPE=postgres and VEILO_DB_DSN")
 	}
 	for _, tc := range []struct {
 		name string

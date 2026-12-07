@@ -1,4 +1,4 @@
-// Pure builders for alreef-ui install commands (script + Docker). No React/DOM.
+// Pure builders for veilo install commands (script + Docker). No React/DOM.
 
 export type InstallMethod = 'script' | 'docker';
 
@@ -11,8 +11,8 @@ export interface InstallOptions {
   webBasePath: string;
 }
 
-const REPO_RAW = 'https://raw.githubusercontent.com/adibchehade/alreef-ui/main/install.sh';
-const IMAGE = 'ghcr.io/adibchehade/alreef-ui:latest';
+const REPO_RAW = 'https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh';
+const IMAGE = 'ghcr.io/adibchehade/veilo:latest';
 
 function isLatest(version: string): boolean {
   const v = version.trim().toLowerCase();
@@ -35,15 +35,15 @@ export function buildScriptCommand(options: InstallOptions): string {
 export function buildDockerRun(options: InstallOptions): string {
   const lines = ['docker run -itd'];
   lines.push(`  -e XRAY_VMESS_AEAD_FORCED=false`);
-  lines.push(`  -e ALREEF_ENABLE_FAIL2BAN=${options.enableFail2ban ? 'true' : 'false'}`);
-  if (options.panelPort.trim()) lines.push(`  -e ALREEF_PORT=${options.panelPort.trim()}`);
+  lines.push(`  -e VEILO_ENABLE_FAIL2BAN=${options.enableFail2ban ? 'true' : 'false'}`);
+  if (options.panelPort.trim()) lines.push(`  -e VEILO_PORT=${options.panelPort.trim()}`);
   if (options.webBasePath.trim())
-    lines.push(`  -e ALREEF_INIT_WEB_BASE_PATH=${options.webBasePath.trim()}`);
-  lines.push(`  -v $PWD/db/:/etc/alreef/`);
+    lines.push(`  -e VEILO_INIT_WEB_BASE_PATH=${options.webBasePath.trim()}`);
+  lines.push(`  -v $PWD/db/:/etc/veilo/`);
   lines.push(`  -v $PWD/cert/:/root/cert/`);
   lines.push(`  --network=host`);
   lines.push(`  --restart=unless-stopped`);
-  lines.push(`  --name alreef-ui`);
+  lines.push(`  --name veilo`);
   lines.push(`  ${IMAGE}`);
   return lines.join(' \\\n');
 }
@@ -52,19 +52,19 @@ export function buildDockerRun(options: InstallOptions): string {
 export function buildDockerCompose(options: InstallOptions): string {
   const env: string[] = [
     `      XRAY_VMESS_AEAD_FORCED: 'false'`,
-    `      ALREEF_ENABLE_FAIL2BAN: '${options.enableFail2ban ? 'true' : 'false'}'`,
+    `      VEILO_ENABLE_FAIL2BAN: '${options.enableFail2ban ? 'true' : 'false'}'`,
   ];
-  if (options.panelPort.trim()) env.push(`      ALREEF_PORT: '${options.panelPort.trim()}'`);
+  if (options.panelPort.trim()) env.push(`      VEILO_PORT: '${options.panelPort.trim()}'`);
   if (options.webBasePath.trim())
-    env.push(`      ALREEF_INIT_WEB_BASE_PATH: '${options.webBasePath.trim()}'`);
+    env.push(`      VEILO_INIT_WEB_BASE_PATH: '${options.webBasePath.trim()}'`);
 
   return [
     `services:`,
-    `  alreef-ui:`,
+    `  veilo:`,
     `    image: ${IMAGE}`,
-    `    container_name: alreef-ui`,
+    `    container_name: veilo`,
     `    volumes:`,
-    `      - ./db/:/etc/alreef/`,
+    `      - ./db/:/etc/veilo/`,
     `      - ./cert/:/root/cert/`,
     `    environment:`,
     ...env,

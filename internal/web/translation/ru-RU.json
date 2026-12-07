@@ -122,8 +122,6 @@
     "routing": "Маршрутизация",
     "outbounds": "Исходящие",
     "apiDocs": "Документация API",
-    "donate": "Поддержать",
-    "sponsors": "Спонсоры",
     "hosts": "Хосты",
     "docs": "Документация",
     "openMenu": "Открыть меню",
@@ -165,7 +163,7 @@
       "xrayUpdates": "Обновления Xray",
       "xraySwitchClickDesk": "Важно: старые версии могут не поддерживать текущие настройки",
       "updatePanel": "Обновить панель",
-      "panelUpdateDesc": "Это обновит Alreef до последнего релиза и перезапустит сервис панели.",
+      "panelUpdateDesc": "Это обновит Veilo до последнего релиза и перезапустит сервис панели.",
       "currentPanelVersion": "Текущая версия панели",
       "latestPanelVersion": "Последняя версия панели",
       "panelUpToDate": "Панель обновлена",
@@ -230,10 +228,10 @@
       "xraySwitchVersionDialogDesc": "Вы точно хотите сменить версию Xray?",
       "xraySwitchVersionPopover": "Xray успешно обновлён",
       "panelUpdateDialog": "Вы действительно хотите обновить панель?",
-      "panelUpdateDialogDesc": "Это обновит Alreef до версии #version# и перезапустит сервис панели.",
+      "panelUpdateDialogDesc": "Это обновит Veilo до версии #version# и перезапустит сервис панели.",
       "panelUpdateStartedPopover": "Обновление панели началось",
       "panelUpdateFailedTitle": "Не удалось обновить панель",
-      "panelUpdateFailedDesc": "Обновление не завершилось успешно. Проверьте журналы сервера или выполните 'alreef update' в командной строке.",
+      "panelUpdateFailedDesc": "Обновление не завершилось успешно. Проверьте журналы сервера или выполните 'veilo update' в командной строке.",
       "panelUpdateUnknownTitle": "Не удалось подтвердить завершение обновления",
       "panelUpdateUnknownDesc": "Панель не сообщила результат вовремя. Перезагрузите страницу, чтобы проверить текущую версию, или проверьте журналы сервера.",
       "geofileUpdateDialog": "Вы действительно хотите обновить геофайл?",
@@ -969,7 +967,7 @@
       "unblockHwidConfirm": "Снова разрешить этому устройству получать эту подписку?",
       "hwidBlockHint": "Блокировка действует для этой подписки даже при лимите HWID 0. Очистка списка сохраняет блокировки.",
       "clearHwidsConfirm": "Удалить все незаблокированные устройства? Они зарегистрируются заново при следующем запросе подписки. Заблокированные устройства останутся заблокированными.",
-      "limitIpFail2banMissing": "Fail2ban не установлен, поэтому ограничение по IP не может быть применено. Установите Fail2ban из bash-меню alreef, чтобы включить эту опцию.",
+      "limitIpFail2banMissing": "Fail2ban не установлен, поэтому ограничение по IP не может быть применено. Установите Fail2ban из bash-меню veilo, чтобы включить эту опцию.",
       "limitIpFail2banWindows": "Fail2ban недоступен в Windows, поэтому ограничение по IP не может быть применено.",
       "limitIpDisabled": "Функция ограничения по IP отключена на этом сервере.",
       "password": "Пароль",
@@ -1521,7 +1519,7 @@
       "subAnnounce": "Объявление",
       "subAnnounceDesc": "Текст объявления, отображаемый в VPN-клиенте. Поддерживает токены идентификации клиента: {{EMAIL}}, {{ID}}, {{SHORT_ID}}, {{SUB_ID}}, {{TELEGRAM_ID}}.",
       "subThemeDir": "Каталог темы подписки",
-      "subThemeDirDesc": "Абсолютный путь к папке с пользовательским шаблоном (index.html/sub.html) для страницы подписки (например, /etc/alreef-ui/sub_templates/my-theme/). Оставьте пустым, чтобы использовать страницу по умолчанию.",
+      "subThemeDirDesc": "Абсолютный путь к папке с пользовательским шаблоном (index.html/sub.html) для страницы подписки (например, /etc/veilo/sub_templates/my-theme/). Оставьте пустым, чтобы использовать страницу по умолчанию.",
       "subThemeDirDocs": "Руководство по шаблонам ↗",
       "subEnableRouting": "Включить маршрутизацию",
       "happLinkEnable": "Зашифрованные ссылки подписки",
@@ -2756,15 +2754,6 @@
         "badVlessRoute": "Введите одно число от 0 до 65535"
       },
       "dragToReorder": "Перетащите, чтобы изменить порядок {name}"
-    },
-    "sponsors": {
-      "title": "Спонсоры",
-      "intro": "Компании, поддерживающие разработку Alreef. Спонсорские ссылки открываются в новой вкладке.",
-      "become": "Стать спонсором",
-      "tag": "Спонсор",
-      "visit": "Перейти",
-      "yourBrand": "Здесь может быть ваш бренд",
-      "yourBrandText": "Покажите свою компанию тысячам администраторов серверов, которые каждый день открывают Alreef."
     }
   },
   "tgbot": {
@@ -2808,7 +2797,7 @@
       "report": "🕰 Запланированные отчеты: {{ .RunTime }}\r\n",
       "datetime": "⏰ Дата и время: {{ .DateTime }}\r\n",
       "hostname": "💻 Хост: {{ .Hostname }}\r\n",
-      "version": "🚀 Версия Alreef: {{ .Version }}\r\n",
+      "version": "🚀 Версия Veilo: {{ .Version }}\r\n",
       "xrayVersion": "📡 Версия Xray: {{ .XrayVersion }}\r\n",
       "ipv6": "🌐 IPv6: {{ .IPv6 }}\r\n",
       "ipv4": "🌐 IPv4: {{ .IPv4 }}\r\n",
@@ -3031,10 +3020,10 @@
   },
   "discord": {
     "test": {
-      "title": "Тестовое уведомление Discord от alreef-ui",
+      "title": "Тестовое уведомление Discord от veilo",
       "body": "Это тестовое уведомление подтверждает, что уведомления Discord настроены правильно."
     },
-    "footer": "Панель alreef-ui",
+    "footer": "Панель veilo",
     "fields": {
       "panelVersion": "Версия панели",
       "xrayCore": "Ядро Xray",
@@ -3069,13 +3058,13 @@
       "loginFailed": "Неудачный вход"
     },
     "report": {
-      "title": "📊 Отчёт о состоянии alreef-ui",
+      "title": "📊 Отчёт о состоянии veilo",
       "summary": "Периодический отчёт о состоянии сервера и прокси для **{{ .Host }}**",
-      "footer": "Плановый отчёт alreef-ui • Расписание: {{ .RunTime }}"
+      "footer": "Плановый отчёт veilo • Расписание: {{ .RunTime }}"
     },
     "commands": {
-      "helpTitle": "🤖 Команды Discord-бота alreef-ui",
-      "helpDescription": "Доступные команды для мониторинга и управления сервером alreef-ui:",
+      "helpTitle": "🤖 Команды Discord-бота veilo",
+      "helpDescription": "Доступные команды для мониторинга и управления сервером veilo:",
       "helpStatus": "Показать нагрузку системы, RAM, CPU, соединения и пользователей онлайн",
       "helpReport": "Сформировать полный отчёт о состоянии (с резервной копией БД, если включена)",
       "helpBackup": "Немедленно отправить файл резервной копии базы данных",
@@ -3083,10 +3072,10 @@
       "helpInbounds": "Список всех настроенных входящих подключений с портами и статистикой клиентов",
       "helpRestart": "Перезапустить ядро Xray",
       "helpHelp": "Показать этот список команд",
-      "statusTitle": "⚡ Состояние сервера alreef-ui",
+      "statusTitle": "⚡ Состояние сервера veilo",
       "statusDescription": "Текущие рабочие показатели **{{ .Host }}**",
       "backupTitle": "🗄️ Резервная копия базы данных",
-      "backupDescription": "Резервная копия alreef-ui создана `{{ .Time }}`",
+      "backupDescription": "Резервная копия veilo создана `{{ .Time }}`",
       "backupUnavailable": "❌ Служба резервного копирования недоступна",
       "backupFailed": "❌ Не удалось прочитать резервную копию базы данных: {{ .Error }}",
       "usageHint": "⚠️ Использование: `!usage <email>` или `/usage <email>`",
@@ -3136,14 +3125,14 @@
   },
   "wechat": {
     "test": {
-      "title": "Тест уведомлений WeChat от alreef-ui",
-      "body": "Это тестовое уведомление от alreef-ui. Файлы базы данных и конфигурации не прилагаются."
+      "title": "Тест уведомлений WeChat от veilo",
+      "body": "Это тестовое уведомление от veilo. Файлы базы данных и конфигурации не прилагаются."
     },
     "report": {
-      "title": "Отчёт о состоянии alreef-ui",
+      "title": "Отчёт о состоянии veilo",
       "counts": "Всего: {{ .Total }} | Отключено: {{ .Disabled }} | Истекло: {{ .Expired }} | Исчерпано: {{ .Depleted }}",
-      "trafficUsed": "Использованный трафик alreef-ui",
-      "trafficRemaining": "Оставшийся трафик alreef-ui",
+      "trafficUsed": "Использованный трафик veilo",
+      "trafficRemaining": "Оставшийся трафик veilo",
       "trafficQuotaUnset": "Лимит не задан"
     }
   }

@@ -3,7 +3,7 @@ package service
 import (
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // nextCalendarRenewal returns the next renewal strictly after from, at midnight

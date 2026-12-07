@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 // #4983: a transitive sub-node learned from a direct node must surface as its

@@ -8,9 +8,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 type globalTrafficPGStats struct {
@@ -46,8 +46,8 @@ func globalTrafficStats(t *testing.T, db *gorm.DB) globalTrafficPGStats {
 }
 
 func TestAcceptGlobalTrafficScale(t *testing.T) {
-	if os.Getenv("ALREEF_SCALE_TEST") != "1" {
-		t.Skip("set ALREEF_SCALE_TEST=1")
+	if os.Getenv("VEILO_SCALE_TEST") != "1" {
+		t.Skip("set VEILO_SCALE_TEST=1")
 	}
 	setupScaleDB(t)
 	db := database.GetDB()

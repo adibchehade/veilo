@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/netproxy"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/util/netproxy"
 )
 
 const (
@@ -62,26 +62,26 @@ func DefaultConfig() Config {
 	}
 }
 
-// ConfigFromEnv builds Config from ALREEF_TUNNEL_HEALTH_* environment variables.
+// ConfigFromEnv builds Config from VEILO_TUNNEL_HEALTH_* environment variables.
 //
 // Supported variables:
-//   - ALREEF_TUNNEL_HEALTH_MONITOR=true
-//   - ALREEF_TUNNEL_HEALTH_URL=https://www.cloudflare.com/cdn-cgi/trace
-//   - ALREEF_TUNNEL_HEALTH_PROXY=socks5://127.0.0.1:1080
-//   - ALREEF_TUNNEL_HEALTH_INTERVAL=30s
-//   - ALREEF_TUNNEL_HEALTH_TIMEOUT=10s
-//   - ALREEF_TUNNEL_HEALTH_FAILURES=3
-//   - ALREEF_TUNNEL_HEALTH_COOLDOWN=5m
+//   - VEILO_TUNNEL_HEALTH_MONITOR=true
+//   - VEILO_TUNNEL_HEALTH_URL=https://www.cloudflare.com/cdn-cgi/trace
+//   - VEILO_TUNNEL_HEALTH_PROXY=socks5://127.0.0.1:1080
+//   - VEILO_TUNNEL_HEALTH_INTERVAL=30s
+//   - VEILO_TUNNEL_HEALTH_TIMEOUT=10s
+//   - VEILO_TUNNEL_HEALTH_FAILURES=3
+//   - VEILO_TUNNEL_HEALTH_COOLDOWN=5m
 func ConfigFromEnv() Config {
 	cfg := DefaultConfig()
 
-	cfg.Enabled = parseBool(os.Getenv("ALREEF_TUNNEL_HEALTH_MONITOR"))
-	cfg.URL = firstNonEmpty(os.Getenv("ALREEF_TUNNEL_HEALTH_URL"), cfg.URL)
-	cfg.ProxyURL = strings.TrimSpace(os.Getenv("ALREEF_TUNNEL_HEALTH_PROXY"))
-	cfg.Interval = parseDurationEnv("ALREEF_TUNNEL_HEALTH_INTERVAL", cfg.Interval)
-	cfg.Timeout = parseDurationEnv("ALREEF_TUNNEL_HEALTH_TIMEOUT", cfg.Timeout)
-	cfg.Cooldown = parseDurationEnv("ALREEF_TUNNEL_HEALTH_COOLDOWN", cfg.Cooldown)
-	cfg.FailureThreshold = parseIntEnv("ALREEF_TUNNEL_HEALTH_FAILURES", cfg.FailureThreshold)
+	cfg.Enabled = parseBool(os.Getenv("VEILO_TUNNEL_HEALTH_MONITOR"))
+	cfg.URL = firstNonEmpty(os.Getenv("VEILO_TUNNEL_HEALTH_URL"), cfg.URL)
+	cfg.ProxyURL = strings.TrimSpace(os.Getenv("VEILO_TUNNEL_HEALTH_PROXY"))
+	cfg.Interval = parseDurationEnv("VEILO_TUNNEL_HEALTH_INTERVAL", cfg.Interval)
+	cfg.Timeout = parseDurationEnv("VEILO_TUNNEL_HEALTH_TIMEOUT", cfg.Timeout)
+	cfg.Cooldown = parseDurationEnv("VEILO_TUNNEL_HEALTH_COOLDOWN", cfg.Cooldown)
+	cfg.FailureThreshold = parseIntEnv("VEILO_TUNNEL_HEALTH_FAILURES", cfg.FailureThreshold)
 
 	return cfg.Normalize()
 }

@@ -11,13 +11,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/sys"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/util/sys"
 )
 
 func TestContainerStatusOnlyOverridesCPUSwapAndUptime(t *testing.T) {
 	root := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", root)
+	t.Setenv("VEILO_DB_FOLDER", root)
 	dbtest.InitDB(t, filepath.Join(root, "test.db"))
 	sys.SelfRSS()
 	proc, cg := filepath.Join(root, "proc"), filepath.Join(root, "cg")

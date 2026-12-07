@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 // An older node answers success with a null obj while its status is unsampled,

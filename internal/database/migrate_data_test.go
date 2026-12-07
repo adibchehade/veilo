@@ -20,18 +20,18 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
 )
 
 func TestMigrateData_CompositeKeyTableLargerThanBatch(t *testing.T) {
-	dsn := os.Getenv("ALREEF_TEST_PG_DSN")
+	dsn := os.Getenv("VEILO_TEST_PG_DSN")
 	if dsn == "" {
-		t.Skip("set ALREEF_TEST_PG_DSN to a reachable Postgres to run this test")
+		t.Skip("set VEILO_TEST_PG_DSN to a reachable Postgres to run this test")
 	}
 
 	// Seed a pre-outbox SQLite source with >500 client_inbounds rows.
-	srcPath := t.TempDir() + "/alreef.db"
+	srcPath := t.TempDir() + "/veilo.db"
 	src, err := gorm.Open(sqlite.Open(srcPath), &gorm.Config{Logger: logger.Discard})
 	if err != nil {
 		t.Fatalf("open sqlite: %v", err)
@@ -86,12 +86,12 @@ func TestMigrateData_CompositeKeyTableLargerThanBatch(t *testing.T) {
 }
 
 func TestMigrateData_PreservesFalseDefaultedColumns(t *testing.T) {
-	dsn := os.Getenv("ALREEF_TEST_PG_DSN")
+	dsn := os.Getenv("VEILO_TEST_PG_DSN")
 	if dsn == "" {
-		t.Skip("set ALREEF_TEST_PG_DSN to a reachable Postgres to run this test")
+		t.Skip("set VEILO_TEST_PG_DSN to a reachable Postgres to run this test")
 	}
 
-	srcPath := t.TempDir() + "/alreef.db"
+	srcPath := t.TempDir() + "/veilo.db"
 	src, err := gorm.Open(sqlite.Open(srcPath), &gorm.Config{Logger: logger.Discard})
 	if err != nil {
 		t.Fatalf("open sqlite: %v", err)
@@ -161,14 +161,14 @@ func TestMigrateData_PreservesFalseDefaultedColumns(t *testing.T) {
 }
 
 func TestMigrateData_FailedCopyLeavesDestinationUntouched(t *testing.T) {
-	dsn := os.Getenv("ALREEF_TEST_PG_DSN")
+	dsn := os.Getenv("VEILO_TEST_PG_DSN")
 	if dsn == "" {
-		t.Skip("set ALREEF_TEST_PG_DSN to a reachable Postgres to run this test")
+		t.Skip("set VEILO_TEST_PG_DSN to a reachable Postgres to run this test")
 	}
 
 	seedSource := func(username string) string {
 		t.Helper()
-		srcPath := t.TempDir() + "/alreef.db"
+		srcPath := t.TempDir() + "/veilo.db"
 		src, err := gorm.Open(sqlite.Open(srcPath), &gorm.Config{Logger: logger.Discard})
 		if err != nil {
 			t.Fatalf("open sqlite: %v", err)
@@ -379,12 +379,12 @@ func TestPostgresConfigWithSearchPath_URIAndKeyValue(t *testing.T) {
 }
 
 func TestResyncPostgresSequences_NeverRewindsAndPreservesEmptyStart(t *testing.T) {
-	dsn := os.Getenv("ALREEF_TEST_PG_DSN")
+	dsn := os.Getenv("VEILO_TEST_PG_DSN")
 	if dsn == "" {
-		dsn = os.Getenv("ALREEF_DB_DSN")
+		dsn = os.Getenv("VEILO_DB_DSN")
 	}
 	if dsn == "" {
-		t.Skip("set ALREEF_TEST_PG_DSN to a reachable Postgres to run this test")
+		t.Skip("set VEILO_TEST_PG_DSN to a reachable Postgres to run this test")
 	}
 
 	admin, err := gorm.Open(postgres.Open(dsn), &gorm.Config{Logger: logger.Discard})
@@ -707,18 +707,18 @@ func TestCopyInboundMoveTablesAcceptLegacySourceAndPreserveReservations(t *testi
 }
 
 func TestMigrateData_InboundMoveReservationsRoundTrip(t *testing.T) {
-	dsn := os.Getenv("ALREEF_TEST_PG_DSN")
+	dsn := os.Getenv("VEILO_TEST_PG_DSN")
 	if dsn == "" {
-		t.Skip("set ALREEF_TEST_PG_DSN for PostgreSQL migration tests")
+		t.Skip("set VEILO_TEST_PG_DSN for PostgreSQL migration tests")
 	}
-	t.Setenv("ALREEF_DB_TYPE", DialectPostgres)
-	t.Setenv("ALREEF_DB_DSN", dsn)
+	t.Setenv("VEILO_DB_TYPE", DialectPostgres)
+	t.Setenv("VEILO_DB_DSN", dsn)
 	cleanup, err := testpg.IsolatePackage("inbound_move_round_trip")
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(cleanup)
-	dsn = os.Getenv("ALREEF_DB_DSN")
+	dsn = os.Getenv("VEILO_DB_DSN")
 	require := func(err error) {
 		t.Helper()
 		if err != nil {

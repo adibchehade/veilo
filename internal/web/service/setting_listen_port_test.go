@@ -9,15 +9,15 @@ func TestGetListenPort(t *testing.T) {
 		want    int
 	}{
 		// 2053 is the default webPort on a fresh database.
-		{"ALREEF_PORT unset", "", 2053},
-		{"valid ALREEF_PORT", "8443", 8443},
-		{"ALREEF_PORT not a number", "abc", 2053},
-		{"ALREEF_PORT out of range", "70000", 2053},
+		{"VEILO_PORT unset", "", 2053},
+		{"valid VEILO_PORT", "8443", 8443},
+		{"VEILO_PORT not a number", "abc", 2053},
+		{"VEILO_PORT out of range", "70000", 2053},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			setupConflictDB(t)
-			t.Setenv("ALREEF_PORT", tc.xuiPort)
+			t.Setenv("VEILO_PORT", tc.xuiPort)
 			got, err := (&SettingService{}).GetListenPort()
 			if err != nil {
 				t.Fatalf("GetListenPort: %v", err)

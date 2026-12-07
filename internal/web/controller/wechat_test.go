@@ -10,13 +10,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/wechat"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service/wechat"
 )
 
 func TestWechatTestEndpointRefusesDisabledSavedConfiguration(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	previous := wechatService
 	t.Cleanup(func() { wechatService = previous })
 	SetWechatService(wechat.NewService(service.SettingService{}))

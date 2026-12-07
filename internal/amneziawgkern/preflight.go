@@ -8,14 +8,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawg"
+	"github.com/adibchehade/veilo/v3/internal/amneziawg"
 )
 
 // installCommand is what an admin runs to satisfy every host-level blocker at once.
 func installCommand() string {
 	exe, err := os.Executable()
 	if err != nil || exe == "" {
-		return "sudo /usr/local/alreef/alreef install-awg-kernel"
+		return "sudo /usr/local/veilo/veilo install-awg-kernel"
 	}
 	return "sudo " + exe + " install-awg-kernel"
 }
@@ -44,7 +44,7 @@ type Blocker struct {
 type Readiness struct {
 	Ready          bool      `json:"ready" example:"false"`
 	Blockers       []Blocker `json:"blockers" example:"[{\"code\":\"tools\",\"detail\":\"awg\"}]"`
-	InstallCommand string    `json:"installCommand" example:"sudo /usr/local/alreef/alreef install-awg-kernel"`
+	InstallCommand string    `json:"installCommand" example:"sudo /usr/local/veilo/veilo install-awg-kernel"`
 }
 
 // readinessTTL keeps the form's polling from re-running modprobe on every

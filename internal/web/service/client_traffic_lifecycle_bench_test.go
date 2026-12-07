@@ -11,9 +11,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
 )
 
 type lifecycleBenchMetrics struct {
@@ -100,7 +100,7 @@ func (t *lifecycleBenchTx) Commit() error {
 }
 
 func BenchmarkInboundTrafficLifecycleEdit(b *testing.B) {
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || os.Getenv("VEILO_DB_DSN") == "" {
 		b.Skip("requires a dedicated disposable PostgreSQL server for WAL measurement")
 	}
 	for _, size := range []int{1000, 10000, 20000} {

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func mkInboundSettings(t *testing.T, server *ServerSettings, clients []model.Client) string {

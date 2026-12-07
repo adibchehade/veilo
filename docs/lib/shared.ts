@@ -1,33 +1,33 @@
-export const appName = 'alreef-ui';
+export const appName = 'veilo';
 export const appTagline = 'Advanced web panel for managing Xray-core servers';
 
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 
-// The alreef-ui product repository — used for the navbar GitHub link,
+// The veilo product repository — used for the navbar GitHub link,
 // build-time star/release stats, and install commands.
 export const productRepo = {
   user: 'adibchehade',
-  repo: 'alreef-ui',
+  repo: 'veilo',
   branch: 'main',
 };
 
-// Where these docs live in the alreef-ui monorepo — used for "Edit on GitHub" links.
+// Where these docs live in the veilo monorepo — used for "Edit on GitHub" links.
 export const gitConfig = {
   user: 'adibchehade',
-  repo: 'alreef-ui',
+  repo: 'veilo',
   branch: 'main',
   docsDir: 'docs/content/docs',
 };
 
 export const productRepoUrl = `https://github.com/${productRepo.user}/${productRepo.repo}`;
 
-// AI-generated interactive wiki of the alreef-ui codebase.
+// AI-generated interactive wiki of the veilo codebase.
 export const deepWikiUrl = `https://deepwiki.com/${productRepo.user}/${productRepo.repo}`;
 
-// Official alreef-ui community channel on Telegram (announcements & support).
-export const telegramChannel = 'alreef_support';
+// Official veilo community channel on Telegram (announcements & support).
+export const telegramChannel = 'veilo_support';
 export const telegramChannelUrl = `https://t.me/${telegramChannel}`;
 
 // Support the developer — donation page with funding goals/targets.

@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/mtproto"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/mtproto"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
 )
 
 func TestClientCrudMtprotoAppliesImmediately(t *testing.T) {

@@ -7,14 +7,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/mtproto"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/mtproto"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
 )
 
 func mtgConfigPath(t *testing.T, inboundId int) string {
 	t.Helper()
-	return filepath.Join(os.Getenv("ALREEF_BIN_FOLDER"), "mtproto", fmt.Sprintf("mtg-%d.toml", inboundId))
+	return filepath.Join(os.Getenv("VEILO_BIN_FOLDER"), "mtproto", fmt.Sprintf("mtg-%d.toml", inboundId))
 }
 
 func readMtgConfig(t *testing.T, inboundId int) string {

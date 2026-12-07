@@ -3,9 +3,9 @@ package service
 import (
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // A snapshot tag that matches neither the central tag nor an alias replaces the

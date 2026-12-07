@@ -10,14 +10,14 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
 )
 
 func BenchmarkSubscriptionRenderSettings(b *testing.B) {
 	logger.InitLogger(logging.ERROR)
-	if os.Getenv("ALREEF_DB_TYPE") == "postgres" {
+	if os.Getenv("VEILO_DB_TYPE") == "postgres" {
 		cleanup, err := testpg.IsolatePackage("subscription_render_bench")
 		if err != nil {
 			b.Fatal(err)

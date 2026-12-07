@@ -12,8 +12,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/eventbus"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/eventbus"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 type xrayMetricsState struct {

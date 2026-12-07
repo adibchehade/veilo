@@ -9,13 +9,13 @@ import (
 
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawg"
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawgkern"
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawgnet"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/amneziawg"
+	"github.com/adibchehade/veilo/v3/internal/amneziawgkern"
+	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
 )
 
 // A real X25519 pair, so PublicKeyFromPrivate agrees with the stored value.
@@ -94,18 +94,18 @@ func TestCheckForwardedPortsConflict_CollidesWithPanelPort(t *testing.T) {
 	}
 }
 
-// With ALREEF_PORT set the panel listens there, not on the stored webPort, so a
+// With VEILO_PORT set the panel listens there, not on the stored webPort, so a
 // forward on that port could never bind.
 func TestCheckForwardedPortsConflict_CollidesWithXUIPort(t *testing.T) {
 	setupConflictDB(t)
-	t.Setenv("ALREEF_PORT", "8443")
+	t.Setenv("VEILO_PORT", "8443")
 	svc := &InboundService{}
 	ctx, err := svc.loadPortConflictContext(database.GetDB(), nil)
 	if err != nil {
 		t.Fatalf("loadPortConflictContext: %v", err)
 	}
 	if hit := svc.checkForwardedPortsConflict(ctx, "8443"); !strings.Contains(hit, "panel") {
-		t.Fatalf("expected a collision naming the port ALREEF_PORT makes the panel listen on, got %q", hit)
+		t.Fatalf("expected a collision naming the port VEILO_PORT makes the panel listen on, got %q", hit)
 	}
 }
 

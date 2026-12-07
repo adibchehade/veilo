@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
 )
 
 // TestPanelTLSAcceptsClientWithoutClientCert characterizes the invariant the

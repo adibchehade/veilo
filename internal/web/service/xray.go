@@ -13,15 +13,15 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawg"
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawgnet"
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/tuic"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/maskcompat"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/amneziawg"
+	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/tuic"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/util/maskcompat"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 var (

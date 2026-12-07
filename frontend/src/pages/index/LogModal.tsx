@@ -83,7 +83,7 @@ export default function LogModal({ open, onClose }: LogModalProps) {
   const parsedLogs = useMemo(() => logs.map(parseLogLine), [logs]);
 
   function download() {
-    FileManager.downloadTextFile(logs.join('\n'), 'alreef.log');
+    FileManager.downloadTextFile(logs.join('\n'), 'veilo.log');
   }
 
   const titleNode = (

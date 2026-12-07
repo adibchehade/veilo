@@ -6,10 +6,10 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 func TestWireguardDevicesQueryEmailRoundTrip(t *testing.T) {

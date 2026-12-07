@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 const legacyFinalRuleDelayTemplate = `{"outbounds":[{"protocol":"freedom","tag":"direct","settings":{"finalRules":[` +
@@ -66,7 +66,7 @@ func TestRewriteFreedomFinalRuleDelay(t *testing.T) {
 }
 
 func TestFreedomFinalRuleDelayFixRunsOnUpgradedPanels(t *testing.T) {
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
 	if err := InitDB(config.GetDBPath()); err != nil {
 		if strings.Contains(err.Error(), "CGO_ENABLED=0") {
 			t.Skipf("sqlite needs cgo: %v", err)

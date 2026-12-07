@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 
 	tu "github.com/mymmrac/telego/telegoutil"
 	"github.com/nicksnyder/go-i18n/v2/i18n"

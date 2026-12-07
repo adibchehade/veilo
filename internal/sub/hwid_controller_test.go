@@ -15,10 +15,10 @@ import (
 	"github.com/goccy/go-yaml"
 	"github.com/xtls/xray-core/infra/conf"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 func TestSubscriptionHwidReplacementRemovesRealNodes(t *testing.T) {
@@ -143,8 +143,8 @@ func initHwidSubRouter(t *testing.T, limit int, options ...SUBControllerOption) 
 		t.Fatalf("write subpage: %v", err)
 	}
 
-	t.Setenv("ALREEF_DB_FOLDER", tmp)
-	dbtest.InitDB(t, filepath.Join(tmp, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", tmp)
+	dbtest.InitDB(t, filepath.Join(tmp, "veilo.db"))
 
 	const subID = "sub-hwid-route"
 	const email = "route@example.com"

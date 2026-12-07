@@ -14,8 +14,8 @@ import (
 	statscommand "github.com/xtls/xray-core/app/stats/command"
 	"google.golang.org/grpc"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 type stubXrayStatsServer struct {
@@ -71,8 +71,8 @@ func TestXrayServiceAPIMutexConcurrentCallsRaceFree(t *testing.T) {
 	go func() { _ = srv.Serve(listener) }()
 	t.Cleanup(srv.Stop)
 
-	t.Setenv("ALREEF_BIN_FOLDER", t.TempDir())
-	t.Setenv("ALREEF_LOG_FOLDER", t.TempDir())
+	t.Setenv("VEILO_BIN_FOLDER", t.TempDir())
+	t.Setenv("VEILO_LOG_FOLDER", t.TempDir())
 	if err := os.WriteFile(xray.GetBinaryPath(), []byte(fakeXrayCore("26.11.9", true)), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -161,8 +161,8 @@ func TestGetBalancersStatusStallDoesNotBlockOverrideBalancer(t *testing.T) {
 		srv.Stop()
 	})
 
-	t.Setenv("ALREEF_BIN_FOLDER", t.TempDir())
-	t.Setenv("ALREEF_LOG_FOLDER", t.TempDir())
+	t.Setenv("VEILO_BIN_FOLDER", t.TempDir())
+	t.Setenv("VEILO_LOG_FOLDER", t.TempDir())
 	if err := os.WriteFile(xray.GetBinaryPath(), []byte(fakeXrayCore("26.11.9", true)), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -248,8 +248,8 @@ func TestRestartXray_SkipsUnchangedConfigEvenWhenPendingRestartArmed(t *testing.
 	}
 	setupSettingTestDB(t)
 	useFreeXrayAPIPort(t)
-	t.Setenv("ALREEF_BIN_FOLDER", t.TempDir())
-	t.Setenv("ALREEF_LOG_FOLDER", t.TempDir())
+	t.Setenv("VEILO_BIN_FOLDER", t.TempDir())
+	t.Setenv("VEILO_LOG_FOLDER", t.TempDir())
 	if err := os.WriteFile(xray.GetBinaryPath(), []byte(fakeXrayCore("26.11.9", true)), 0o755); err != nil {
 		t.Fatal(err)
 	}

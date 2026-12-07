@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
 
 	"github.com/xtls/xray-core/common/platform"
 	"github.com/xtls/xray-core/infra/conf"

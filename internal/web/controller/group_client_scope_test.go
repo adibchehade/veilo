@@ -11,10 +11,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
 )
 
 func TestGroupBulkAddResolvesInboundMembershipHTTP(t *testing.T) {
@@ -23,7 +23,7 @@ func TestGroupBulkAddResolvesInboundMembershipHTTP(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(cleanup)
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	db := database.GetDB()
 	first := model.Inbound{Tag: "source", Port: 50111, Protocol: model.VLESS, Settings: `{"clients":[{"email":"shared"}]}`}
 	second := model.Inbound{Tag: "other", Port: 50112, Protocol: model.VLESS, Settings: `{"clients":[{"email":"shared"},{"email":"other"}]}`}

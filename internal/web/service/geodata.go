@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray/geodata"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/xray/geodata"
 )
 
 // GeodataTokenIssue reports a routing token the running core would reject,
@@ -28,7 +28,7 @@ const (
 )
 
 // geodataStores keys the cache by asset directory rather than holding a single
-// store, so a changed ALREEF_BIN_FOLDER is picked up instead of being pinned to
+// store, so a changed VEILO_BIN_FOLDER is picked up instead of being pinned to
 // whatever the first call saw.
 var geodataStores sync.Map
 

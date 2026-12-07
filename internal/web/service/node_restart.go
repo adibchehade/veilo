@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
 
 	"gorm.io/gorm"
 )

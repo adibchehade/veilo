@@ -13,16 +13,16 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/locale"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
+	"github.com/adibchehade/veilo/v3/internal/web/locale"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestClientGetBySubIDHTTP(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	db := database.GetDB()
 	clients := []model.ClientRecord{
 		{Email: "alice@example.com", SubID: "shared_%", UUID: "alice-uuid", Enable: true},

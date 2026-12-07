@@ -3,7 +3,7 @@ package runtime
 import (
 	"sync"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // One pooled gRPC client serves local runtime operations; never use it for traffic stats, whose

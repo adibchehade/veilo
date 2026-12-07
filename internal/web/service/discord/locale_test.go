@@ -8,8 +8,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/eventbus"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/locale"
+	"github.com/adibchehade/veilo/v3/internal/eventbus"
+	"github.com/adibchehade/veilo/v3/internal/web/locale"
 )
 
 type fixedTgLang struct{}

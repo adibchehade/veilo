@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 // An address that matches is neither counted towards a client's IP limit nor

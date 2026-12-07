@@ -1,37 +1,37 @@
 ---
 title: Environment Variables
-description: Complete reference for alreef-ui's ALREEF_* environment variables — database, panel, logging, memory, node token encryption, and the tunnel health monitor.
+description: Complete reference for veilo's VEILO_* environment variables — database, panel, logging, memory, node token encryption, and the tunnel health monitor.
 icon: Variable
 ---
 
-alreef-ui reads its runtime configuration from `ALREEF_*` environment variables. On a
+veilo reads its runtime configuration from `VEILO_*` environment variables. On a
 script install the installer writes them to the service environment file
-(`/etc/default/alreef`, or `/etc/conf.d/alreef` / `/etc/sysconfig/alreef` depending on
+(`/etc/default/veilo`, or `/etc/conf.d/veilo` / `/etc/sysconfig/veilo` depending on
 the distro); for Docker you set them in `docker-compose.yml` or `docker run -e`.
 Defaults are sensible — set only what you need to change, then restart:
-`systemctl restart alreef`.
+`systemctl restart veilo`.
 
 ## Database
 
 | Variable                 | Default     | Description                                                          |
 | ------------------------ | ----------- | -------------------------------------------------------------------- |
-| `ALREEF_DB_TYPE`            | `sqlite`    | Backend: `sqlite`, or `postgres` (also accepts `postgresql` / `pg`). |
-| `ALREEF_DB_FOLDER`          | `/etc/alreef` | Folder for the SQLite database file (`alreef.db`).                     |
-| `ALREEF_DB_DSN`             | —           | PostgreSQL connection string (used when `ALREEF_DB_TYPE=postgres`).     |
-| `ALREEF_DB_MAX_OPEN_CONNS`  | —           | Max open connections in the PostgreSQL pool.                         |
-| `ALREEF_DB_MAX_IDLE_CONNS`  | —           | Max idle connections in the PostgreSQL pool.                         |
+| `VEILO_DB_TYPE`            | `sqlite`    | Backend: `sqlite`, or `postgres` (also accepts `postgresql` / `pg`). |
+| `VEILO_DB_FOLDER`          | `/etc/veilo` | Folder for the SQLite database file (`veilo.db`).                     |
+| `VEILO_DB_DSN`             | —           | PostgreSQL connection string (used when `VEILO_DB_TYPE=postgres`).     |
+| `VEILO_DB_MAX_OPEN_CONNS`  | —           | Max open connections in the PostgreSQL pool.                         |
+| `VEILO_DB_MAX_IDLE_CONNS`  | —           | Max idle connections in the PostgreSQL pool.                         |
 
-The default SQLite database path is `/etc/alreef/alreef.db`. See
+The default SQLite database path is `/etc/veilo/veilo.db`. See
 [Database](/docs/reference/database) for the SQLite ↔ PostgreSQL details.
 
 ## Panel
 
 | Variable                 | Default | Description                                                              |
 | ------------------------ | ------- | ------------------------------------------------------------------------ |
-| `ALREEF_PORT`               | —       | Override the panel port (1–65535). Takes precedence over the stored setting. |
-| `ALREEF_INIT_WEB_BASE_PATH` | `/`     | Initial web base path on **first** launch (e.g. `/panel`).               |
-| `ALREEF_ENABLE_FAIL2BAN`    | `true`  | Enable Fail2ban-based IP-limit enforcement.                              |
-| `ALREEF_SKIP_HSTS`          | `false` | Skip the HSTS header — set `true` when TLS is terminated by a reverse proxy. |
+| `VEILO_PORT`               | —       | Override the panel port (1–65535). Takes precedence over the stored setting. |
+| `VEILO_INIT_WEB_BASE_PATH` | `/`     | Initial web base path on **first** launch (e.g. `/panel`).               |
+| `VEILO_ENABLE_FAIL2BAN`    | `true`  | Enable Fail2ban-based IP-limit enforcement.                              |
+| `VEILO_SKIP_HSTS`          | `false` | Skip the HSTS header — set `true` when TLS is terminated by a reverse proxy. |
 
 ## Node token encryption
 
@@ -41,9 +41,9 @@ default. Encryption at rest is opt-in and fails closed: with any mode other than
 
 | Variable                  | Default                         | Description                                                                                                                                                            |
 | ------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NODE_TOKEN_ENCRYPTION`   | `off`                           | `off`, `migration` (reads accept plaintext or ciphertext, writes encrypt), or `required` (same writes, startup fails without a key). Note the missing `ALREEF_` prefix.    |
-| `ALREEF_NODE_TOKEN_KEY_FILE` | `/etc/alreef/node_token_key.json` | JSON keyring, mode `0600` or stricter (not checked on Windows, where NTFS permissions protect it). Loaded first.                                                       |
-| `ALREEF_NODE_TOKEN_KEY`      | —                               | A single base64 32-byte key, read only when the key file fails to load. Its key id is fixed to `env`, so it cannot rotate.                                              |
+| `NODE_TOKEN_ENCRYPTION`   | `off`                           | `off`, `migration` (reads accept plaintext or ciphertext, writes encrypt), or `required` (same writes, startup fails without a key). Note the missing `VEILO_` prefix.    |
+| `VEILO_NODE_TOKEN_KEY_FILE` | `/etc/veilo/node_token_key.json` | JSON keyring, mode `0600` or stricter (not checked on Windows, where NTFS permissions protect it). Loaded first.                                                       |
+| `VEILO_NODE_TOKEN_KEY`      | —                               | A single base64 32-byte key, read only when the key file fails to load. Its key id is fixed to `env`, so it cannot rotate.                                              |
 
 The key file names the active key plus every older key still needed to decrypt:
 
@@ -56,21 +56,21 @@ command-line arguments. After enabling a mode, re-encrypt the rows already in
 the database under the active key:
 
 ```bash
-alreef encrypt-tokens
+veilo encrypt-tokens
 ```
 
 That covers node rows; the PIA token is re-encrypted the next time it is read.
 To rotate, add the new key to `keys`, point `active` at it, keep the old key for
-decryption, and run `alreef encrypt-tokens` again.
+decryption, and run `veilo encrypt-tokens` again.
 
 ## Logging & binaries
 
 | Variable         | Default          | Description                                                 |
 | ---------------- | ---------------- | ----------------------------------------------------------- |
-| `ALREEF_LOG_LEVEL`  | `info`           | `debug`, `info`, `notice`, `warning`, or `error`.           |
-| `ALREEF_DEBUG`      | `false`          | Debug mode (forces log level to `debug`).                   |
-| `ALREEF_LOG_FOLDER` | `/var/log/alreef`  | Log output directory.                                       |
-| `ALREEF_BIN_FOLDER` | `bin`            | Folder for the Xray-core binary and geosite/geoip files.    |
+| `VEILO_LOG_LEVEL`  | `info`           | `debug`, `info`, `notice`, `warning`, or `error`.           |
+| `VEILO_DEBUG`      | `false`          | Debug mode (forces log level to `debug`).                   |
+| `VEILO_LOG_FOLDER` | `/var/log/veilo`  | Log output directory.                                       |
+| `VEILO_BIN_FOLDER` | `bin`            | Folder for the Xray-core binary and geosite/geoip files.    |
 
 ## Memory & profiling
 
@@ -79,11 +79,11 @@ knobs — leave them unset unless you're tuning a constrained host.
 
 | Variable                      | Default | Description                                                       |
 | ----------------------------- | ------- | ----------------------------------------------------------------- |
-| `ALREEF_GOGC`                    | —       | Go GC target percentage; lower = less RAM, slightly more CPU.     |
-| `ALREEF_MEMORY_RELEASE_INTERVAL` | —       | Minutes between `FreeOSMemory` calls; `0` disables.               |
-| `ALREEF_MEMORY_LIMIT`            | —       | Go soft memory limit in **MiB**.                                  |
+| `VEILO_GOGC`                    | —       | Go GC target percentage; lower = less RAM, slightly more CPU.     |
+| `VEILO_MEMORY_RELEASE_INTERVAL` | —       | Minutes between `FreeOSMemory` calls; `0` disables.               |
+| `VEILO_MEMORY_LIMIT`            | —       | Go soft memory limit in **MiB**.                                  |
 | `GOMEMLIMIT`                  | —       | Go-syntax soft limit (e.g. `400MiB`); takes precedence over above.|
-| `ALREEF_PPROF`                   | `false` | Expose pprof profiling on `127.0.0.1:6060`.                       |
+| `VEILO_PPROF`                   | `false` | Expose pprof profiling on `127.0.0.1:6060`.                       |
 
 ## Xray
 
@@ -99,16 +99,16 @@ clients, so enable it deliberately.
 
 | Variable                      | Default                                      | Description                                                       |
 | ----------------------------- | -------------------------------------------- | ----------------------------------------------------------------- |
-| `ALREEF_TUNNEL_HEALTH_MONITOR`   | `false`                                      | Enable the monitor.                                               |
-| `ALREEF_TUNNEL_HEALTH_PROXY`     | —                                            | Proxy to send the probe through, e.g. `socks5://127.0.0.1:1080`. Empty = only checks host connectivity. |
-| `ALREEF_TUNNEL_HEALTH_URL`       | `https://www.cloudflare.com/cdn-cgi/trace`   | URL to probe.                                                     |
-| `ALREEF_TUNNEL_HEALTH_INTERVAL`  | `30s`                                        | Interval between probes.                                         |
-| `ALREEF_TUNNEL_HEALTH_TIMEOUT`   | `10s`                                        | Per-probe timeout.                                               |
-| `ALREEF_TUNNEL_HEALTH_FAILURES`  | `3`                                          | Consecutive failures before a restart.                          |
-| `ALREEF_TUNNEL_HEALTH_COOLDOWN`  | `5m`                                         | Minimum delay between restarts.                                 |
+| `VEILO_TUNNEL_HEALTH_MONITOR`   | `false`                                      | Enable the monitor.                                               |
+| `VEILO_TUNNEL_HEALTH_PROXY`     | —                                            | Proxy to send the probe through, e.g. `socks5://127.0.0.1:1080`. Empty = only checks host connectivity. |
+| `VEILO_TUNNEL_HEALTH_URL`       | `https://www.cloudflare.com/cdn-cgi/trace`   | URL to probe.                                                     |
+| `VEILO_TUNNEL_HEALTH_INTERVAL`  | `30s`                                        | Interval between probes.                                         |
+| `VEILO_TUNNEL_HEALTH_TIMEOUT`   | `10s`                                        | Per-probe timeout.                                               |
+| `VEILO_TUNNEL_HEALTH_FAILURES`  | `3`                                          | Consecutive failures before a restart.                          |
+| `VEILO_TUNNEL_HEALTH_COOLDOWN`  | `5m`                                         | Minimum delay between restarts.                                 |
 
 ## Unattended install
 
 | Variable             | Description                                                                                  |
 | -------------------- | -------------------------------------------------------------------------------------------- |
-| `ALREEF_NONINTERACTIVE` | Set to `1` (or run with no TTY) to install with zero prompts; generated credentials are written to `/etc/alreef/install-result.env`. See [Installation](/docs/guide/installation#unattended--cloud-init). |
+| `VEILO_NONINTERACTIVE` | Set to `1` (or run with no TTY) to install with zero prompts; generated credentials are written to `/etc/veilo/install-result.env`. See [Installation](/docs/guide/installation#unattended--cloud-init). |

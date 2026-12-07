@@ -25,15 +25,15 @@ import (
 	"github.com/robfig/cron/v3"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/global"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
+	"github.com/adibchehade/veilo/v3/internal/web/global"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // nodeUnderContract serves the production router as a node and records every
@@ -47,8 +47,8 @@ type nodeUnderContract struct {
 func startContractNode(t *testing.T) *nodeUnderContract {
 	t.Helper()
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 	prevMgr := runtime.GetManager()
 	runtime.SetManager(runtime.NewManager(runtime.LocalDeps{APIPort: func() int { return 0 }, SetNeedRestart: func() {}}))
 	t.Cleanup(func() { runtime.SetManager(prevMgr) })

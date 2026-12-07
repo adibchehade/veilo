@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawg"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/amneziawg"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
 )
 
 // TestGenAmneziaWGLinkFields covers the real AmneziaVPN app's vpn:// scheme:

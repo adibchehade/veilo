@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/sub"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/sub"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // seedLinkedClient binds email to tgID on one VLESS inbound per remark, with the

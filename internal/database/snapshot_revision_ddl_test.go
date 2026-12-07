@@ -14,19 +14,19 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func snapshotRevisionDDLDB(t testing.TB, dialect string) (*gorm.DB, func() *gorm.DB) {
 	t.Helper()
 	driver := sqlite.Open(filepath.Join(t.TempDir(), "ddl.db"))
 	if dialect == DialectPostgres {
-		dsn := os.Getenv("ALREEF_TEST_PG_DSN")
+		dsn := os.Getenv("VEILO_TEST_PG_DSN")
 		if dsn == "" {
-			dsn = os.Getenv("ALREEF_DB_DSN")
+			dsn = os.Getenv("VEILO_DB_DSN")
 		}
 		if dsn == "" {
-			t.Skip("set ALREEF_TEST_PG_DSN for PostgreSQL DDL tests")
+			t.Skip("set VEILO_TEST_PG_DSN for PostgreSQL DDL tests")
 		}
 		admin, err := gorm.Open(postgres.Open(dsn), &gorm.Config{Logger: logger.Discard})
 		if err != nil {

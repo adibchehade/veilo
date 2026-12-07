@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 func TestIsNewerVersion(t *testing.T) {
@@ -260,7 +260,7 @@ func TestAcquireUpdateSlotHardCeilingOverridesLiveness(t *testing.T) {
 // at the in-memory started-at timestamp, never at the status file's own
 // terminal state.
 func TestAcquireUpdateSlotReleasesOnTerminalStatus(t *testing.T) {
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
 	resetUpdateSlot(t)
 	path := config.GetUpdateStatusFilePath()
 
@@ -280,7 +280,7 @@ func TestAcquireUpdateSlotReleasesOnTerminalStatus(t *testing.T) {
 // by some earlier, unrelated run (different runID) must not be mistaken for
 // this run finishing.
 func TestAcquireUpdateSlotIgnoresStaleUnrelatedStatus(t *testing.T) {
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
 	resetUpdateSlot(t)
 	path := config.GetUpdateStatusFilePath()
 
@@ -324,7 +324,7 @@ func TestAcquireUpdateSlotConcurrency(t *testing.T) {
 }
 
 func TestGetUpdateStatus(t *testing.T) {
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
 	path := config.GetUpdateStatusFilePath()
 	svc := &PanelService{}
 

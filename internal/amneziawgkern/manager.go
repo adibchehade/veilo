@@ -14,8 +14,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawg"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/amneziawg"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 // commandTimeout bounds every awg/ip/nft/iptables invocation.
@@ -295,7 +295,7 @@ func (m *Manager) removeForwardRules(name string) {
 	}
 }
 
-func forwardComment(name string) string { return "alreef-ui:" + name }
+func forwardComment(name string) string { return "veilo:" + name }
 
 func hasCommentTag(fields []string, tag string) bool {
 	for i := 0; i+1 < len(fields); i++ {

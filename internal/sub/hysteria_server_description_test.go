@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 // #6738: without the host's Description on hysteria(2):// links, Happ falls back

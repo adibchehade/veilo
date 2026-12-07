@@ -5,11 +5,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/tuic"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/websocket"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/tuic"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/websocket"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 const defaultTuicSpeedSampleInterval = 10 * time.Second

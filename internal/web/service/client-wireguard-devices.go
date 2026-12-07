@@ -11,10 +11,10 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
 )
 
 type WireguardDeviceInbound struct {

@@ -10,9 +10,9 @@ import (
 	"github.com/xtls/xray-core/app/proxyman/command"
 	"github.com/xtls/xray-core/proxy/wireguard"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestWireguardDeviceChangesKeepOtherCorePeers(t *testing.T) {

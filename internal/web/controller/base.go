@@ -1,13 +1,13 @@
-// Package controller provides HTTP request handlers and controllers for the alreef-ui web management panel.
+// Package controller provides HTTP request handlers and controllers for the veilo web management panel.
 // It handles routing, authentication, and API endpoints for managing Xray inbounds, settings, and more.
 package controller
 
 import (
 	"net/http"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/locale"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/session"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/web/locale"
+	"github.com/adibchehade/veilo/v3/internal/web/session"
 
 	"github.com/gin-gonic/gin"
 )

@@ -11,7 +11,7 @@ import (
 
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 func TestMain(m *testing.M) {
@@ -166,13 +166,13 @@ func TestMonitorSuccessResetsFailures(t *testing.T) {
 }
 
 func TestConfigFromEnvParsesValues(t *testing.T) {
-	t.Setenv("ALREEF_TUNNEL_HEALTH_MONITOR", "true")
-	t.Setenv("ALREEF_TUNNEL_HEALTH_URL", "https://example.com/health")
-	t.Setenv("ALREEF_TUNNEL_HEALTH_PROXY", "socks5://127.0.0.1:1080")
-	t.Setenv("ALREEF_TUNNEL_HEALTH_INTERVAL", "15s")
-	t.Setenv("ALREEF_TUNNEL_HEALTH_TIMEOUT", "3s")
-	t.Setenv("ALREEF_TUNNEL_HEALTH_FAILURES", "4")
-	t.Setenv("ALREEF_TUNNEL_HEALTH_COOLDOWN", "2m")
+	t.Setenv("VEILO_TUNNEL_HEALTH_MONITOR", "true")
+	t.Setenv("VEILO_TUNNEL_HEALTH_URL", "https://example.com/health")
+	t.Setenv("VEILO_TUNNEL_HEALTH_PROXY", "socks5://127.0.0.1:1080")
+	t.Setenv("VEILO_TUNNEL_HEALTH_INTERVAL", "15s")
+	t.Setenv("VEILO_TUNNEL_HEALTH_TIMEOUT", "3s")
+	t.Setenv("VEILO_TUNNEL_HEALTH_FAILURES", "4")
+	t.Setenv("VEILO_TUNNEL_HEALTH_COOLDOWN", "2m")
 
 	cfg := ConfigFromEnv()
 

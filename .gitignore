@@ -17,14 +17,14 @@ tmp/
 # Ignore build and distribution directories
 backup/
 bin/
-alreef/
+veilo/
 dist/
 release/
 node_modules
 
 # Ignore compiled binaries
 main
-alreef-ui
+veilo
 
 # Ignore OS specific files
 .DS_Store
@@ -33,9 +33,9 @@ Thumbs.db
 # Ignore Go build files
 *.exe
 *.syso
-alreef.db
-alreef.db-shm
-alreef.db-wal
+veilo.db
+veilo.db-shm
+veilo.db-wal
 system_metrics.gob
 *.dump
 

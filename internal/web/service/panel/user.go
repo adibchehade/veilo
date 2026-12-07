@@ -7,13 +7,13 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
-	ldaputil "github.com/adibchehade/alreef-ui/v3/internal/util/ldap"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/totp"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
+	ldaputil "github.com/adibchehade/veilo/v3/internal/util/ldap"
+	"github.com/adibchehade/veilo/v3/internal/util/totp"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 // UserService provides business logic for user management and authentication.

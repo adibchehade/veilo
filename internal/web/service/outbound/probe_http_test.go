@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // stubProcess implements batchProcess without an xray binary. When serveSocks
@@ -132,7 +132,7 @@ func withStubProcess(t *testing.T, factory func(cfg *xray.Config, configPath str
 	t.Helper()
 	// createTestConfigPath writes into the bin folder, which doesn't exist
 	// when running tests from the package directory.
-	t.Setenv("ALREEF_BIN_FOLDER", t.TempDir())
+	t.Setenv("VEILO_BIN_FOLDER", t.TempDir())
 	orig := newBatchProcess
 	newBatchProcess = factory
 	t.Cleanup(func() { newBatchProcess = orig })

@@ -11,13 +11,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/locale"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/discord"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
+	"github.com/adibchehade/veilo/v3/internal/web/locale"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service/discord"
 )
 
 func TestValidateRegex(t *testing.T) {
@@ -57,8 +57,8 @@ func TestValidateRegex(t *testing.T) {
 }
 
 func TestAPITokenMutationRoutesEnforceExpectedScope(t *testing.T) {
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	row := &model.ApiToken{Name: "route-scope", Token: crypto.HashTokenSHA256("token"), Enabled: true, Scope: model.ApiScopeNodeSync}
 	if err := database.GetDB().Create(row).Error; err != nil {
 		t.Fatalf("seed token: %v", err)
@@ -92,8 +92,8 @@ func TestAPITokenMutationRoutesEnforceExpectedScope(t *testing.T) {
 // GHSA-xqqw-jqqv-99h6: a save that keeps 2FA enabled must not be able to
 // rebind the authenticator without presenting a current code.
 func TestUpdateSettingRequiresCodeToReplaceTwoFactorToken(t *testing.T) {
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 
 	settingService := service.SettingService{}
 	if err := settingService.SetTwoFactorToken("ORIGINALSECRET234567"); err != nil {
@@ -189,8 +189,8 @@ func TestTestDiscordEndpoint(t *testing.T) {
 	}
 
 	// Setup DB
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	t.Cleanup(func() { SetDiscordService(nil) })
 
 	settingService := service.SettingService{}

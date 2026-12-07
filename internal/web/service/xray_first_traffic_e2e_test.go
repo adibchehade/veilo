@@ -18,8 +18,8 @@ import (
 	"github.com/google/uuid"
 	stats "github.com/xtls/xray-core/app/stats/command"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestManagedXrayFirstTrafficAfterStartAndReplacement(t *testing.T) {
@@ -29,8 +29,8 @@ func TestManagedXrayFirstTrafficAfterStartAndReplacement(t *testing.T) {
 	}
 	db := initTrafficTestDB(t)
 	dir := t.TempDir()
-	t.Setenv("ALREEF_BIN_FOLDER", dir)
-	t.Setenv("ALREEF_LOG_FOLDER", dir)
+	t.Setenv("VEILO_BIN_FOLDER", dir)
+	t.Setenv("VEILO_LOG_FOLDER", dir)
 	t.Cleanup(func() {
 		if t.Failed() {
 			data, _ := os.ReadFile(filepath.Join(dir, "error.log"))

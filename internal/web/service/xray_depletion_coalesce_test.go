@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	noderuntime "github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	noderuntime "github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 
 	"github.com/xtls/xray-core/app/proxyman/command"
 	"google.golang.org/grpc"
@@ -47,8 +47,8 @@ func setupDepletionCoreFixture(t *testing.T, email string) (*model.Inbound, *xra
 		sessionDropCoveredGen.Store(oldCov)
 	})
 
-	t.Setenv("ALREEF_BIN_FOLDER", t.TempDir())
-	t.Setenv("ALREEF_LOG_FOLDER", t.TempDir())
+	t.Setenv("VEILO_BIN_FOLDER", t.TempDir())
+	t.Setenv("VEILO_LOG_FOLDER", t.TempDir())
 	if err := os.WriteFile(xray.GetBinaryPath(), []byte(fakeXrayCore("26.10.21", true)), 0o755); err != nil {
 		t.Fatal(err)
 	}

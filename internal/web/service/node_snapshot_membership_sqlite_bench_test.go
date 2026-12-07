@@ -11,14 +11,14 @@ import (
 	"github.com/shirou/gopsutil/v4/process"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestSQLiteMembershipTriggerBulkCost(t *testing.T) {
-	if os.Getenv("ALREEF_SQLITE_MEMBERSHIP_COST") != "1" || os.Getenv("ALREEF_DB_TYPE") == "postgres" {
-		t.Skip("set ALREEF_SQLITE_MEMBERSHIP_COST=1 on SQLite to measure the bulk trigger cost")
+	if os.Getenv("VEILO_SQLITE_MEMBERSHIP_COST") != "1" || os.Getenv("VEILO_DB_TYPE") == "postgres" {
+		t.Skip("set VEILO_SQLITE_MEMBERSHIP_COST=1 on SQLite to measure the bulk trigger cost")
 	}
 	path := filepath.Join(t.TempDir(), "membership-cost.db")
 	dbtest.InitDB(t, path)

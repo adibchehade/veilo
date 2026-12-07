@@ -122,8 +122,6 @@
     "routing": "Định tuyến",
     "outbounds": "Outbound",
     "apiDocs": "Tài liệu API",
-    "donate": "Quyên góp",
-    "sponsors": "Nhà tài trợ",
     "hosts": "Hosts",
     "docs": "Tài liệu",
     "openMenu": "Mở menu",
@@ -165,7 +163,7 @@
       "xrayUpdates": "Cập nhật Xray",
       "xraySwitchClickDesk": "Hãy lựa chọn thận trọng, vì các phiên bản cũ có thể không tương thích với các cấu hình hiện tại.",
       "updatePanel": "Cập nhật Panel",
-      "panelUpdateDesc": "Điều này sẽ cập nhật Alreef lên bản phát hành mới nhất và khởi động lại dịch vụ panel.",
+      "panelUpdateDesc": "Điều này sẽ cập nhật Veilo lên bản phát hành mới nhất và khởi động lại dịch vụ panel.",
       "currentPanelVersion": "Phiên bản panel hiện tại",
       "latestPanelVersion": "Phiên bản panel mới nhất",
       "panelUpToDate": "Panel đã được cập nhật",
@@ -230,10 +228,10 @@
       "xraySwitchVersionDialogDesc": "Hành động này sẽ thay đổi phiên bản Xray thành #version#.",
       "xraySwitchVersionPopover": "Xray đã được cập nhật thành công",
       "panelUpdateDialog": "Bạn có chắc muốn cập nhật panel không?",
-      "panelUpdateDialogDesc": "Điều này sẽ cập nhật Alreef lên #version# và khởi động lại dịch vụ panel.",
+      "panelUpdateDialogDesc": "Điều này sẽ cập nhật Veilo lên #version# và khởi động lại dịch vụ panel.",
       "panelUpdateStartedPopover": "Bắt đầu cập nhật panel",
       "panelUpdateFailedTitle": "Cập nhật panel thất bại",
-      "panelUpdateFailedDesc": "Bản cập nhật không hoàn tất thành công. Hãy kiểm tra nhật ký máy chủ, hoặc chạy 'alreef update' từ dòng lệnh.",
+      "panelUpdateFailedDesc": "Bản cập nhật không hoàn tất thành công. Hãy kiểm tra nhật ký máy chủ, hoặc chạy 'veilo update' từ dòng lệnh.",
       "panelUpdateUnknownTitle": "Không thể xác nhận việc cập nhật đã hoàn tất",
       "panelUpdateUnknownDesc": "Panel không báo cáo kết quả kịp thời. Hãy tải lại trang để kiểm tra phiên bản hiện tại, hoặc kiểm tra nhật ký máy chủ.",
       "geofileUpdateDialog": "Bạn có chắc chắn muốn cập nhật geofile không?",
@@ -969,7 +967,7 @@
       "unblockHwidConfirm": "Cho phép thiết bị này lấy lại gói đăng ký này?",
       "hwidBlockHint": "Lệnh chặn thiết bị áp dụng cho gói đăng ký này ngay cả khi giới hạn HWID là 0. Xóa danh sách không bỏ chặn.",
       "clearHwidsConfirm": "Xóa tất cả thiết bị không bị chặn? Chúng sẽ đăng ký lại khi lấy gói đăng ký lần tới. Thiết bị bị chặn vẫn bị chặn.",
-      "limitIpFail2banMissing": "Fail2ban chưa được cài đặt nên không thể áp dụng giới hạn IP. Hãy cài đặt Fail2ban từ menu bash alreef để bật tùy chọn này.",
+      "limitIpFail2banMissing": "Fail2ban chưa được cài đặt nên không thể áp dụng giới hạn IP. Hãy cài đặt Fail2ban từ menu bash veilo để bật tùy chọn này.",
       "limitIpFail2banWindows": "Fail2ban không khả dụng trên Windows nên không thể áp dụng giới hạn IP.",
       "limitIpDisabled": "Tính năng giới hạn IP đã bị tắt trên máy chủ này.",
       "password": "Mật khẩu",
@@ -1521,7 +1519,7 @@
       "subAnnounce": "Thông báo",
       "subAnnounceDesc": "Văn bản thông báo hiển thị trong ứng dụng VPN. Hỗ trợ token định danh khách hàng: {{EMAIL}}, {{ID}}, {{SHORT_ID}}, {{SUB_ID}}, {{TELEGRAM_ID}}.",
       "subThemeDir": "Thư mục giao diện Đăng ký",
-      "subThemeDirDesc": "Đường dẫn tuyệt đối đến thư mục chứa mẫu tùy chỉnh (index.html/sub.html) cho trang đăng ký (ví dụ: /etc/alreef-ui/sub_templates/my-theme/). Để trống để dùng trang mặc định.",
+      "subThemeDirDesc": "Đường dẫn tuyệt đối đến thư mục chứa mẫu tùy chỉnh (index.html/sub.html) cho trang đăng ký (ví dụ: /etc/veilo/sub_templates/my-theme/). Để trống để dùng trang mặc định.",
       "subThemeDirDocs": "Hướng dẫn mẫu ↗",
       "subEnableRouting": "Bật định tuyến",
       "happLinkEnable": "Liên kết đăng ký được mã hóa",
@@ -2756,15 +2754,6 @@
         "badVlessRoute": "Nhập một số duy nhất từ 0 đến 65535"
       },
       "dragToReorder": "Kéo để sắp xếp lại {name}"
-    },
-    "sponsors": {
-      "title": "Nhà tài trợ",
-      "intro": "Các công ty hỗ trợ phát triển Alreef. Liên kết tài trợ mở trong tab mới.",
-      "become": "Trở thành nhà tài trợ",
-      "tag": "Tài trợ",
-      "visit": "Truy cập",
-      "yourBrand": "Thương hiệu của bạn ở đây",
-      "yourBrandText": "Đưa công ty bạn đến hàng nghìn quản trị viên máy chủ mở Alreef mỗi ngày."
     }
   },
   "tgbot": {
@@ -2808,7 +2797,7 @@
       "report": "🕰 Báo cáo định kỳ: {{ .RunTime }}\r\n",
       "datetime": "⏰ Ngày-Giờ: {{ .DateTime }}\r\n",
       "hostname": "💻 Host: {{ .Hostname }}\r\n",
-      "version": "🚀 Phiên bản Alreef: {{ .Version }}\r\n",
+      "version": "🚀 Phiên bản Veilo: {{ .Version }}\r\n",
       "xrayVersion": "📡 Phiên bản Xray: {{ .XrayVersion }}\r\n",
       "ipv6": "🌐 IPv6: {{ .IPv6 }}\r\n",
       "ipv4": "🌐 IPv4: {{ .IPv4 }}\r\n",
@@ -3031,10 +3020,10 @@
   },
   "discord": {
     "test": {
-      "title": "Kiểm tra thông báo Discord của alreef-ui",
+      "title": "Kiểm tra thông báo Discord của veilo",
       "body": "Đây là thông báo thử nghiệm xác nhận rằng thông báo Discord đã được cấu hình đúng."
     },
-    "footer": "Bảng điều khiển alreef-ui",
+    "footer": "Bảng điều khiển veilo",
     "fields": {
       "panelVersion": "Phiên bản bảng điều khiển",
       "xrayCore": "Lõi Xray",
@@ -3069,13 +3058,13 @@
       "loginFailed": "Đăng nhập thất bại"
     },
     "report": {
-      "title": "📊 Báo cáo trạng thái alreef-ui",
+      "title": "📊 Báo cáo trạng thái veilo",
       "summary": "Báo cáo định kỳ trạng thái máy chủ và proxy của **{{ .Host }}**",
-      "footer": "Báo cáo định kỳ alreef-ui • Lịch: {{ .RunTime }}"
+      "footer": "Báo cáo định kỳ veilo • Lịch: {{ .RunTime }}"
     },
     "commands": {
-      "helpTitle": "🤖 Lệnh bot Discord của alreef-ui",
-      "helpDescription": "Các lệnh có sẵn để giám sát và quản lý máy chủ alreef-ui:",
+      "helpTitle": "🤖 Lệnh bot Discord của veilo",
+      "helpDescription": "Các lệnh có sẵn để giám sát và quản lý máy chủ veilo:",
       "helpStatus": "Hiển thị tải hệ thống, RAM, CPU, kết nối và người dùng trực tuyến",
       "helpReport": "Tạo báo cáo trạng thái đầy đủ (kèm bản sao lưu CSDL nếu được cấu hình)",
       "helpBackup": "Gửi ngay tệp sao lưu cơ sở dữ liệu",
@@ -3083,10 +3072,10 @@
       "helpInbounds": "Liệt kê tất cả inbound đã cấu hình kèm cổng và thống kê máy khách",
       "helpRestart": "Khởi động lại lõi Xray",
       "helpHelp": "Hiển thị danh sách lệnh này",
-      "statusTitle": "⚡ Trạng thái máy chủ alreef-ui",
+      "statusTitle": "⚡ Trạng thái máy chủ veilo",
       "statusDescription": "Chỉ số vận hành hiện tại của **{{ .Host }}**",
       "backupTitle": "🗄️ Sao lưu cơ sở dữ liệu",
-      "backupDescription": "Bản sao lưu alreef-ui được tạo lúc `{{ .Time }}`",
+      "backupDescription": "Bản sao lưu veilo được tạo lúc `{{ .Time }}`",
       "backupUnavailable": "❌ Dịch vụ sao lưu không khả dụng",
       "backupFailed": "❌ Không thể đọc bản sao lưu cơ sở dữ liệu: {{ .Error }}",
       "usageHint": "⚠️ Cách dùng: `!usage <email>` hoặc `/usage <email>`",
@@ -3136,14 +3125,14 @@
   },
   "wechat": {
     "test": {
-      "title": "Kiểm tra thông báo WeChat của alreef-ui",
-      "body": "Đây là thông báo thử nghiệm từ alreef-ui. Không bao gồm tệp cơ sở dữ liệu hoặc cấu hình."
+      "title": "Kiểm tra thông báo WeChat của veilo",
+      "body": "Đây là thông báo thử nghiệm từ veilo. Không bao gồm tệp cơ sở dữ liệu hoặc cấu hình."
     },
     "report": {
-      "title": "Báo cáo trạng thái alreef-ui",
+      "title": "Báo cáo trạng thái veilo",
       "counts": "Tổng: {{ .Total }} | Đã tắt: {{ .Disabled }} | Hết hạn: {{ .Expired }} | Hết lưu lượng: {{ .Depleted }}",
-      "trafficUsed": "Lưu lượng alreef-ui đã dùng",
-      "trafficRemaining": "Lưu lượng alreef-ui còn lại",
+      "trafficUsed": "Lưu lượng veilo đã dùng",
+      "trafficRemaining": "Lưu lượng veilo còn lại",
       "trafficQuotaUnset": "Chưa đặt hạn mức"
     }
   }

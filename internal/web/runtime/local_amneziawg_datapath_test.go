@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawgnet"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/wireguard"
 )
 
 // datapathInbound builds a minimal AmneziaWG inbound, kernel mode on or off.

@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 type failingListener struct{ err error }

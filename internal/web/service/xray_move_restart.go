@@ -9,10 +9,10 @@ import (
 	stats "github.com/xtls/xray-core/app/stats/command"
 	"google.golang.org/grpc"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/inboundmove"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/inboundmove"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // RestartXrayAfterInboundMove is an optional local restart after ownership and cleanup are verified.

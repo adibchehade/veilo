@@ -10,8 +10,8 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/cronspec"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/util/cronspec"
 )
 
 type Msg struct {

@@ -7,16 +7,16 @@ import (
 	"flag"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/panel"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/service/panel"
 )
 
 func newTokenCLIEnv(t *testing.T) {
 	t.Helper()
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
 	dbtest.InitDB(t, config.GetDBPath())
 }
 

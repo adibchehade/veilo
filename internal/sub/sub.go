@@ -1,4 +1,4 @@
-// Package sub provides subscription server functionality for the alreef-ui panel,
+// Package sub provides subscription server functionality for the veilo panel,
 // including HTTP/HTTPS servers for serving subscription links and JSON configurations.
 package sub
 
@@ -15,12 +15,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/locale"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/middleware"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/network"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/web/locale"
+	"github.com/adibchehade/veilo/v3/internal/web/middleware"
+	"github.com/adibchehade/veilo/v3/internal/web/network"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 
 	"github.com/gin-gonic/gin"
 )

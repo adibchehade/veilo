@@ -2,24 +2,24 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./media/alreef-ui-dark.png">
-    <img alt="alreef-ui" src="./media/alreef-ui-light.png">
+    <source media="(prefers-color-scheme: dark)" srcset="./media/veilo-dark.png">
+    <img alt="veilo" src="./media/veilo-light.png">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/adibchehade/alreef-ui/releases"><img src="https://img.shields.io/github/v/release/adibchehade/alreef-ui" alt="Release"></a>
-  <a href="https://github.com/adibchehade/alreef-ui/actions"><img src="https://img.shields.io/github/actions/workflow/status/adibchehade/alreef-ui/release.yml.svg" alt="Build"></a>
-  <a href="#"><img src="https://img.shields.io/github/go-mod/go-version/adibchehade/alreef-ui.svg" alt="GO Version"></a>
-  <a href="https://github.com/adibchehade/alreef-ui/releases/latest"><img src="https://img.shields.io/github/downloads/adibchehade/alreef-ui/total.svg" alt="Downloads"></a>
+  <a href="https://github.com/adibchehade/veilo/releases"><img src="https://img.shields.io/github/v/release/adibchehade/veilo" alt="Release"></a>
+  <a href="https://github.com/adibchehade/veilo/actions"><img src="https://img.shields.io/github/actions/workflow/status/adibchehade/veilo/release.yml.svg" alt="Build"></a>
+  <a href="#"><img src="https://img.shields.io/github/go-mod/go-version/adibchehade/veilo.svg" alt="GO Version"></a>
+  <a href="https://github.com/adibchehade/veilo/releases/latest"><img src="https://img.shields.io/github/downloads/adibchehade/veilo/total.svg" alt="Downloads"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.en.html"><img src="https://img.shields.io/badge/license-GPL%20V3-blue.svg?longCache=true" alt="License"></a>
-  <a href="https://pkg.go.dev/github.com/adibchehade/alreef-ui/v3"><img src="https://pkg.go.dev/badge/github.com/adibchehade/alreef-ui/v3.svg" alt="Go Reference"></a>
+  <a href="https://pkg.go.dev/github.com/adibchehade/veilo/v3"><img src="https://pkg.go.dev/badge/github.com/adibchehade/veilo/v3.svg" alt="Go Reference"></a>
   <a href="https://docs.alreef.es"><img src="https://img.shields.io/badge/docs-docs.alreef.es-22d3ee" alt="Documentation"></a>
 </p>
 
-**Alreef** هي لوحة تحكم ويب متقدمة ومفتوحة المصدر لإدارة خوادم [Xray-core](https://github.com/XTLS/Xray-core). توفّر واجهة نظيفة ومتعددة اللغات لنشر وتكوين ومراقبة مجموعة واسعة من بروتوكولات الوكيل وVPN — من خادم VPS واحد إلى عمليات النشر متعددة العقد.
+**Veilo** هي لوحة تحكم ويب متقدمة ومفتوحة المصدر لإدارة خوادم [Xray-core](https://github.com/XTLS/Xray-core). توفّر واجهة نظيفة ومتعددة اللغات لنشر وتكوين ومراقبة مجموعة واسعة من بروتوكولات الوكيل وVPN — من خادم VPS واحد إلى عمليات النشر متعددة العقد.
 
-تم بناء Alreef كنسخة محسّنة (fork) من مشروع Alreef الأصلي، وتضيف دعمًا أوسع للبروتوكولات، واستقرارًا محسّنًا، ومحاسبة للترافيك لكل عميل، والعديد من ميزات تحسين تجربة الاستخدام.
+تم بناء Veilo كنسخة محسّنة (fork) من مشروع Veilo الأصلي، وتضيف دعمًا أوسع للبروتوكولات، واستقرارًا محسّنًا، ومحاسبة للترافيك لكل عميل، والعديد من ميزات تحسين تجربة الاستخدام.
 
 > [!IMPORTANT]
 > هذا المشروع مخصص للاستخدام الشخصي فقط. يرجى عدم استخدامه لأغراض غير قانونية أو في بيئة إنتاجية.
@@ -39,7 +39,7 @@
 - **خادم اشتراك مدمج** — إخراج raw و JSON و Clash يُختار تلقائيًا حسب User-Agent الخاص بالعميل، مع [قوالب صفحات مخصصة](docs/custom-subscription-templates.md).
 - **روبوتات تيليجرام وديسكورد** للمراقبة والإدارة عن بُعد.
 - **واجهة RESTful API** مع رموز وصول محدودة النطاق وقابلة لانتهاء الصلاحية، ومرجع API داخل اللوحة.
-- **لوحة قابلة للتثبيت (PWA)** — ثبّت Alreef على سطح المكتب أو شاشة هاتفك الرئيسية.
+- **لوحة قابلة للتثبيت (PWA)** — ثبّت Veilo على سطح المكتب أو شاشة هاتفك الرئيسية.
 - **تخزين مرن** — SQLite (افتراضي) أو PostgreSQL.
 - **14 لغة لواجهة المستخدم** مع سمات داكنة وفاتحة.
 - **تكامل مع Fail2ban** لفرض حدود IP لكل عميل.
@@ -74,22 +74,22 @@
 ## البدء السريع
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/install.sh)
+bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh)
 ```
 
 لتثبيت إصدار محدد، أضِف وسمه (مثل `v3.7.0`):
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/install.sh) v3.7.0
+bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh) v3.7.0
 ```
 
 لتثبيت بنية **dev** المتجددة (أحدث إصدار أولي لكل التزام (commit) من `main`، وليس إصدارًا مستقرًا)، مرّر `dev-latest`:
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/install.sh) dev-latest
+bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh) dev-latest
 ```
 
-أثناء التثبيت، يتم إنشاء اسم مستخدم وكلمة مرور ومسار وصول عشوائية. بعد التثبيت، شغّل `alreef` لفتح قائمة الإدارة، حيث يمكنك بدء/إيقاف الخدمة، وعرض أو إعادة تعيين بيانات تسجيل الدخول، وإدارة شهادات SSL، والمزيد.
+أثناء التثبيت، يتم إنشاء اسم مستخدم وكلمة مرور ومسار وصول عشوائية. بعد التثبيت، شغّل `veilo` لفتح قائمة الإدارة، حيث يمكنك بدء/إيقاف الخدمة، وعرض أو إعادة تعيين بيانات تسجيل الدخول، وإدارة شهادات SSL، والمزيد.
 
 يُنشر مع كل ملف إصدار مجموع تحقق `.sha256` بجانبه، ويتحقق كل من `install.sh` وأداة التحديث من الأرشيف مقابل هذا المجموع ويتوقفان عند عدم التطابق.
 
@@ -98,9 +98,9 @@ bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/ins
 ### التثبيت غير التفاعلي
 
 يعمل المثبِّت أيضًا **بشكل غير تفاعلي** لـ cloud-init.
-عيّن `ALREEF_NONINTERACTIVE=1` (أو مرّره عبر أنبوب دون TTY) وسيتولى التثبيت من البداية إلى النهاية
+عيّن `VEILO_NONINTERACTIVE=1` (أو مرّره عبر أنبوب دون TTY) وسيتولى التثبيت من البداية إلى النهاية
 دون أي مطالبات، مُنشئًا بيانات اعتماد عشوائية وكاتبًا إياها في
-`/etc/alreef/install-result.env`. راجع [`deploy/`](deploy/) لـ:
+`/etc/veilo/install-result.env`. راجع [`deploy/`](deploy/) لـ:
 
 - [بيانات مستخدم cloud-init](deploy/cloud-init/) — تثبيت غير تفاعلي على أي سحابة (Hetzner/AWS/DO/Vultr/GCP/Azure/Oracle)
 - [ملاحظات Hetzner Cloud](deploy/marketplace/hetzner/) — نشر يعتمد على cloud-init على Hetzner
@@ -113,31 +113,31 @@ bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/ins
 
 ## خيارات قاعدة البيانات
 
-يدعم Alreef خلفيتين (backends) يتم اختيارهما أثناء التثبيت:
+يدعم Veilo خلفيتين (backends) يتم اختيارهما أثناء التثبيت:
 
-- **SQLite** (افتراضي) — ملف واحد في `/etc/alreef/alreef.db`. بدون إعداد، مثالي لعمليات النشر الصغيرة والمتوسطة.
+- **SQLite** (افتراضي) — ملف واحد في `/etc/veilo/veilo.db`. بدون إعداد، مثالي لعمليات النشر الصغيرة والمتوسطة.
 - **PostgreSQL** — موصى به لأعداد العملاء الكبيرة أو الإعدادات متعددة العقد. يمكن للمثبِّت تثبيت PostgreSQL محليًا لك، أو قبول DSN لخادم موجود.
 
-في وقت التشغيل، يتم اختيار الخلفية عبر متغيرات البيئة (يكتبها المثبِّت لك في `/etc/default/alreef`):
+في وقت التشغيل، يتم اختيار الخلفية عبر متغيرات البيئة (يكتبها المثبِّت لك في `/etc/default/veilo`):
 
 ```
-ALREEF_DB_TYPE=postgres
-ALREEF_DB_DSN=postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable
+VEILO_DB_TYPE=postgres
+VEILO_DB_DSN=postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable
 ```
 
 ### ترحيل تثبيت SQLite موجود إلى PostgreSQL
 
 ```bash
-alreef migrate-db --dsn "postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable"
-# ثم عيّن ALREEF_DB_TYPE و ALREEF_DB_DSN في /etc/default/alreef وأعد التشغيل:
-systemctl restart alreef
+veilo migrate-db --dsn "postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable"
+# ثم عيّن VEILO_DB_TYPE و VEILO_DB_DSN في /etc/default/veilo وأعد التشغيل:
+systemctl restart veilo
 ```
 
 يبقى ملف SQLite الأصلي دون تغيير؛ احذفه يدويًا بعد التحقق من الخلفية الجديدة.
 
 ### Docker
 
-يستمر الأمر الافتراضي `docker compose up -d` في استخدام SQLite. للتشغيل مع خدمة PostgreSQL المرفقة، أزِل التعليق عن سطري متغيرات البيئة `ALREEF_DB_*` في `docker-compose.yml` وشغّل باستخدام البروفايل:
+يستمر الأمر الافتراضي `docker compose up -d` في استخدام SQLite. للتشغيل مع خدمة PostgreSQL المرفقة، أزِل التعليق عن سطري متغيرات البيئة `VEILO_DB_*` في `docker-compose.yml` وشغّل باستخدام البروفايل:
 
 ```bash
 docker compose --profile postgres up -d
@@ -146,32 +146,32 @@ docker compose --profile postgres up -d
 تتضمن الصورة Fail2ban (مُفعَّل افتراضيًا) لفرض **حدود IP** لكل عميل. يحظر Fail2ban المخالفين باستخدام `iptables`، الذي يتطلب صلاحية `NET_ADMIN`. يمنح `docker-compose.yml` هذه الصلاحية مسبقًا عبر `cap_add`؛ إذا شغّلت الحاوية باستخدام `docker run` بدلاً من ذلك، فأضِف الصلاحيات بنفسك، وإلا فسيتم تسجيل عمليات الحظر دون تطبيقها أبدًا:
 
 ```bash
-docker run -d --cap-add=NET_ADMIN --cap-add=NET_RAW ... ghcr.io/adibchehade/alreef-ui
+docker run -d --cap-add=NET_ADMIN --cap-add=NET_RAW ... ghcr.io/adibchehade/veilo
 ```
 
 ## متغيرات البيئة
 
 | المتغير | الوصف | الافتراضي |
 | --- | --- | --- |
-| `ALREEF_DB_TYPE` | خلفية قاعدة البيانات: `sqlite` أو `postgres` | `sqlite` |
-| `ALREEF_DB_DSN` | سلسلة اتصال PostgreSQL (عندما `ALREEF_DB_TYPE=postgres`) | — |
-| `ALREEF_DB_FOLDER` | مجلد ملف قاعدة بيانات SQLite | `/etc/alreef` |
-| `ALREEF_DB_MAX_OPEN_CONNS` | الحد الأقصى للاتصالات المفتوحة (تجمّع PostgreSQL) | — |
-| `ALREEF_DB_MAX_IDLE_CONNS` | الحد الأقصى للاتصالات الخاملة (تجمّع PostgreSQL) | — |
-| `ALREEF_INIT_WEB_BASE_PATH` | مسار URI الأولي للوحة الويب | `/` |
-| `ALREEF_ENABLE_FAIL2BAN` | تفعيل فرض حدود IP المعتمد على Fail2ban | `true` |
-| `ALREEF_LOG_LEVEL` | مستوى السجل (`debug`، `info`، `warning`، `error`) | `info` |
-| `ALREEF_DEBUG` | تفعيل وضع التصحيح | `false` |
-| `ALREEF_TUNNEL_HEALTH_MONITOR` | تفعيل مراقب صحة النفق (يفحص عنوان URL ويعيد تشغيل xray بعد فشل متكرر؛ إعادة التشغيل تقطع جميع العملاء) | `false` |
-| `ALREEF_TUNNEL_HEALTH_PROXY` | الوكيل الذي يُرسَل عبره الفحص؛ وجّهه إلى اتصال xray وارد محلي ليختبر الفحص النفق (مثل `socks5://127.0.0.1:1080`). القيمة الفارغة تعني أن الفحص يتحقق فقط من اتصال المضيف | — |
-| `ALREEF_TUNNEL_HEALTH_URL` | عنوان URL الذي يُفحَص لمعرفة صحة النفق | `https://www.cloudflare.com/cdn-cgi/trace` |
-| `ALREEF_TUNNEL_HEALTH_INTERVAL` | الفترة بين عمليات الفحص | `30s` |
-| `ALREEF_TUNNEL_HEALTH_TIMEOUT` | مهلة كل عملية فحص | `10s` |
-| `ALREEF_TUNNEL_HEALTH_FAILURES` | عدد حالات الفشل المتتالية قبل تشغيل إعادة التشغيل | `3` |
-| `ALREEF_TUNNEL_HEALTH_COOLDOWN` | الحد الأدنى للتأخير بين عمليات إعادة التشغيل المتتالية | `5m` |
-| `NODE_TOKEN_ENCRYPTION` | تشفير رموز API الخاصة بالعقد أثناء التخزين: `off` أو `migration` أو `required` (بدون البادئة `ALREEF_`) | `off` |
-| `ALREEF_NODE_TOKEN_KEY_FILE` | حلقة مفاتيح JSON (بأذونات `0600`) تضم معرّف المفتاح النشط ومفاتيح 32 بايت بترميز base64 | `/etc/alreef/node_token_key.json` |
-| `ALREEF_NODE_TOKEN_KEY` | مفتاح واحد بطول 32 بايت بترميز base64، يُستخدم فقط عند تعذّر تحميل ملف المفاتيح | — |
+| `VEILO_DB_TYPE` | خلفية قاعدة البيانات: `sqlite` أو `postgres` | `sqlite` |
+| `VEILO_DB_DSN` | سلسلة اتصال PostgreSQL (عندما `VEILO_DB_TYPE=postgres`) | — |
+| `VEILO_DB_FOLDER` | مجلد ملف قاعدة بيانات SQLite | `/etc/veilo` |
+| `VEILO_DB_MAX_OPEN_CONNS` | الحد الأقصى للاتصالات المفتوحة (تجمّع PostgreSQL) | — |
+| `VEILO_DB_MAX_IDLE_CONNS` | الحد الأقصى للاتصالات الخاملة (تجمّع PostgreSQL) | — |
+| `VEILO_INIT_WEB_BASE_PATH` | مسار URI الأولي للوحة الويب | `/` |
+| `VEILO_ENABLE_FAIL2BAN` | تفعيل فرض حدود IP المعتمد على Fail2ban | `true` |
+| `VEILO_LOG_LEVEL` | مستوى السجل (`debug`، `info`، `warning`، `error`) | `info` |
+| `VEILO_DEBUG` | تفعيل وضع التصحيح | `false` |
+| `VEILO_TUNNEL_HEALTH_MONITOR` | تفعيل مراقب صحة النفق (يفحص عنوان URL ويعيد تشغيل xray بعد فشل متكرر؛ إعادة التشغيل تقطع جميع العملاء) | `false` |
+| `VEILO_TUNNEL_HEALTH_PROXY` | الوكيل الذي يُرسَل عبره الفحص؛ وجّهه إلى اتصال xray وارد محلي ليختبر الفحص النفق (مثل `socks5://127.0.0.1:1080`). القيمة الفارغة تعني أن الفحص يتحقق فقط من اتصال المضيف | — |
+| `VEILO_TUNNEL_HEALTH_URL` | عنوان URL الذي يُفحَص لمعرفة صحة النفق | `https://www.cloudflare.com/cdn-cgi/trace` |
+| `VEILO_TUNNEL_HEALTH_INTERVAL` | الفترة بين عمليات الفحص | `30s` |
+| `VEILO_TUNNEL_HEALTH_TIMEOUT` | مهلة كل عملية فحص | `10s` |
+| `VEILO_TUNNEL_HEALTH_FAILURES` | عدد حالات الفشل المتتالية قبل تشغيل إعادة التشغيل | `3` |
+| `VEILO_TUNNEL_HEALTH_COOLDOWN` | الحد الأدنى للتأخير بين عمليات إعادة التشغيل المتتالية | `5m` |
+| `NODE_TOKEN_ENCRYPTION` | تشفير رموز API الخاصة بالعقد أثناء التخزين: `off` أو `migration` أو `required` (بدون البادئة `VEILO_`) | `off` |
+| `VEILO_NODE_TOKEN_KEY_FILE` | حلقة مفاتيح JSON (بأذونات `0600`) تضم معرّف المفتاح النشط ومفاتيح 32 بايت بترميز base64 | `/etc/veilo/node_token_key.json` |
+| `VEILO_NODE_TOKEN_KEY` | مفتاح واحد بطول 32 بايت بترميز base64، يُستخدم فقط عند تعذّر تحميل ملف المفاتيح | — |
 
 القائمة الكاملة متوفرة في [مرجع متغيرات البيئة](https://docs.alreef.es/docs/reference/env-vars).
 
@@ -196,11 +196,11 @@ English · فارسی · العربية · 中文（简体） · 中文（繁體
 
 ## أدوات المجتمع
 
-أدوات وتكاملات بناها المجتمع حول alreef-ui.
+أدوات وتكاملات بناها المجتمع حول veilo.
 
 - [terraform-provider-3x-ui](https://github.com/batonogov/terraform-provider-threexui) (الترخيص: **MIT**): _إدارة الاتصالات الواردة والعملاء وإعدادات اللوحة وتكوين Xray كرمز باستخدام Terraform / OpenTofu._
-- [3X-UI Manager](https://github.com/yukh975/3X-UI-Manager) (الترخيص: **MIT**): _عميل أندرويد أصلي لـ alreef-ui — لوحة التحكم، الاتصالات الواردة، العملاء مع مشاركة رمز QR، العقد وإدارة عدة لوحات. متاح على F-Droid._
-- [3x-ui-exporter](https://github.com/nike38rus/3x-ui-exporter) (الترخيص: **MIT**): _مُصدِّر Prometheus خفيف ولوحة Grafana لـ alreef-ui و Xray Core — معدل نقل البيانات في الوقت الفعلي، العملاء النشطون، المقابس المفتوحة، الموازِنات وحالة زمن الاستجابة._
+- [3X-UI Manager](https://github.com/yukh975/3X-UI-Manager) (الترخيص: **MIT**): _عميل أندرويد أصلي لـ veilo — لوحة التحكم، الاتصالات الواردة، العملاء مع مشاركة رمز QR، العقد وإدارة عدة لوحات. متاح على F-Droid._
+- [3x-ui-exporter](https://github.com/nike38rus/3x-ui-exporter) (الترخيص: **MIT**): _مُصدِّر Prometheus خفيف ولوحة Grafana لـ veilo و Xray Core — معدل نقل البيانات في الوقت الفعلي، العملاء النشطون، المقابس المفتوحة، الموازِنات وحالة زمن الاستجابة._
 
 ## دعم المشروع
 
@@ -208,16 +208,16 @@ English · فارسی · العربية · 中文（简体） · 中文（繁體
 
 ## سجل النجوم
 
-<a href="https://www.star-history.com/?repos=adibchehade%2Falreef-ui&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=adibchehade%2Fveilo&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=adibchehade/alreef-ui&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=adibchehade/alreef-ui&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=adibchehade/alreef-ui&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=adibchehade/veilo&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=adibchehade/veilo&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=adibchehade/veilo&type=date&legend=top-left" />
  </picture>
 </a>
 
 <p align="center">
- <a href="https://www.star-history.com/adibchehade/alreef-ui">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=adibchehade/alreef-ui&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=adibchehade/alreef-ui&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=adibchehade/alreef-ui&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=adibchehade/alreef-ui&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=adibchehade/alreef-ui&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=adibchehade/alreef-ui&type=trending" /></picture>
+ <a href="https://www.star-history.com/adibchehade/veilo">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=adibchehade/veilo&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=adibchehade/veilo&type=trending" /></picture>
  </a>
 </p>

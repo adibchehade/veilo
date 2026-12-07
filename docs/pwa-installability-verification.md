@@ -25,12 +25,12 @@ The built binary must serve these paths beneath the configured `webBasePath`:
 - `manifest.webmanifest`
 - `pwa-register.js`
 - `service-worker.js`
-- `icons/alreef-ui-16.png`
-- `icons/alreef-ui-24.png`
-- `icons/alreef-ui-32.png`
-- `icons/alreef-ui-64.png`
-- `icons/alreef-ui-192.png`
-- `icons/alreef-ui-512.png`
+- `icons/veilo-16.png`
+- `icons/veilo-24.png`
+- `icons/veilo-32.png`
+- `icons/veilo-64.png`
+- `icons/veilo-192.png`
+- `icons/veilo-512.png`
 
 The login and panel HTML must contain a manifest link and registration script
 whose URLs begin with the same runtime base path. The manifest must contain
@@ -39,19 +39,19 @@ entries.
 
 ## Live rollout checks
 
-Before replacing a server binary, record the current alreef binary checksum and
-create a timestamped copy of the binary and `/etc/alreef/alreef.db`. Restart only
-the `alreef` service after the candidate is staged. Because alreef manages Xray as
+Before replacing a server binary, record the current veilo binary checksum and
+create a timestamped copy of the binary and `/etc/veilo/veilo.db`. Restart only
+the `veilo` service after the candidate is staged. Because veilo manages Xray as
 a child process, the restart can briefly interrupt VPN connections.
 
 After the restart, verify:
 
-1. `alreef` is active and its child Xray process is running.
+1. `veilo` is active and its child Xray process is running.
 2. The existing panel URL serves HTML with the PWA manifest link.
 3. The manifest, registration script, worker, and all six icons return `200`.
 4. Login, authenticated API requests, panel navigation, logout, and the panel
    WebSocket all work.
 5. At least one VPN client can complete a fresh connection cycle.
 
-If any check fails, restore the exact binary backup, restart alreef once, and
+If any check fails, restore the exact binary backup, restart veilo once, and
 repeat the checks against the original build.

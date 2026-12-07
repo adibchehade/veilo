@@ -4,15 +4,15 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 // Nothing archives or cleans up when a client is deleted, so without this run the history
 // of every deleted client stays in the database for good.
 func TestReapSyncOrphansJobDropsTheHistoryOfDeletedClients(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	db := database.GetDB()
 	const gone, kept = "gone@example.test", "kept@example.test"
 	if err := db.Create(&model.ClientRecord{Email: kept, SubID: kept, Enable: true}).Error; err != nil {

@@ -1,4 +1,4 @@
-// Package logger provides logging functionality for the alreef-ui panel with
+// Package logger provides logging functionality for the veilo panel with
 // dual-backend logging (console/syslog and file) and buffered log storage for web UI.
 package logger
 
@@ -12,14 +12,14 @@ import (
 
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/config"
 
 	"gopkg.in/natefinch/lumberjack.v2"
 )
 
 const (
 	maxLogBufferSize = 10240                 // Maximum log entries kept in memory
-	logFileName      = "alreef.log"          // Log file name
+	logFileName      = "veilo.log"           // Log file name
 	timeFormat       = "2006/01/02 15:04:05" // Log timestamp format
 
 	// On-disk rotation limits — single file capped, old segments pruned automatically.
@@ -51,25 +51,25 @@ var (
 // A usable default so logging never nil-derefs before InitLogger runs — the
 // "migrate" and "setting" CLI subcommands log without calling it.
 func init() {
-	logger.Store(logging.MustGetLogger("alreef"))
+	logger.Store(logging.MustGetLogger("veilo"))
 }
 
 // InitLogger initializes dual logging backends: console/syslog and file.
 // Console logging uses the specified level, file logging always uses DEBUG level.
 func InitLogger(level logging.Level) {
-	newLogger := logging.MustGetLogger("alreef")
+	newLogger := logging.MustGetLogger("veilo")
 	backends := make([]logging.Backend, 0, 2)
 
 	// Console/syslog backend with configurable level
 	consoleBackend := initDefaultBackend()
 	leveledBackend := logging.AddModuleLevel(consoleBackend)
-	leveledBackend.SetLevel(level, "alreef")
+	leveledBackend.SetLevel(level, "veilo")
 	backends = append(backends, leveledBackend)
 
 	// File backend with DEBUG level for comprehensive logging
 	if fileBackend := initFileBackend(); fileBackend != nil {
 		leveledBackend := logging.AddModuleLevel(fileBackend)
-		leveledBackend.SetLevel(logging.DEBUG, "alreef")
+		leveledBackend.SetLevel(logging.DEBUG, "veilo")
 		backends = append(backends, leveledBackend)
 	}
 

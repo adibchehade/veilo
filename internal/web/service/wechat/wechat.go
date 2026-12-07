@@ -14,9 +14,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/netsafe"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/locale"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/util/netsafe"
+	"github.com/adibchehade/veilo/v3/internal/web/locale"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 var (
@@ -115,9 +115,9 @@ func (s *Service) send(ctx context.Context, kind, event, text string, occurredAt
 	}
 	hostname, _ := os.Hostname()
 	if hostname == "" {
-		hostname = "alreef-ui"
+		hostname = "veilo"
 	}
-	text = "alreef-ui · " + plain(hostname) + "\n" + text
+	text = "veilo · " + plain(hostname) + "\n" + text
 	if !utf8.ValidString(text) || len(text) > 20480 {
 		return ErrTooLong
 	}
@@ -205,7 +205,7 @@ func (s *Service) post(ctx context.Context, endpoint, token string, body []byte)
 		return 0, nil, ErrDelivery
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "alreef-ui-WeChat/1")
+	req.Header.Set("User-Agent", "veilo-WeChat/1")
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 	}

@@ -114,7 +114,7 @@ ip_ssl_select_ipv6() {
     local -a candidates=() labels=()
     if [[ -n "$configured" ]]; then
         if ! ip_ssl_public_ipv6 "$configured"; then
-            printf 'Invalid public IPv6 in ALREEF_SSL_IPV6: %s\n' "$configured" >&2
+            printf 'Invalid public IPv6 in VEILO_SSL_IPV6: %s\n' "$configured" >&2
             return 1
         fi
         printf '%s\n' "$configured"
@@ -459,7 +459,7 @@ ip_ssl_schedule() (
     # Different destinations share the user's crontab, but can order and stage in parallel.
     exec 8>>"$home/.xui-ip-crontab.lock" && flock -x 8 || return 1
     command=$(ip_ssl_shell_quote "$state/renew-v1")
-    line="19 * * * * $command # alreef managed IP certificate"
+    line="19 * * * * $command # veilo managed IP certificate"
     if ! existing=$(LC_ALL=C crontab -l 2>&1); then
         case "$existing" in
             *"no crontab for "*|*"No such file or directory"*) existing='' ;;
@@ -611,7 +611,7 @@ ip_ssl_write_runner() {
     local state="$1" temp
     temp=$(mktemp "$state/.runner.XXXXXX") || return 1
     if {
-        printf '#!/bin/bash\n# alreef managed IP certificate deployment v1\n'
+        printf '#!/bin/bash\n# veilo managed IP certificate deployment v1\n'
         # The OpenRC service commands live in /sbin on Alpine.
         # shellcheck disable=SC2016
         printf 'export PATH="${PATH:+$PATH:}/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"\n'

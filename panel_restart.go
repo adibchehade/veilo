@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/sys"
+	"github.com/adibchehade/veilo/v3/internal/util/sys"
 )
 
 // Each listener can take up to 30 seconds to drain ordinary HTTP traffic.

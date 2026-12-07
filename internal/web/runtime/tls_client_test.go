@@ -18,9 +18,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/netsafe"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
+	"github.com/adibchehade/veilo/v3/internal/util/netsafe"
 )
 
 type generationProbeTransport struct {

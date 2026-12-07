@@ -11,13 +11,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 func setupTestDB(t *testing.T) service.SettingService {
 	t.Helper()
-	dbPath := filepath.Join(t.TempDir(), "alreef.db")
+	dbPath := filepath.Join(t.TempDir(), "veilo.db")
 	dbtest.InitDB(t, dbPath)
 	return service.SettingService{}
 }
@@ -329,7 +329,7 @@ func TestSendMessageWithFiles_Success(t *testing.T) {
 		Embeds:  []Embed{{Title: "Report Embed"}},
 	}
 	files := []FileAttachment{
-		{Filename: "alreef.db", Data: []byte("sqlite-db-binary")},
+		{Filename: "veilo.db", Data: []byte("sqlite-db-binary")},
 		{Filename: "config.json", Data: []byte(`{"log":{}}`)},
 	}
 
@@ -343,8 +343,8 @@ func TestSendMessageWithFiles_Success(t *testing.T) {
 	if receivedPayload.Content != "Report message" || len(receivedPayload.Embeds) != 1 {
 		t.Errorf("payload mismatch: %+v", receivedPayload)
 	}
-	if string(receivedFiles["alreef.db"]) != "sqlite-db-binary" {
-		t.Errorf("alreef.db mismatch: %s", string(receivedFiles["alreef.db"]))
+	if string(receivedFiles["veilo.db"]) != "sqlite-db-binary" {
+		t.Errorf("veilo.db mismatch: %s", string(receivedFiles["veilo.db"]))
 	}
 	if string(receivedFiles["config.json"]) != `{"log":{}}` {
 		t.Errorf("config.json mismatch: %s", string(receivedFiles["config.json"]))

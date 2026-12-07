@@ -23,8 +23,8 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 const mixedDeleteEmail = "mixed-pending-delete@fixture"
@@ -48,7 +48,7 @@ type mixedLoadFixture struct {
 
 func TestNodeMixedCRUDAndAccountingAfterRestart(t *testing.T) {
 	binary := panelBinary(t)
-	if os.Getenv("ALREEF_NODE_E2E_XRAY_BINARY") == "" {
+	if os.Getenv("VEILO_NODE_E2E_XRAY_BINARY") == "" {
 		t.Skip("requires Xray")
 	}
 	f := newMixedLoadFixture(t, binary, []int{2, 1, 2, 1}, 8, 0, nil)

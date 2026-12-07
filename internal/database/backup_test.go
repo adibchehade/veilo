@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestBackupSQLiteProducesValidSnapshotDuringWrites(t *testing.T) {
-	t.Setenv("ALREEF_DB_JOURNAL_MODE", "")
-	dbPath := filepath.Join(t.TempDir(), "alreef.db")
+	t.Setenv("VEILO_DB_JOURNAL_MODE", "")
+	dbPath := filepath.Join(t.TempDir(), "veilo.db")
 	if err := InitDB(dbPath); err != nil {
 		t.Fatalf("InitDB: %v", err)
 	}
@@ -96,8 +96,8 @@ func TestBackupSQLiteProducesValidSnapshotDuringWrites(t *testing.T) {
 }
 
 func TestBackupSQLiteTimesOutWaitingForSourceConnection(t *testing.T) {
-	t.Setenv("ALREEF_DB_JOURNAL_MODE", "")
-	if err := InitDB(filepath.Join(t.TempDir(), "alreef.db")); err != nil {
+	t.Setenv("VEILO_DB_JOURNAL_MODE", "")
+	if err := InitDB(filepath.Join(t.TempDir(), "veilo.db")); err != nil {
 		t.Fatalf("InitDB: %v", err)
 	}
 	t.Cleanup(func() { _ = CloseDB() })
@@ -123,8 +123,8 @@ func TestBackupSQLiteTimesOutWaitingForSourceConnection(t *testing.T) {
 }
 
 func TestBackupSQLiteRefusesExistingDestination(t *testing.T) {
-	t.Setenv("ALREEF_DB_JOURNAL_MODE", "")
-	if err := InitDB(filepath.Join(t.TempDir(), "alreef.db")); err != nil {
+	t.Setenv("VEILO_DB_JOURNAL_MODE", "")
+	if err := InitDB(filepath.Join(t.TempDir(), "veilo.db")); err != nil {
 		t.Fatalf("InitDB: %v", err)
 	}
 	t.Cleanup(func() { _ = CloseDB() })
@@ -148,18 +148,18 @@ func TestBackupSQLiteRefusesExistingDestination(t *testing.T) {
 }
 
 func TestBackupSQLiteStepPages(t *testing.T) {
-	t.Setenv("ALREEF_DB_JOURNAL_MODE", "")
+	t.Setenv("VEILO_DB_JOURNAL_MODE", "")
 	if got := backupSQLiteStepPages(); got != -1 {
 		t.Fatalf("WAL backup step pages = %d, want -1", got)
 	}
-	t.Setenv("ALREEF_DB_JOURNAL_MODE", "DELETE")
+	t.Setenv("VEILO_DB_JOURNAL_MODE", "DELETE")
 	if got := backupSQLiteStepPages(); got != 128 {
 		t.Fatalf("DELETE backup step pages = %d, want 128", got)
 	}
 }
 
 func TestInitDBCleansBackupDirectories(t *testing.T) {
-	t.Setenv("ALREEF_DB_JOURNAL_MODE", "")
+	t.Setenv("VEILO_DB_JOURNAL_MODE", "")
 	dbDir := t.TempDir()
 	orphanDir := filepath.Join(dbDir, sqliteBackupDirPrefix+"orphan")
 	if err := os.Mkdir(orphanDir, 0o700); err != nil {
@@ -168,12 +168,12 @@ func TestInitDBCleansBackupDirectories(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(orphanDir, "backup.db"), []byte("backup"), 0o600); err != nil {
 		t.Fatalf("write orphan backup: %v", err)
 	}
-	regularDir := filepath.Join(dbDir, ".alreef-keep")
+	regularDir := filepath.Join(dbDir, ".veilo-keep")
 	if err := os.Mkdir(regularDir, 0o700); err != nil {
 		t.Fatalf("create regular directory: %v", err)
 	}
 
-	if err := InitDB(filepath.Join(dbDir, "alreef.db")); err != nil {
+	if err := InitDB(filepath.Join(dbDir, "veilo.db")); err != nil {
 		t.Fatalf("InitDB: %v", err)
 	}
 	t.Cleanup(func() { _ = CloseDB() })

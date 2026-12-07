@@ -8,9 +8,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 
 	"github.com/gin-gonic/gin"
 )
@@ -268,7 +268,7 @@ func (a *GroupController) exportSubLinks(c *gin.Context) {
 }
 
 func serveGroupSubscriptionExport(c *gin.Context, links service.PanelSubscriptionLinks, walk func(func(email, subID string) error) error) {
-	file, err := os.CreateTemp("", "alreef-group-links-*.txt")
+	file, err := os.CreateTemp("", "veilo-group-links-*.txt")
 	if err != nil {
 		groupSubscriptionExportFailed(c, err)
 		return

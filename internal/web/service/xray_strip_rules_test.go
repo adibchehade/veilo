@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
 )
 
 // rulesOf unmarshals a router config and returns its rules for assertions.

@@ -1,6 +1,6 @@
-# alreef-ui via cloud-init
+# veilo via cloud-init
 
-A single [`cloud-init.yaml`](cloud-init.yaml) user-data file that installs alreef-ui
+A single [`cloud-init.yaml`](cloud-init.yaml) user-data file that installs veilo
 non-interactively on a fresh Ubuntu/Debian VM and generates **unique random
 credentials per instance**. It works on any cloud-init platform.
 
@@ -8,35 +8,35 @@ credentials per instance**. It works on any cloud-init platform.
 
 1. The VM boots a stock Ubuntu/Debian cloud image.
 2. cloud-init writes and runs `/opt/xui-bootstrap.sh`, which exports
-   `ALREEF_NONINTERACTIVE=1` and pipes the project's `install.sh` into `bash`.
+   `VEILO_NONINTERACTIVE=1` and pipes the project's `install.sh` into `bash`.
 3. `install.sh` runs end-to-end with **zero prompts**, picking secure random
    values for any credential you didn't pin.
-4. The generated credentials are written to `/etc/alreef/install-result.env`
+4. The generated credentials are written to `/etc/veilo/install-result.env`
    (mode 600), echoed to the **serial console**, and appended to `/etc/motd`.
 
 Retrieve them after boot with either:
 
 ```bash
-sudo cat /etc/alreef/install-result.env     # over SSH
+sudo cat /etc/veilo/install-result.env     # over SSH
 ```
 
 …or read the provider's **serial console** output (handy before you have SSH).
 
 ## Customising
 
-Edit the `export ALREEF_*` lines inside the `write_files` block of
+Edit the `export VEILO_*` lines inside the `write_files` block of
 [`cloud-init.yaml`](cloud-init.yaml). All knobs are optional; unset ⇒ random/secure default.
 
 | Env var | Default | Meaning |
 | --- | --- | --- |
-| `ALREEF_SSL_MODE` | `none` | `none` (plain HTTP), `ip` (Let's Encrypt IP cert), `domain` |
-| `ALREEF_USERNAME` | random | Admin username |
-| `ALREEF_PASSWORD` | random | Admin password |
-| `ALREEF_PANEL_PORT` | random high port | Panel listen port |
-| `ALREEF_WEB_BASE_PATH` | random | Panel base path (obscures the URL) |
-| `ALREEF_DOMAIN` | — | Required when `ALREEF_SSL_MODE=domain` |
-| `ALREEF_ACME_EMAIL` | — | Let's Encrypt account email (domain mode) |
-| `ALREEF_DB_TYPE` / `ALREEF_DB_DSN` | `sqlite` | Set `postgres` + DSN to use PostgreSQL |
+| `VEILO_SSL_MODE` | `none` | `none` (plain HTTP), `ip` (Let's Encrypt IP cert), `domain` |
+| `VEILO_USERNAME` | random | Admin username |
+| `VEILO_PASSWORD` | random | Admin password |
+| `VEILO_PANEL_PORT` | random high port | Panel listen port |
+| `VEILO_WEB_BASE_PATH` | random | Panel base path (obscures the URL) |
+| `VEILO_DOMAIN` | — | Required when `VEILO_SSL_MODE=domain` |
+| `VEILO_ACME_EMAIL` | — | Let's Encrypt account email (domain mode) |
+| `VEILO_DB_TYPE` / `VEILO_DB_DSN` | `sqlite` | Set `postgres` + DSN to use PostgreSQL |
 
 > **TLS note:** `none` serves the panel over plain HTTP on a random high port —
 > fine behind a reverse proxy or an SSH tunnel, but put TLS in front of it before

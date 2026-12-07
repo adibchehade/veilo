@@ -6,9 +6,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 const externalSubHwidKey = "externalSubHwid"
@@ -32,7 +32,7 @@ func ExternalSubscriptionHwid() string {
 			return strings.TrimSpace(row.Value)
 		}
 	}
-	hwid := "alreef-ui-server-" + uuid.NewString()
+	hwid := "veilo-server-" + uuid.NewString()
 	row = model.Setting{Key: externalSubHwidKey, Value: hwid}
 	if err := db.Where(model.Setting{Key: externalSubHwidKey}).FirstOrCreate(&row).Error; err != nil {
 		logger.Warningf("persisting the external subscription hwid failed: %v", err)

@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/eventbus"
+	"github.com/adibchehade/veilo/v3/internal/eventbus"
 )
 
 // noticeServer records sendMessage/sendDocument/editMessageText with the visible body, so a test can
@@ -96,7 +96,7 @@ func TestBackupArrivesAsOneMessageWithACaption(t *testing.T) {
 	notices.reset()
 
 	tb := initReportDB(t)
-	tb.sendBackupFile(1, []byte("db-bytes"), "alreef.db", "host\nbackup time")
+	tb.sendBackupFile(1, []byte("db-bytes"), "veilo.db", "host\nbackup time")
 
 	got := calls()
 	sends := 0

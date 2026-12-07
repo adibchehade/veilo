@@ -11,10 +11,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 
 	"github.com/xtls/xray-core/app/proxyman/command"
 	"google.golang.org/grpc"
@@ -124,7 +124,7 @@ func startFakeCoreAPI(t *testing.T, core *fakeCoreAPI) {
 	t.Cleanup(server.Stop)
 
 	binDir := t.TempDir()
-	t.Setenv("ALREEF_BIN_FOLDER", binDir)
+	t.Setenv("VEILO_BIN_FOLDER", binDir)
 	config := fmt.Sprintf(`{"inbounds":[{"tag":"api","port":%d}]}`, listener.Addr().(*net.TCPAddr).Port)
 	if err := os.WriteFile(filepath.Join(binDir, "config.json"), []byte(config), 0o600); err != nil {
 		t.Fatal(err)

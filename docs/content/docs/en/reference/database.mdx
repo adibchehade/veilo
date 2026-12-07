@@ -1,17 +1,17 @@
 ---
 title: Database
-description: alreef-ui storage backends — SQLite (default) and PostgreSQL — the database path, connection pool, and SQLite-to-PostgreSQL migration.
+description: veilo storage backends — SQLite (default) and PostgreSQL — the database path, connection pool, and SQLite-to-PostgreSQL migration.
 icon: Database
 ---
 
-alreef-ui stores everything — inbounds, clients, settings — in a database. You choose
+veilo stores everything — inbounds, clients, settings — in a database. You choose
 the backend at install time; both are first-class.
 
 ## SQLite (default)
 
-A single file at `/etc/alreef/alreef.db`. Zero setup, ideal for small and medium
+A single file at `/etc/veilo/veilo.db`. Zero setup, ideal for small and medium
 deployments. The folder is configurable with
-[`ALREEF_DB_FOLDER`](/docs/reference/env-vars#database) (on Windows it defaults next
+[`VEILO_DB_FOLDER`](/docs/reference/env-vars#database) (on Windows it defaults next
 to the binary).
 
 ## PostgreSQL
@@ -19,20 +19,20 @@ to the binary).
 Recommended for high client counts or multi-node setups. The installer can
 install PostgreSQL locally for you, or accept a DSN to an existing server. At
 runtime the backend is selected via environment variables, which the installer
-writes to `/etc/default/alreef`:
+writes to `/etc/default/veilo`:
 
-```bash title="/etc/default/alreef"
-ALREEF_DB_TYPE=postgres
-ALREEF_DB_DSN=postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable
+```bash title="/etc/default/veilo"
+VEILO_DB_TYPE=postgres
+VEILO_DB_DSN=postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable
 ```
 
-Tune the connection pool with `ALREEF_DB_MAX_OPEN_CONNS` and
-`ALREEF_DB_MAX_IDLE_CONNS`.
+Tune the connection pool with `VEILO_DB_MAX_OPEN_CONNS` and
+`VEILO_DB_MAX_IDLE_CONNS`.
 
 ### Docker
 
 `docker compose up -d` keeps using SQLite. To run with the bundled PostgreSQL
-service, uncomment the two `ALREEF_DB_*` lines in `docker-compose.yml` and start
+service, uncomment the two `VEILO_DB_*` lines in `docker-compose.yml` and start
 with the profile:
 
 ```bash
@@ -45,13 +45,13 @@ Stop the panel, then move the existing SQLite install to PostgreSQL with the
 built-in command:
 
 ```bash
-alreef migrate-db --dsn "postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable"
+veilo migrate-db --dsn "postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable"
 ```
 
-Then set `ALREEF_DB_TYPE` and `ALREEF_DB_DSN` in `/etc/default/alreef` and restart:
+Then set `VEILO_DB_TYPE` and `VEILO_DB_DSN` in `/etc/default/veilo` and restart:
 
 ```bash
-systemctl restart alreef
+systemctl restart veilo
 ```
 
 <Callout type="info">
@@ -66,14 +66,14 @@ Whichever backend you use, back it up regularly — see
 
 ## Maintenance locks
 
-Stop the panel before running `alreef migrate`. The command waits up to five
+Stop the panel before running `veilo migrate`. The command waits up to five
 seconds for the database maintenance lock and reports an error if another panel
 or CLI process still holds it. In-panel restore drains admitted node polls and
 queued database writes before switching their database, then resumes work once
 the restored data is ready.
 
 PostgreSQL uses advisory lock key `0x3378756964626d74` within the database. The
-panel uses a dedicated session named `alreef-ui-maintenance`. A connection proxy
+panel uses a dedicated session named `veilo-maintenance`. A connection proxy
 must preserve PostgreSQL sessions for this DSN. After losing the shared runtime
 session, the panel keeps Xray running and pauses database work until it reacquires
 the advisory lock. An interrupted exclusive operation is canceled and must
@@ -85,7 +85,7 @@ that migration before serving requests. Cooperating installations share the
 recovery state in `xui_maintenance.restore_pending` in the target database.
 The first restore creates this schema, which needs database-level `CREATE`
 permission. Panel backups and restores exclude it. To recover after an
-interruption, restart the panel or run `alreef migrate` while the panel is stopped,
+interruption, restart the panel or run `veilo migrate` while the panel is stopped,
 using the original application schema. Archive restore uses `pg_restore` and
 `psql` from a client package with the
 [restricted-mode security fix](https://www.postgresql.org/support/security/CVE-2026-18408/).

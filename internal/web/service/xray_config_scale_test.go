@@ -7,14 +7,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func BenchmarkGetXrayConfigDisabledClients(b *testing.B) {
-	b.Setenv("ALREEF_LOG_FOLDER", b.TempDir())
+	b.Setenv("VEILO_LOG_FOLDER", b.TempDir())
 	setupScaleDB(b)
 	b.Cleanup(logger.CloseLogger)
 	seedScaleDataset(b, 2000, 5)

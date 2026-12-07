@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 type legacyKeepAliveClient struct {
@@ -21,7 +21,7 @@ func (legacyKeepAliveClient) TableName() string { return "clients" }
 
 func TestClientKeepAliveSQLiteMigrationPreservesLegacyScalarsAndAddsRanges(t *testing.T) {
 	dbDir := t.TempDir()
-	dbPath := filepath.Join(dbDir, "alreef.db")
+	dbPath := filepath.Join(dbDir, "veilo.db")
 	legacy, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatal(err)
@@ -44,8 +44,8 @@ func TestClientKeepAliveSQLiteMigrationPreservesLegacyScalarsAndAddsRanges(t *te
 		t.Fatal(err)
 	}
 
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	t.Setenv("ALREEF_DB_TYPE", "sqlite")
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	t.Setenv("VEILO_DB_TYPE", "sqlite")
 	if err := InitDB(dbPath); err != nil {
 		t.Fatalf("InitDB legacy schema: %v", err)
 	}

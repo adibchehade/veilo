@@ -14,9 +14,9 @@ question it already answers.
 
 ## Stack
 
-alreef-ui is an open-source web control panel for managing Xray-core servers.
+veilo is an open-source web control panel for managing Xray-core servers.
 
-- Backend: Go 1.27, module `github.com/adibchehade/alreef-ui/v3`, Gin and GORM.
+- Backend: Go 1.27, module `github.com/adibchehade/veilo/v3`, Gin and GORM.
 - It runs Xray-core as a managed child process (`internal/xray/process.go`) and
   imports `github.com/xtls/xray-core` for config types and the gRPC
   stats/handler/router API. The release the panel BUNDLES is pinned in
@@ -31,8 +31,8 @@ alreef-ui is an open-source web control panel for managing Xray-core servers.
   drives an amneziawg-go device over a gVisor userspace netstack and relays into a
   loopback SOCKS5 Xray inbound. `internal/amneziawg/` derives the instance and peers
   from an inbound and generates + validates the 3.1 obfuscation parameters.
-- Storage: SQLite by default (`/etc/alreef/alreef.db` on Linux, the executable
-  directory on Windows) or PostgreSQL (`ALREEF_DB_TYPE` / `ALREEF_DB_DSN`). The SQLite
+- Storage: SQLite by default (`/etc/veilo/veilo.db` on Linux, the executable
+  directory on Windows) or PostgreSQL (`VEILO_DB_TYPE` / `VEILO_DB_DSN`). The SQLite
   driver is CGo, so `CGO_ENABLED=0` builds fail.
 - Frontend: React 19 + Ant Design 6 + Vite 8 + TypeScript in `frontend/`, built
   into `internal/web/dist/` (gitignored) and embedded with `embed.FS`.
@@ -41,7 +41,7 @@ alreef-ui is an open-source web control panel for managing Xray-core servers.
 
 | area | path |
 | --- | --- |
-| entry point + `alreef` CLI | `main.go` |
+| entry point + `veilo` CLI | `main.go` |
 | env parsing | `internal/config/` |
 | schema, migrations | `internal/database/`, `internal/database/model/` |
 | Xray child process + config | `internal/xray/` |
@@ -55,7 +55,7 @@ alreef-ui is an open-source web control panel for managing Xray-core servers.
 | master/sub-node over mTLS | `internal/web/runtime/` |
 | i18n | `internal/web/locale/`, `internal/web/translation/` |
 | UI source | `frontend/src/` |
-| install / upgrade | `install.sh`, `alreef.sh`, `DockerInit.sh` |
+| install / upgrade | `install.sh`, `veilo.sh`, `DockerInit.sh` |
 
 ## Hard rules a change must respect
 
@@ -100,7 +100,7 @@ alreef-ui is an open-source web control panel for managing Xray-core servers.
   subtests and `t.Helper()` on helpers. An assertion must pin the exact value,
   typed error or emitted string — `err != nil` and `len(x) > 0` are findings,
   not nits. Prefer real dependencies: a throwaway DB via
-  `dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))`
+  `dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))`
   (`internal/database/dbtest`), and `httptest` for HTTP. `internal/sub`'s `initSubDB(t)` is the template.
   A test must FAIL without its fix; one that passes either way certifies
   nothing and then gets cited as proof the fix works.
@@ -161,36 +161,36 @@ variable is set. CI sets the PostgreSQL ones in `postgres-durable-first` and
 
 | gate | covers |
 | --- | --- |
-| `ALREEF_TEST_PG_DSN` | PostgreSQL-specific paths |
-| `ALREEF_DB_TYPE` + `ALREEF_DB_DSN` | dialect-dependent behaviour |
+| `VEILO_TEST_PG_DSN` | PostgreSQL-specific paths |
+| `VEILO_DB_TYPE` + `VEILO_DB_DSN` | dialect-dependent behaviour |
 | `XRAY_E2E_BINARY` | the real-core tests: Xray gRPC API, hot apply, balancer overrides, the AmneziaWG relay |
-| `ALREEF_SCALE_TEST` | scale tests in `internal/sub/`, `internal/web/job/`, `internal/web/service/` |
+| `VEILO_SCALE_TEST` | scale tests in `internal/sub/`, `internal/web/job/`, `internal/web/service/` |
 
 Mutation testing (`mutation.yml`) runs nightly and never on a pull request, so a
 test that cannot fail is invisible to CI. `make verify` is the local gate.
 
 ## Support facts reporters get wrong
 
-- Linux install: `bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/alreef-ui/main/install.sh)`
+- Linux install: `bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh)`
 - Install generates a RANDOM username, password and web base path — never
-  admin/admin. The `alreef` menu on the server shows or resets them.
+  admin/admin. The `veilo` menu on the server shows or resets them.
 - The installer service environment file is DISTRO-DEPENDENT:
-  `/etc/default/alreef` (Debian/Ubuntu), `/etc/conf.d/alreef` (Arch),
-  `/etc/sysconfig/alreef` (RHEL/Fedora). Naming the wrong one means the reporter's
+  `/etc/default/veilo` (Debian/Ubuntu), `/etc/conf.d/veilo` (Arch),
+  `/etc/sysconfig/veilo` (RHEL/Fedora). Naming the wrong one means the reporter's
   edit is silently never read by systemd — a common cause of "I set the variable
   and nothing happened".
 - Windows is supported. There the database sits next to the executable, not in
   `/etc` — never quote the Linux path to a Windows user.
-- SQLite to PostgreSQL: `alreef migrate-db --dsn "postgres://..."`, then set
-  `ALREEF_DB_TYPE`/`ALREEF_DB_DSN` in that file and `systemctl restart alreef`. The
+- SQLite to PostgreSQL: `veilo migrate-db --dsn "postgres://..."`, then set
+  `VEILO_DB_TYPE`/`VEILO_DB_DSN` in that file and `systemctl restart veilo`. The
   source SQLite file is left in place.
-- Docker image `ghcr.io/adibchehade/alreef-ui`; PostgreSQL profile
+- Docker image `ghcr.io/adibchehade/veilo`; PostgreSQL profile
   `docker compose --profile postgres up -d`. Fail2ban IP-limit enforcement needs
   `NET_ADMIN` + `NET_RAW` (compose grants them; a bare `docker run` must add
   `--cap-add=NET_ADMIN --cap-add=NET_RAW`).
-- Never state that a `ALREEF_*` variable does not exist without grepping
+- Never state that a `VEILO_*` variable does not exist without grepping
   `internal/config/` and `internal/tunnelmonitor/` first. The
-  `ALREEF_TUNNEL_HEALTH_*` family is the usual answer to "the panel restarts Xray
+  `VEILO_TUNNEL_HEALTH_*` family is the usual answer to "the panel restarts Xray
   every few minutes".
 - Security per inbound is none / tls / reality. XTLS is a VLESS *flow*
   (`xtls-rprx-vision`), not a security setting — never tell anyone to pick XTLS

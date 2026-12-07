@@ -12,11 +12,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/global"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/middleware"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/web/global"
+	"github.com/adibchehade/veilo/v3/internal/web/middleware"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 
 	"github.com/gin-gonic/gin"
 )
@@ -27,7 +27,7 @@ func TestImportDBSchedulesPanelRestart(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("the stub xray binary is a shell script")
 	}
-	uploadPath := filepath.Join(t.TempDir(), "alreef.db")
+	uploadPath := filepath.Join(t.TempDir(), "veilo.db")
 	if err := database.InitDB(uploadPath); err != nil {
 		t.Fatalf("InitDB(upload): %v", err)
 	}
@@ -41,8 +41,8 @@ func TestImportDBSchedulesPanelRestart(t *testing.T) {
 
 	newHostTestDB(t)
 	binDir := t.TempDir()
-	t.Setenv("ALREEF_BIN_FOLDER", binDir)
-	t.Setenv("ALREEF_LOG_FOLDER", t.TempDir())
+	t.Setenv("VEILO_BIN_FOLDER", binDir)
+	t.Setenv("VEILO_LOG_FOLDER", t.TempDir())
 	if err := os.WriteFile(filepath.Join(binDir, xray.GetBinaryName()), []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
 		t.Fatalf("write stub xray: %v", err)
 	}
@@ -58,7 +58,7 @@ func TestImportDBSchedulesPanelRestart(t *testing.T) {
 
 	var body bytes.Buffer
 	mw := multipart.NewWriter(&body)
-	part, err := mw.CreateFormFile("db", "alreef.db")
+	part, err := mw.CreateFormFile("db", "veilo.db")
 	if err != nil {
 		t.Fatalf("CreateFormFile: %v", err)
 	}

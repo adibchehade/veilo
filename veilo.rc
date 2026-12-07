@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+
+command="/usr/local/veilo/veilo"
+command_background=true
+pidfile="/run/veilo.pid"
+description="veilo Service"
+procname="veilo"
+depend() {
+    need net
+}
+start_pre(){
+    if [ "${VEILO_ENABLE_FAIL2BAN+x}" ]; then
+        export VEILO_ENABLE_FAIL2BAN
+    fi
+    cd /usr/local/veilo
+}
+reload() {
+  ebegin "Reloading ${RC_SVCNAME}"
+  kill -USR1 $(cat $pidfile)
+  eend $?
+}

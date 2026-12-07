@@ -7,7 +7,7 @@ import (
 
 	"golang.org/x/sync/singleflight"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 // Subscription apps poll on multi-minute intervals, so inbound settings at most this old read the

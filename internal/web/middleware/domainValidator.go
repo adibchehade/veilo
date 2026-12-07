@@ -1,4 +1,4 @@
-// Package middleware provides HTTP middleware functions for the alreef-ui web panel,
+// Package middleware provides HTTP middleware functions for the veilo web panel,
 // including domain validation utilities.
 package middleware
 

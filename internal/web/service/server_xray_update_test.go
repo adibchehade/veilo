@@ -15,9 +15,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // fakeXrayCore handles only the command lines the panel uses to run a core. It exits 99
@@ -179,11 +179,11 @@ func TestUpdateXray(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dbDir := t.TempDir()
-			t.Setenv("ALREEF_DB_FOLDER", dbDir)
-			dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+			t.Setenv("VEILO_DB_FOLDER", dbDir)
+			dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 			binFolder := t.TempDir()
-			t.Setenv("ALREEF_BIN_FOLDER", binFolder)
-			t.Setenv("ALREEF_LOG_FOLDER", t.TempDir())
+			t.Setenv("VEILO_BIN_FOLDER", binFolder)
+			t.Setenv("VEILO_LOG_FOLDER", t.TempDir())
 
 			binary := filepath.Join(binFolder, xray.GetBinaryName())
 			if err := os.WriteFile(binary, []byte(installed), 0o755); err != nil {

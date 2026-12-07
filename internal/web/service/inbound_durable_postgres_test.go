@@ -8,15 +8,15 @@ import (
 	"github.com/op/go-logging"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	xuilogger "github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 func durablePostgresDB(t *testing.T) *gorm.DB {
 	t.Helper()
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || strings.TrimSpace(os.Getenv("ALREEF_DB_DSN")) == "" {
-		t.Skip("set ALREEF_DB_TYPE=postgres and ALREEF_DB_DSN to run commit-failure injection")
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || strings.TrimSpace(os.Getenv("VEILO_DB_DSN")) == "" {
+		t.Skip("set VEILO_DB_TYPE=postgres and VEILO_DB_DSN to run commit-failure injection")
 	}
 	portConflictLoggerOnce.Do(func() { xuilogger.InitLogger(logging.ERROR) })
 	if err := database.InitDB(""); err != nil {

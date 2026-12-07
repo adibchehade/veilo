@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/wirecodec"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/util/wirecodec"
 
 	"gorm.io/gorm"
 )
@@ -25,7 +25,7 @@ import (
 func TestRemoteDepletionRetainsUnacknowledgedCutoff(t *testing.T) {
 	for _, scenario := range []string{"pre-admission", "lost acknowledgement", "metadata edit", "token rotation", "renewal", "recreated email", "rebound node", "legacy refused", "legacy lost acknowledgement", "legacy HTTP failure", "legacy unauthorized", "legacy forbidden", "legacy dirty config"} {
 		t.Run(scenario, func(t *testing.T) {
-			if os.Getenv("ALREEF_DB_TYPE") == database.DialectPostgres {
+			if os.Getenv("VEILO_DB_TYPE") == database.DialectPostgres {
 				cleanup, err := testpg.IsolatePackage("depletion_delivery")
 				if err != nil {
 					t.Fatal(err)
@@ -190,7 +190,7 @@ func TestRemoteDepletionRetainsUnacknowledgedCutoff(t *testing.T) {
 				if err := database.CloseDB(); err != nil {
 					t.Fatal(err)
 				}
-				if err := database.InitDB(filepath.Join(os.Getenv("ALREEF_DB_FOLDER"), "alreef.db")); err != nil {
+				if err := database.InitDB(filepath.Join(os.Getenv("VEILO_DB_FOLDER"), "veilo.db")); err != nil {
 					t.Fatal(err)
 				}
 				t.Cleanup(func() { _ = database.CloseDB() })

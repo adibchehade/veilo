@@ -1,4 +1,4 @@
-// Package service provides business logic services for the alreef-ui web panel,
+// Package service provides business logic services for the veilo web panel,
 // including inbound/outbound management, user administration, settings, and Xray integration.
 package service
 
@@ -16,19 +16,19 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawg"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/inboundmove"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/mtproto"
-	"github.com/adibchehade/alreef-ui/v3/internal/tuic"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/maskcompat"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/netsafe"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/amneziawg"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/inboundmove"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/mtproto"
+	"github.com/adibchehade/veilo/v3/internal/tuic"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/util/maskcompat"
+	"github.com/adibchehade/veilo/v3/internal/util/netsafe"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"

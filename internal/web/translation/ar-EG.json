@@ -122,8 +122,6 @@
     "routing": "التوجيه",
     "outbounds": "الصادرات",
     "apiDocs": "توثيق API",
-    "donate": "تبرع",
-    "sponsors": "الرعاة",
     "hosts": "المضيفات",
     "docs": "التوثيق",
     "openMenu": "فتح القائمة",
@@ -165,7 +163,7 @@
       "xrayUpdates": "تحديثات Xray",
       "xraySwitchClickDesk": "اختار بحذر، النسخ القديمة ممكن ما تتوافقش مع الإعدادات الحالية.",
       "updatePanel": "تحديث البانل",
-      "panelUpdateDesc": "ده هيحدث Alreef لآخر إصدار وهيعيد تشغيل خدمة البانل.",
+      "panelUpdateDesc": "ده هيحدث Veilo لآخر إصدار وهيعيد تشغيل خدمة البانل.",
       "currentPanelVersion": "إصدار البانل الحالي",
       "latestPanelVersion": "أحدث إصدار للبانل",
       "panelUpToDate": "البانل محدث لآخر إصدار",
@@ -230,10 +228,10 @@
       "xraySwitchVersionDialogDesc": "سيؤدي هذا إلى تغيير إصدار Xray إلى #version#.",
       "xraySwitchVersionPopover": "تم تحديث Xray بنجاح",
       "panelUpdateDialog": "هل فعلاً عايز تحدث البانل؟",
-      "panelUpdateDialogDesc": "ده هيحدث Alreef للإصدار #version# وهيعيد تشغيل البانل.",
+      "panelUpdateDialogDesc": "ده هيحدث Veilo للإصدار #version# وهيعيد تشغيل البانل.",
       "panelUpdateStartedPopover": "بدأ تحديث البانل",
       "panelUpdateFailedTitle": "فشل تحديث البانل",
-      "panelUpdateFailedDesc": "لم يكتمل التحديث بنجاح. تحقق من سجلات الخادم، أو نفّذ الأمر «alreef update» من سطر الأوامر.",
+      "panelUpdateFailedDesc": "لم يكتمل التحديث بنجاح. تحقق من سجلات الخادم، أو نفّذ الأمر «veilo update» من سطر الأوامر.",
       "panelUpdateUnknownTitle": "تعذّر التأكد من اكتمال التحديث",
       "panelUpdateUnknownDesc": "لم تُبلغ اللوحة بنتيجة في الوقت المحدد. أعد تحميل الصفحة للتحقق من الإصدار الحالي، أو تحقق من سجلات الخادم.",
       "geofileUpdateDialog": "هل تريد حقًا تحديث ملف الجغرافيا؟",
@@ -969,7 +967,7 @@
       "unblockHwidConfirm": "السماح لهذا الجهاز بجلب هذا الاشتراك مرة أخرى؟",
       "hwidBlockHint": "يسري حظر الأجهزة على هذا الاشتراك حتى لو كان حد HWID هو 0. مسح القائمة لا يلغي الحظر.",
       "clearHwidsConfirm": "إزالة كل الأجهزة غير المحظورة؟ ستُسجّل مجددًا عند جلب الاشتراك التالي. ستظل الأجهزة المحظورة محظورة.",
-      "limitIpFail2banMissing": "Fail2ban غير مثبّت، لذا لا يمكن تطبيق حد عناوين IP. ثبّت Fail2ban من قائمة alreef النصية لتفعيل هذا الخيار.",
+      "limitIpFail2banMissing": "Fail2ban غير مثبّت، لذا لا يمكن تطبيق حد عناوين IP. ثبّت Fail2ban من قائمة veilo النصية لتفعيل هذا الخيار.",
       "limitIpFail2banWindows": "Fail2ban غير متوفّر على نظام Windows، لذا لا يمكن تطبيق حد عناوين IP.",
       "limitIpDisabled": "ميزة حد عناوين IP معطّلة على هذا الخادم.",
       "password": "كلمة المرور",
@@ -1521,7 +1519,7 @@
       "subAnnounce": "إعلان",
       "subAnnounceDesc": "نص الإعلان المعروض في عميل VPN. يدعم رموز هوية العميل: {{EMAIL}}, {{ID}}, {{SHORT_ID}}, {{SUB_ID}}, {{TELEGRAM_ID}}.",
       "subThemeDir": "مجلد قالب الاشتراك",
-      "subThemeDirDesc": "المسار المطلق لمجلد يحتوي على قالب مخصص (index.html/sub.html) لصفحة الاشتراك (مثل /etc/alreef-ui/sub_templates/my-theme/). اتركه فارغًا لاستخدام الصفحة الافتراضية.",
+      "subThemeDirDesc": "المسار المطلق لمجلد يحتوي على قالب مخصص (index.html/sub.html) لصفحة الاشتراك (مثل /etc/veilo/sub_templates/my-theme/). اتركه فارغًا لاستخدام الصفحة الافتراضية.",
       "subThemeDirDocs": "دليل القالب ↗",
       "subEnableRouting": "تفعيل التوجيه",
       "happLinkEnable": "روابط اشتراك مشفّرة",
@@ -2756,15 +2754,6 @@
         "badVlessRoute": "أدخل رقماً واحداً بين 0 و65535"
       },
       "dragToReorder": "اسحب لتغيير ترتيب {name}"
-    },
-    "sponsors": {
-      "title": "الرعاة",
-      "intro": "شركات تدعم تطوير Alreef. تُفتح روابط الرعاة في علامة تبويب جديدة.",
-      "become": "كن راعيًا",
-      "tag": "راعٍ",
-      "visit": "زيارة",
-      "yourBrand": "علامتك التجارية هنا",
-      "yourBrandText": "ضع شركتك أمام آلاف مسؤولي الخوادم الذين يفتحون Alreef كل يوم."
     }
   },
   "tgbot": {
@@ -2808,7 +2797,7 @@
       "report": "🕰 التقارير المجدولة: {{ .RunTime }}\r\n",
       "datetime": "⏰ التاريخ والوقت: {{ .DateTime }}\r\n",
       "hostname": "💻 المضيف: {{ .Hostname }}\r\n",
-      "version": "🚀 نسخة Alreef: {{ .Version }}\r\n",
+      "version": "🚀 نسخة Veilo: {{ .Version }}\r\n",
       "xrayVersion": "📡 نسخة Xray: {{ .XrayVersion }}\r\n",
       "ipv6": "🌐 IPv6: {{ .IPv6 }}\r\n",
       "ipv4": "🌐 IPv4: {{ .IPv4 }}\r\n",
@@ -3031,10 +3020,10 @@
   },
   "discord": {
     "test": {
-      "title": "اختبار إشعارات Discord في alreef-ui",
+      "title": "اختبار إشعارات Discord في veilo",
       "body": "هذا إشعار تجريبي يؤكد أن إشعارات Discord مُعدّة بشكل صحيح."
     },
-    "footer": "لوحة alreef-ui",
+    "footer": "لوحة veilo",
     "fields": {
       "panelVersion": "إصدار اللوحة",
       "xrayCore": "نواة Xray",
@@ -3069,13 +3058,13 @@
       "loginFailed": "فشل تسجيل الدخول"
     },
     "report": {
-      "title": "📊 تقرير حالة alreef-ui",
+      "title": "📊 تقرير حالة veilo",
       "summary": "تقرير دوري عن حالة الخادم والوكيل لـ **{{ .Host }}**",
-      "footer": "تقرير alreef-ui المجدول • الجدول: {{ .RunTime }}"
+      "footer": "تقرير veilo المجدول • الجدول: {{ .RunTime }}"
     },
     "commands": {
-      "helpTitle": "🤖 أوامر بوت Discord في alreef-ui",
-      "helpDescription": "الأوامر المتاحة لمراقبة خادم alreef-ui وإدارته:",
+      "helpTitle": "🤖 أوامر بوت Discord في veilo",
+      "helpDescription": "الأوامر المتاحة لمراقبة خادم veilo وإدارته:",
       "helpStatus": "عرض حمل النظام والذاكرة والمعالج والاتصالات والمستخدمين المتصلين",
       "helpReport": "إنشاء تقرير حالة كامل (مع نسخة احتياطية لقاعدة البيانات إن كانت مفعّلة)",
       "helpBackup": "إرسال ملف النسخة الاحتياطية لقاعدة البيانات فورًا",
@@ -3083,10 +3072,10 @@
       "helpInbounds": "عرض كل الواردات المُعدّة مع المنافذ وإحصاءات العملاء",
       "helpRestart": "إعادة تشغيل نواة Xray",
       "helpHelp": "عرض قائمة الأوامر المتاحة هذه",
-      "statusTitle": "⚡ حالة خادم alreef-ui",
+      "statusTitle": "⚡ حالة خادم veilo",
       "statusDescription": "مقاييس التشغيل الحالية لـ **{{ .Host }}**",
       "backupTitle": "🗄️ نسخة احتياطية لقاعدة البيانات",
-      "backupDescription": "أرشيف النسخة الاحتياطية لـ alreef-ui أُنشئ في `{{ .Time }}`",
+      "backupDescription": "أرشيف النسخة الاحتياطية لـ veilo أُنشئ في `{{ .Time }}`",
       "backupUnavailable": "❌ خدمة النسخ الاحتياطي غير متاحة",
       "backupFailed": "❌ تعذّرت قراءة النسخة الاحتياطية لقاعدة البيانات: {{ .Error }}",
       "usageHint": "⚠️ الاستخدام: `!usage <email>` أو `/usage <email>`",
@@ -3136,14 +3125,14 @@
   },
   "wechat": {
     "test": {
-      "title": "اختبار إشعارات WeChat من alreef-ui",
-      "body": "هذا إشعار تجريبي من alreef-ui. لا يتضمن أي ملفات لقاعدة البيانات أو الإعدادات."
+      "title": "اختبار إشعارات WeChat من veilo",
+      "body": "هذا إشعار تجريبي من veilo. لا يتضمن أي ملفات لقاعدة البيانات أو الإعدادات."
     },
     "report": {
-      "title": "تقرير حالة alreef-ui",
+      "title": "تقرير حالة veilo",
       "counts": "الإجمالي: {{ .Total }} | معطل: {{ .Disabled }} | منتهي الصلاحية: {{ .Expired }} | مستنفد: {{ .Depleted }}",
-      "trafficUsed": "حركة البيانات المستخدمة في alreef-ui",
-      "trafficRemaining": "حركة البيانات المتبقية في alreef-ui",
+      "trafficUsed": "حركة البيانات المستخدمة في veilo",
+      "trafficRemaining": "حركة البيانات المتبقية في veilo",
       "trafficQuotaUnset": "لم يتم إعداد الحصة"
     }
   }

@@ -13,14 +13,14 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestPersistedMasterDeleteQueueAcrossUpgrade(t *testing.T) {
 	current := panelBinary(t)
-	legacy := os.Getenv("ALREEF_NODE_E2E_PRE_UPGRADE_BINARY")
-	if legacy == "" || os.Getenv("ALREEF_NODE_E2E_XRAY_BINARY") == "" {
-		t.Skip("requires ALREEF_NODE_E2E_PRE_UPGRADE_BINARY and ALREEF_NODE_E2E_XRAY_BINARY")
+	legacy := os.Getenv("VEILO_NODE_E2E_PRE_UPGRADE_BINARY")
+	if legacy == "" || os.Getenv("VEILO_NODE_E2E_XRAY_BINARY") == "" {
+		t.Skip("requires VEILO_NODE_E2E_PRE_UPGRADE_BINARY and VEILO_NODE_E2E_XRAY_BINARY")
 	}
 	const present, absent, recreated, replicated, unrelated = "old-present", "old-absent", "old-recreated", "old-replicated", "unrelated"
 	client := func(email, subID string) map[string]any {

@@ -7,8 +7,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
 )
 
 func TestValidateWireguardDevicesAllocatesDistinctReservedAddresses(t *testing.T) {

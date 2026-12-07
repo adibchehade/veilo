@@ -8,9 +8,9 @@ import (
 	"time"
 	"unicode/utf16"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/eventbus"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/eventbus"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 // Subscriber handles event bus messages and forwards them to Discord.
@@ -153,7 +153,7 @@ func (s *Subscriber) FormatEmbed(e eventbus.Event) (Embed, bool) {
 	}
 
 	footer := &EmbedFooter{
-		Text: truncateUnits("alreef-ui • "+h, 2048),
+		Text: truncateUnits("veilo • "+h, 2048),
 	}
 	tr := translator(s.settingService)
 

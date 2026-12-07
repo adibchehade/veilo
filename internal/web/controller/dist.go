@@ -11,9 +11,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/session"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/web/session"
 )
 
 var distFS fs.FS
@@ -90,7 +90,10 @@ func pwaHeadInjection(basePath, pageName string) []byte {
 	}
 
 	basePath = normalizeWebBasePath(basePath)
-	return []byte(`<link rel="manifest" href="` + htmlpkg.EscapeString(basePath+"manifest.webmanifest") + `"><script data-cfasync="false" defer src="` + htmlpkg.EscapeString(basePath+"pwa-register.js") + `"></script>`)
+	icon := htmlpkg.EscapeString(basePath + "icons/veilo-32.png")
+	touchIcon := htmlpkg.EscapeString(basePath + "icons/veilo-192.png")
+	return []byte(`<link rel="icon" type="image/png" sizes="32x32" href="` + icon + `"><link rel="apple-touch-icon" href="` + touchIcon + `">` +
+		`<link rel="manifest" href="` + htmlpkg.EscapeString(basePath+"manifest.webmanifest") + `"><script data-cfasync="false" defer src="` + htmlpkg.EscapeString(basePath+"pwa-register.js") + `"></script>`)
 }
 
 func serveDistPage(c *gin.Context, name string) {

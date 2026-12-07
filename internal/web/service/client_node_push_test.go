@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
 )
 
 // TestResetTrafficAcrossNodesPushesConcurrently covers the panel's per-client
@@ -103,7 +103,7 @@ func TestBulkDeleteStopsPushingToAHungNode(t *testing.T) {
 	if err := database.CloseDB(); err != nil {
 		t.Fatal(err)
 	}
-	if err := database.InitDB(filepath.Join(os.Getenv("ALREEF_DB_FOLDER"), "alreef.db")); err != nil {
+	if err := database.InitDB(filepath.Join(os.Getenv("VEILO_DB_FOLDER"), "veilo.db")); err != nil {
 		t.Fatal(err)
 	}
 	f.setHold(false)

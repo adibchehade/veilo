@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func (s *SubService) subscriptionUserinfo(traffic xray.ClientTraffic) string {

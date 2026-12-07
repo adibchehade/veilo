@@ -7,7 +7,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 // LifecycleEvent contains only operational metadata from a managed core.

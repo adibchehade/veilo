@@ -5,10 +5,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
 )
 
 // A subscribed amneziawg outbound is bridged to the egress listener by tag, so it needs its
@@ -23,7 +23,7 @@ func TestDesiredOutboundInstancesForSubscribedAmneziaWG(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+			dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 			priv, pub, err := wgutil.GenerateWireguardKeypair()
 			if err != nil {
 				t.Fatal(err)

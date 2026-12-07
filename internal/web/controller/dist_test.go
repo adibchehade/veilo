@@ -62,6 +62,10 @@ func TestPWAHeadInjectionUsesRuntimeBasePath(t *testing.T) {
 			if !strings.Contains(head, `src="`+strings.Replace(test.wantPath, "manifest.webmanifest", "pwa-register.js", 1)+`"`) {
 				t.Fatalf("registration URL = %q", head)
 			}
+			wantIcon := strings.Replace(test.wantPath, "manifest.webmanifest", "icons/veilo-32.png", 1)
+			if !strings.Contains(head, `rel="icon" type="image/png" sizes="32x32" href="`+wantIcon+`"`) {
+				t.Fatalf("favicon URL missing from %q, want %q", head, wantIcon)
+			}
 		})
 	}
 }

@@ -15,16 +15,16 @@ import (
 	"github.com/jackc/pgx/v5"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
 )
 
 func TestMaintenanceLockHelper(t *testing.T) {
-	if os.Getenv("ALREEF_TEST_MAINTENANCE_HELPER") != "1" {
+	if os.Getenv("VEILO_TEST_MAINTENANCE_HELPER") != "1" {
 		return
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), MaintenanceWait)
 	defer cancel()
-	lease, err := AcquireConfiguredMaintenance(ctx, os.Getenv("ALREEF_TEST_EXCLUSIVE") == "true")
+	lease, err := AcquireConfiguredMaintenance(ctx, os.Getenv("VEILO_TEST_EXCLUSIVE") == "true")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -34,8 +34,8 @@ func TestMaintenanceLockHelper(t *testing.T) {
 }
 
 func TestMaintenanceAcrossProcesses(t *testing.T) {
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
-	if os.Getenv("ALREEF_DB_TYPE") == DialectPostgres && os.Getenv("ALREEF_DB_DSN") == "" {
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
+	if os.Getenv("VEILO_DB_TYPE") == DialectPostgres && os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("PostgreSQL fixture DSN required")
 	}
 	for _, exclusive := range []bool{false, true} {
@@ -43,7 +43,7 @@ func TestMaintenanceAcrossProcesses(t *testing.T) {
 			ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
 			defer cancel()
 			child := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestMaintenanceLockHelper$")
-			child.Env = append(os.Environ(), "ALREEF_TEST_MAINTENANCE_HELPER=1", fmt.Sprintf("ALREEF_TEST_EXCLUSIVE=%t", exclusive))
+			child.Env = append(os.Environ(), "VEILO_TEST_MAINTENANCE_HELPER=1", fmt.Sprintf("VEILO_TEST_EXCLUSIVE=%t", exclusive))
 			child.Stderr = os.Stderr
 			stdout, err := child.StdoutPipe()
 			if err != nil {
@@ -113,7 +113,7 @@ func TestMaintenanceAcrossProcesses(t *testing.T) {
 }
 
 func TestSQLiteMaintenanceSurvivesFileReplacement(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "alreef.db")
+	path := filepath.Join(t.TempDir(), "veilo.db")
 	if err := os.WriteFile(path, []byte("old"), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -166,7 +166,7 @@ func TestSQLiteMaintenanceKeepsDanglingAliasLocked(t *testing.T) {
 }
 
 func TestPostgresRuntimeMaintenanceReacquiresAfterSessionLoss(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != DialectPostgres || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != DialectPostgres || os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("requires PostgreSQL")
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
@@ -179,7 +179,7 @@ func TestPostgresRuntimeMaintenanceReacquiresAfterSessionLoss(t *testing.T) {
 	SetRuntimeMaintenanceLease(lease)
 	defer SetRuntimeMaintenanceLease(nil)
 
-	other, err := pgx.Connect(ctx, os.Getenv("ALREEF_DB_DSN"))
+	other, err := pgx.Connect(ctx, os.Getenv("VEILO_DB_DSN"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -217,7 +217,7 @@ func TestPostgresRuntimeMaintenanceReacquiresAfterSessionLoss(t *testing.T) {
 }
 
 func TestPostgresExclusiveRestoreFenceSurvivesSessionLoss(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != DialectPostgres || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != DialectPostgres || os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("requires PostgreSQL")
 	}
 	cleanup, err := testpg.IsolatePackage("restore_fence")
@@ -225,7 +225,7 @@ func TestPostgresExclusiveRestoreFenceSurvivesSessionLoss(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(cleanup)
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
 	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
 	defer cancel()
 	lease, err := AcquireConfiguredMaintenance(ctx, true)
@@ -241,7 +241,7 @@ func TestPostgresExclusiveRestoreFenceSurvivesSessionLoss(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	worker, err := pgx.Connect(ctx, os.Getenv("ALREEF_DB_DSN"))
+	worker, err := pgx.Connect(ctx, os.Getenv("VEILO_DB_DSN"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -304,7 +304,7 @@ func TestPostgresExclusiveRestoreFenceSurvivesSessionLoss(t *testing.T) {
 }
 
 func TestPostgresCLIWorkFenceSurvivesSessionLoss(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != DialectPostgres || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != DialectPostgres || os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("requires PostgreSQL")
 	}
 	cleanup, err := testpg.IsolatePackage("cli_work_fence")
@@ -312,7 +312,7 @@ func TestPostgresCLIWorkFenceSurvivesSessionLoss(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(cleanup)
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
 	for _, exclusive := range []bool{false, true} {
 		t.Run(fmt.Sprintf("exclusive=%t", exclusive), func(t *testing.T) {
 			ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
@@ -321,7 +321,7 @@ func TestPostgresCLIWorkFenceSurvivesSessionLoss(t *testing.T) {
 				t.Fatal(err)
 			}
 			defer CloseDB()
-			observer, err := pgx.Connect(ctx, os.Getenv("ALREEF_DB_DSN"))
+			observer, err := pgx.Connect(ctx, os.Getenv("VEILO_DB_DSN"))
 			if err != nil {
 				t.Fatal(err)
 			}

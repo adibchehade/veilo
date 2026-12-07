@@ -1,4 +1,4 @@
-// Package locale provides internationalization (i18n) support for the alreef-ui web panel,
+// Package locale provides internationalization (i18n) support for the veilo web panel,
 // including translation loading, localization, and middleware for web and bot interfaces.
 package locale
 
@@ -9,7 +9,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 
 	"github.com/gin-gonic/gin"
 	"github.com/nicksnyder/go-i18n/v2/i18n"

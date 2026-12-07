@@ -46,7 +46,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/adibchehade/alreef-ui
+        - github.com/adibchehade/veilo
   exclusions:
     paths:
       - frontend

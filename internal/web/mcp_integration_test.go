@@ -16,14 +16,14 @@ import (
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/robfig/cron/v3"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/sub"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/global"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/panel"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/session"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/sub"
+	"github.com/adibchehade/veilo/v3/internal/web/global"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service/panel"
+	"github.com/adibchehade/veilo/v3/internal/web/session"
 )
 
 func setMCPEnabled(t *testing.T, enabled bool) {
@@ -39,7 +39,7 @@ func setMCPEnabled(t *testing.T, enabled bool) {
 
 func newMCPTestServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	setMCPEnabled(t, true)
 	previous := global.GetWebServer()
 	s := NewServer(nil)

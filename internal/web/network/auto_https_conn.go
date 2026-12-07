@@ -1,4 +1,4 @@
-// Package network provides network utilities for the alreef-ui web panel,
+// Package network provides network utilities for the veilo web panel,
 // including automatic HTTP to HTTPS redirection functionality.
 package network
 

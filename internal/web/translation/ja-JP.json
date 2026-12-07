@@ -122,8 +122,6 @@
     "routing": "ルーティング",
     "outbounds": "アウトバウンド",
     "apiDocs": "API ドキュメント",
-    "donate": "寄付",
-    "sponsors": "スポンサー",
     "hosts": "ホスト",
     "docs": "ドキュメント",
     "openMenu": "メニューを開く",
@@ -165,7 +163,7 @@
       "xrayUpdates": "Xrayの更新",
       "xraySwitchClickDesk": "慎重に選択してください。古いバージョンは現在の設定と互換性がない可能性があります。",
       "updatePanel": "パネルを更新",
-      "panelUpdateDesc": "これによりAlreefが最新リリースに更新され、パネルサービスが再起動されます。",
+      "panelUpdateDesc": "これによりVeiloが最新リリースに更新され、パネルサービスが再起動されます。",
       "currentPanelVersion": "現在のパネルバージョン",
       "latestPanelVersion": "最新のパネルバージョン",
       "panelUpToDate": "パネルは最新です",
@@ -230,10 +228,10 @@
       "xraySwitchVersionDialogDesc": "Xrayのバージョンが#version#に変更されます。",
       "xraySwitchVersionPopover": "Xrayの更新が成功しました",
       "panelUpdateDialog": "本当にパネルを更新しますか？",
-      "panelUpdateDialogDesc": "これによりAlreefが#version#に更新され、パネルサービスが再起動されます。",
+      "panelUpdateDialogDesc": "これによりVeiloが#version#に更新され、パネルサービスが再起動されます。",
       "panelUpdateStartedPopover": "パネルの更新を開始しました",
       "panelUpdateFailedTitle": "パネルの更新に失敗しました",
-      "panelUpdateFailedDesc": "更新が正常に完了しませんでした。サーバーのログを確認するか、コマンドラインで「alreef update」を実行してください。",
+      "panelUpdateFailedDesc": "更新が正常に完了しませんでした。サーバーのログを確認するか、コマンドラインで「veilo update」を実行してください。",
       "panelUpdateUnknownTitle": "更新が完了したか確認できませんでした",
       "panelUpdateUnknownDesc": "パネルから時間内に結果が報告されませんでした。再読み込みして現在のバージョンを確認するか、サーバーのログを確認してください。",
       "geofileUpdateDialog": "ジオファイルを本当に更新しますか？",
@@ -969,7 +967,7 @@
       "unblockHwidConfirm": "このデバイスによるこのサブスクリプションの取得を再び許可しますか？",
       "hwidBlockHint": "HWID 制限が 0 でも、このサブスクリプションのデバイスブロックは有効です。リストを消去してもブロックは解除されません。",
       "clearHwidsConfirm": "ブロックされていないデバイスをすべて削除しますか？次回のサブスクリプション取得時に再登録されます。ブロック済みデバイスはそのままです。",
-      "limitIpFail2banMissing": "Fail2ban がインストールされていないため、IP 制限を適用できません。このオプションを有効にするには、alreef の bash メニューから Fail2ban をインストールしてください。",
+      "limitIpFail2banMissing": "Fail2ban がインストールされていないため、IP 制限を適用できません。このオプションを有効にするには、veilo の bash メニューから Fail2ban をインストールしてください。",
       "limitIpFail2banWindows": "Windows では Fail2ban を利用できないため、IP 制限を適用できません。",
       "limitIpDisabled": "このサーバーでは IP 制限機能が無効になっています。",
       "password": "パスワード",
@@ -1521,7 +1519,7 @@
       "subAnnounce": "お知らせ",
       "subAnnounceDesc": "VPNクライアントに表示されるお知らせのテキスト。クライアント識別トークンをサポートします: {{EMAIL}}, {{ID}}, {{SHORT_ID}}, {{SUB_ID}}, {{TELEGRAM_ID}}。",
       "subThemeDir": "サブスクリプションテーマディレクトリ",
-      "subThemeDirDesc": "サブスクリプションページのカスタムテンプレート (index.html/sub.html) を含むフォルダーの絶対パス（例: /etc/alreef-ui/sub_templates/my-theme/）。空欄の場合はデフォルトのページを使用します。",
+      "subThemeDirDesc": "サブスクリプションページのカスタムテンプレート (index.html/sub.html) を含むフォルダーの絶対パス（例: /etc/veilo/sub_templates/my-theme/）。空欄の場合はデフォルトのページを使用します。",
       "subThemeDirDocs": "テンプレートガイド ↗",
       "subEnableRouting": "ルーティングを有効化",
       "happLinkEnable": "暗号化されたサブスクリプションリンク",
@@ -2756,15 +2754,6 @@
         "badVlessRoute": "0〜65535 の単一の数値を入力してください"
       },
       "dragToReorder": "ドラッグして {name} を並べ替え"
-    },
-    "sponsors": {
-      "title": "スポンサー",
-      "intro": "Alreef の開発を支援している企業です。スポンサーリンクは新しいタブで開きます。",
-      "become": "スポンサーになる",
-      "tag": "スポンサー",
-      "visit": "訪問",
-      "yourBrand": "ここにあなたのブランドを",
-      "yourBrandText": "毎日 Alreef を開く何千人ものサーバー管理者に御社をアピールできます。"
     }
   },
   "tgbot": {
@@ -2808,7 +2797,7 @@
       "report": "🕰 定期報告：{{ .RunTime }}\r\n",
       "datetime": "⏰ 日時：{{ .DateTime }}\r\n",
       "hostname": "💻 ホスト: {{ .Hostname }}\r\n",
-      "version": "🚀 Alreef バージョン：{{ .Version }}\r\n",
+      "version": "🚀 Veilo バージョン：{{ .Version }}\r\n",
       "xrayVersion": "📡 Xray バージョン: {{ .XrayVersion }}\r\n",
       "ipv6": "🌐 IPv6: {{ .IPv6 }}\r\n",
       "ipv4": "🌐 IPv4: {{ .IPv4 }}\r\n",
@@ -3031,10 +3020,10 @@
   },
   "discord": {
     "test": {
-      "title": "alreef-ui Discord通知テスト",
+      "title": "veilo Discord通知テスト",
       "body": "これはDiscord通知が正しく設定されていることを確認するためのテスト通知です。"
     },
-    "footer": "alreef-ui パネル",
+    "footer": "veilo パネル",
     "fields": {
       "panelVersion": "パネルバージョン",
       "xrayCore": "Xray コア",
@@ -3069,13 +3058,13 @@
       "loginFailed": "ログイン失敗"
     },
     "report": {
-      "title": "📊 alreef-ui ステータスレポート",
+      "title": "📊 veilo ステータスレポート",
       "summary": "**{{ .Host }}** のサーバーとプロキシの定期ステータスレポート",
-      "footer": "alreef-ui 定期レポート • スケジュール: {{ .RunTime }}"
+      "footer": "veilo 定期レポート • スケジュール: {{ .RunTime }}"
     },
     "commands": {
-      "helpTitle": "🤖 alreef-ui Discord Bot コマンド",
-      "helpDescription": "alreef-ui サーバーの監視と管理に使えるコマンド:",
+      "helpTitle": "🤖 veilo Discord Bot コマンド",
+      "helpDescription": "veilo サーバーの監視と管理に使えるコマンド:",
       "helpStatus": "システム負荷、RAM、CPU、接続数、オンラインユーザーを表示",
       "helpReport": "完全なステータスレポートを生成（設定されていればDBバックアップ付き）",
       "helpBackup": "データベースのバックアップファイルを今すぐ送信",
@@ -3083,10 +3072,10 @@
       "helpInbounds": "設定済みのすべてのインバウンドをポートとクライアント統計付きで一覧表示",
       "helpRestart": "Xray コアを再起動",
       "helpHelp": "このコマンド一覧を表示",
-      "statusTitle": "⚡ alreef-ui サーバーステータス",
+      "statusTitle": "⚡ veilo サーバーステータス",
       "statusDescription": "**{{ .Host }}** の現在の稼働メトリクス",
       "backupTitle": "🗄️ データベースバックアップ",
-      "backupDescription": "`{{ .Time }}` に生成された alreef-ui のバックアップ",
+      "backupDescription": "`{{ .Time }}` に生成された veilo のバックアップ",
       "backupUnavailable": "❌ バックアップサービスを利用できません",
       "backupFailed": "❌ データベースのバックアップを読み込めませんでした: {{ .Error }}",
       "usageHint": "⚠️ 使い方: `!usage <email>` または `/usage <email>`",
@@ -3136,14 +3125,14 @@
   },
   "wechat": {
     "test": {
-      "title": "alreef-ui WeChat 通知テスト",
-      "body": "これは alreef-ui からのテスト通知です。データベースや設定ファイルは含まれません。"
+      "title": "veilo WeChat 通知テスト",
+      "body": "これは veilo からのテスト通知です。データベースや設定ファイルは含まれません。"
     },
     "report": {
-      "title": "alreef-ui ステータスレポート",
+      "title": "veilo ステータスレポート",
       "counts": "合計：{{ .Total }} | 無効：{{ .Disabled }} | 期限切れ：{{ .Expired }} | 容量消尽：{{ .Depleted }}",
-      "trafficUsed": "alreef-ui 使用済み通信量",
-      "trafficRemaining": "alreef-ui 残りの通信量",
+      "trafficUsed": "veilo 使用済み通信量",
+      "trafficRemaining": "veilo 残りの通信量",
       "trafficQuotaUnset": "上限未設定"
     }
   }

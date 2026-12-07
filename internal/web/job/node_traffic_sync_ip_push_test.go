@@ -17,20 +17,20 @@ import (
 	"github.com/op/go-logging"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	xuilogger "github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 // A node's IP-limit job only reads rows for its own clients, so pushing the
 // whole table made every node store and echo back the entire fleet's IPs.
 func TestNodeTrafficSyncPushesOnlyHostedClientIps(t *testing.T) {
 	xuilogger.InitLogger(logging.ERROR)
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	service.StartTrafficWriter()
 	t.Cleanup(service.StopTrafficWriter)
 	runtime.SetManager(runtime.NewManager(runtime.LocalDeps{APIPort: func() int { return 0 }, SetNeedRestart: func() {}}))
@@ -94,7 +94,7 @@ func TestNodeTrafficSyncPushesOnlyHostedClientIps(t *testing.T) {
 func TestNodeTrafficSyncMergesFourOverlappingIPReports(t *testing.T) {
 	loggerInitOnce.Do(func() { xuilogger.InitLogger(logging.ERROR) })
 	isolateIPPollDatabase(t)
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	service.StartTrafficWriter()
 	t.Cleanup(service.StopTrafficWriter)
 	runtime.SetManager(runtime.NewManager(runtime.LocalDeps{APIPort: func() int { return 0 }, SetNeedRestart: func() {}}))
@@ -218,7 +218,7 @@ func TestNodeTrafficSyncMergesFourOverlappingIPReports(t *testing.T) {
 }
 
 func TestClientIpSyncPostgresScheduler(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("requires PostgreSQL")
 	}
 	t.Run("overlapping reports", TestNodeTrafficSyncMergesFourOverlappingIPReports)
@@ -230,7 +230,7 @@ func TestNodeTrafficSyncDropsObsoleteIPReport(t *testing.T) {
 	for _, stage := range []string{"disable during flat fetch", "disable during attribution fetch", "delete after attribution read"} {
 		t.Run(stage, func(t *testing.T) {
 			isolateIPPollDatabase(t)
-			dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+			dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 			service.StartTrafficWriter()
 			t.Cleanup(service.StopTrafficWriter)
 			runtime.SetManager(runtime.NewManager(runtime.LocalDeps{APIPort: func() int { return 0 }, SetNeedRestart: func() {}}))
@@ -335,7 +335,7 @@ func TestNodeTrafficSyncDropsObsoleteIPReport(t *testing.T) {
 
 func isolateIPPollDatabase(t *testing.T) {
 	t.Helper()
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" {
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" {
 		return
 	}
 	cleanup, err := testpg.IsolatePackage("job_ip_poll")

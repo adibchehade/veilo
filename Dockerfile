@@ -28,11 +28,11 @@ COPY --from=frontend /src/internal/web/dist ./internal/web/dist
 
 ENV CGO_ENABLED=1
 ENV CGO_CFLAGS="-D_LARGEFILE64_SOURCE"
-RUN go build -ldflags "-w -s" -o build/alreef .
+RUN go build -ldflags "-w -s" -o build/veilo .
 RUN ./DockerInit.sh "$TARGETARCH" "$TARGETVARIANT"
 
 # ========================================================
-# Stage: Final Image of alreef-ui
+# Stage: Final Image of veilo
 # ========================================================
 FROM alpine
 ENV TZ=Asia/Tehran
@@ -48,7 +48,7 @@ RUN apk add --no-cache --update \
 
 COPY --from=builder /app/build/ /app/
 COPY --from=builder /app/DockerEntrypoint.sh /app/
-COPY --from=builder /app/alreef.sh /usr/bin/alreef
+COPY --from=builder /app/veilo.sh /usr/bin/veilo
 COPY --from=builder /app/internal/web/translation /app/internal/web/translation
 
 
@@ -61,15 +61,15 @@ RUN rm -f /etc/fail2ban/jail.d/alpine-ssh.conf \
 
 RUN chmod +x \
   /app/DockerEntrypoint.sh \
-  /app/alreef \
-  /usr/bin/alreef
+  /app/veilo \
+  /usr/bin/veilo
 
-ENV ALREEF_IN_DOCKER="true"
-ENV ALREEF_MAIN_FOLDER="/app"
-ENV ALREEF_ENABLE_FAIL2BAN="true"
-ENV ALREEF_DB_TYPE=""
-ENV ALREEF_DB_DSN=""
+ENV VEILO_IN_DOCKER="true"
+ENV VEILO_MAIN_FOLDER="/app"
+ENV VEILO_ENABLE_FAIL2BAN="true"
+ENV VEILO_DB_TYPE=""
+ENV VEILO_DB_DSN=""
 EXPOSE 2053
-VOLUME [ "/etc/alreef" ]
-CMD [ "./alreef" ]
+VOLUME [ "/etc/veilo" ]
+CMD [ "./veilo" ]
 ENTRYPOINT [ "/app/DockerEntrypoint.sh" ]

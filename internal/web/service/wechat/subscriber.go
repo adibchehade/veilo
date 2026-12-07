@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/eventbus"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/eventbus"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 type Subscriber struct {
@@ -167,5 +167,5 @@ func (s *Subscriber) format(event eventbus.Event) (string, bool) {
 	default:
 		return "", false
 	}
-	return strings.Join(append([]string{"alreef-ui · " + title}, fields...), "\n"), true
+	return strings.Join(append([]string{"veilo · " + title}, fields...), "\n"), true
 }

@@ -3,7 +3,7 @@ package job
 import (
 	"context"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 // RealityWatchJob checks the target of every watched REALITY inbound and replaces a dead one.

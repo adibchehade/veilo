@@ -10,13 +10,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestBulkAdjustAppendsExternalLinksHTTP(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	clients := []model.ClientRecord{{Email: "alice"}, {Email: "bob"}, {Email: "unselected"}}
 	if err := database.GetDB().Create(&clients).Error; err != nil {
 		t.Fatal(err)
@@ -61,7 +61,7 @@ func TestBulkAdjustAppendsExternalLinksHTTP(t *testing.T) {
 }
 
 func TestBulkAdjustRejectsMixedAppendBeforeAnyChanges(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	client := model.ClientRecord{Email: "alice", LimitHwid: 2}
 	if err := database.GetDB().Create(&client).Error; err != nil {
 		t.Fatal(err)

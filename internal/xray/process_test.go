@@ -16,7 +16,7 @@ import (
 
 	"github.com/op/go-logging"
 
-	xuilogger "github.com/adibchehade/alreef-ui/v3/internal/logger"
+	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 func TestWriteFileAtomicModeAndRenameFailure(t *testing.T) {
@@ -131,7 +131,7 @@ func TestStopKillsProcessThatIgnoresSIGTERM(t *testing.T) {
 
 func initProcessTestLogger(t *testing.T) {
 	t.Helper()
-	t.Setenv("ALREEF_LOG_FOLDER", t.TempDir())
+	t.Setenv("VEILO_LOG_FOLDER", t.TempDir())
 	xuilogger.InitLogger(logging.ERROR)
 }
 

@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/crypto/nodetoken"
-	piaprotocol "github.com/adibchehade/alreef-ui/v3/internal/pia"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/crypto/nodetoken"
+	piaprotocol "github.com/adibchehade/veilo/v3/internal/pia"
+	"github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 var piaTokenAAD = []byte("settings/pia_token")

@@ -20,15 +20,15 @@ import (
 	"google.golang.org/grpc"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/inboundmove"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/global"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/websocket"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/inboundmove"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/web/global"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/websocket"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 type trafficRetryStats struct {
@@ -118,7 +118,7 @@ type trafficRetryWebServer struct {
 func (s trafficRetryWebServer) GetWSHub() any { return s.hub }
 
 func TestXrayTrafficRunFinishesCommittedSampleWhileStopped(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	db := database.GetDB()
 	client := xray.ClientTraffic{Email: "offline@example.test", Enable: true, Total: 10}
 	if err := db.Create(&client).Error; err != nil {
@@ -220,7 +220,7 @@ func TestXrayTrafficRunFinishesCommittedSampleWhileStopped(t *testing.T) {
 }
 
 func TestXrayTrafficPollRetriesRolledBackSamplePostgres(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("requires a disposable PostgreSQL database")
 	}
 	cleanup, err := testpg.IsolatePackage("xray_traffic_retry")
@@ -234,8 +234,8 @@ func TestXrayTrafficPollRetriesRolledBackSamplePostgres(t *testing.T) {
 func testXrayTrafficPollRetriesRolledBackSample(t *testing.T) {
 	t.Helper()
 	dir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dir)
-	dbtest.InitDB(t, filepath.Join(dir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dir)
+	dbtest.InitDB(t, filepath.Join(dir, "veilo.db"))
 	db := database.GetDB()
 	ib := model.Inbound{Tag: "retry-in", Protocol: model.VLESS, Enable: true, Settings: "{}"}
 	if err := db.Create(&ib).Error; err != nil {
@@ -364,10 +364,10 @@ func TestXrayTrafficRetryDoesNotPublishOnlineStateAcrossCoreReplacement(t *testi
 	}
 	t.Cleanup(cleanup)
 	dir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dir)
-	t.Setenv("ALREEF_BIN_FOLDER", dir)
-	t.Setenv("ALREEF_LOG_FOLDER", dir)
-	dbtest.InitDB(t, filepath.Join(dir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dir)
+	t.Setenv("VEILO_BIN_FOLDER", dir)
+	t.Setenv("VEILO_LOG_FOLDER", dir)
+	dbtest.InitDB(t, filepath.Join(dir, "veilo.db"))
 	db := database.GetDB()
 	inbound := model.Inbound{Tag: "old-core", Protocol: model.VLESS, Enable: true, Settings: "{}"}
 	if err := db.Create(&inbound).Error; err != nil {

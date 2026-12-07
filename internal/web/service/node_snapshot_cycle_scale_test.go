@@ -21,16 +21,16 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	noderuntime "github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	noderuntime "github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func snapshotSourceFixture(t *testing.T, n, inbounds int) (*gorm.DB, scaleDataset) {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "node.db")
-	t.Setenv("ALREEF_SCALE_DB_PATH", path)
+	t.Setenv("VEILO_SCALE_DB_PATH", path)
 	setupScaleDB(t)
 	ds := seedScaleDataset(t, n, inbounds)
 	source := database.GetDB()
@@ -51,7 +51,7 @@ func snapshotSourceFixture(t *testing.T, n, inbounds int) (*gorm.DB, scaleDatase
 			t.Fatal(err)
 		}
 		t.Cleanup(func() { reader.Exec("DROP SCHEMA " + schema + " CASCADE") })
-		t.Setenv("ALREEF_DB_DSN", os.Getenv("ALREEF_DB_DSN")+" search_path="+schema)
+		t.Setenv("VEILO_DB_DSN", os.Getenv("VEILO_DB_DSN")+" search_path="+schema)
 	}
 	if err := database.InitDB(filepath.Join(t.TempDir(), "master.db")); err != nil {
 		t.Fatal(err)
@@ -134,13 +134,13 @@ func TestNodeSnapshotCycleScale(t *testing.T) {
 				t.Run(fmt.Sprintf("%d/%d/%d", n, inbounds, nodes), func(t *testing.T) {
 					source, _ := snapshotSourceFixture(t, n, inbounds)
 					db := database.GetDB()
-					measureWriter := os.Getenv("ALREEF_SNAPSHOT_WRITER_BENCH") == "1"
+					measureWriter := os.Getenv("VEILO_SNAPSHOT_WRITER_BENCH") == "1"
 					if measureWriter {
 						startSerializedWriter(t)
 						initBenchForeground(t, db)
 					}
 					for _, mode := range []string{"legacy", "compact"} {
-						if selected := os.Getenv("ALREEF_SNAPSHOT_MODE"); selected != "" && mode != selected {
+						if selected := os.Getenv("VEILO_SNAPSHOT_MODE"); selected != "" && mode != selected {
 							continue
 						}
 						resetScaleTables(t, db, "inbounds", "clients", "client_inbounds", "client_traffics", "nodes", "node_client_traffics")
@@ -231,7 +231,7 @@ func TestNodeSnapshotCycleScale(t *testing.T) {
 						for range 5 {
 							cycle()
 						}
-						measurePG := source.Name() == database.DialectPostgres && os.Getenv("ALREEF_SNAPSHOT_PG_STATS") == "1"
+						measurePG := source.Name() == database.DialectPostgres && os.Getenv("VEILO_SNAPSHOT_PG_STATS") == "1"
 						for _, scenario := range []string{"idle", "counters"} {
 							if measurePG {
 								if err := source.Exec("SELECT public.pg_stat_statements_reset()").Error; err != nil {
@@ -244,7 +244,7 @@ func TestNodeSnapshotCycleScale(t *testing.T) {
 							beforeMasterCount, beforeMasterRows, beforeMasterTime := masterSQL.count, masterSQL.rows, masterSQL.elapsed
 							beforeBytes, beforeFull, beforeEncode := bytes.Load(), full.Load(), encodeNanos.Load()
 							var profile *os.File
-							if dir := os.Getenv("ALREEF_SNAPSHOT_PROFILE_DIR"); dir != "" {
+							if dir := os.Getenv("VEILO_SNAPSHOT_PROFILE_DIR"); dir != "" {
 								if err := os.MkdirAll(dir, 0o700); err != nil {
 									t.Fatal(err)
 								}

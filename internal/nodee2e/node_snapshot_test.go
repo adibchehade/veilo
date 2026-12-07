@@ -19,13 +19,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
 )
 
 func TestNodeSnapshotVersionCompatibility(t *testing.T) {
 	current := panelBinary(t)
-	old := os.Getenv("ALREEF_NODE_E2E_OLD_BINARY")
+	old := os.Getenv("VEILO_NODE_E2E_OLD_BINARY")
 	for _, version := range []struct {
 		name         string
 		master, node string
@@ -38,7 +38,7 @@ func TestNodeSnapshotVersionCompatibility(t *testing.T) {
 	} {
 		t.Run(version.name, func(t *testing.T) {
 			if version.master == "" || version.node == "" {
-				t.Skip("set ALREEF_NODE_E2E_OLD_BINARY to a baseline panel binary")
+				t.Skip("set VEILO_NODE_E2E_OLD_BINARY to a baseline panel binary")
 			}
 			t.Parallel()
 			master := newPanel(t, version.master, "master")

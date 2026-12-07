@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/driver/sqlite"
@@ -34,8 +34,8 @@ func assertClientHwidSchema(t *testing.T, db *gorm.DB) {
 
 func TestClientHwidSchemaSQLite(t *testing.T) {
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	if err := InitDB(filepath.Join(dbDir, "alreef.db")); err != nil {
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	if err := InitDB(filepath.Join(dbDir, "veilo.db")); err != nil {
 		t.Fatalf("InitDB: %v", err)
 	}
 	t.Cleanup(func() { _ = CloseDB() })
@@ -43,9 +43,9 @@ func TestClientHwidSchemaSQLite(t *testing.T) {
 }
 
 func TestClientHwidSchemaPostgres(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("ALREEF_TEST_PG_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("VEILO_TEST_PG_DSN"))
 	if dsn == "" {
-		t.Skip("set ALREEF_TEST_PG_DSN to a reachable Postgres to run this test")
+		t.Skip("set VEILO_TEST_PG_DSN to a reachable Postgres to run this test")
 	}
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{Logger: logger.Discard})
 	if err != nil {

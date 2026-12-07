@@ -144,7 +144,7 @@ export default function XrayLogModal({ open, onClose }: XrayLogModalProps) {
 
   function download() {
     if (!Array.isArray(logs) || logs.length === 0) {
-      FileManager.downloadTextFile('', 'alreef.log');
+      FileManager.downloadTextFile('', 'veilo.log');
       return;
     }
     const lines = logs
@@ -160,7 +160,7 @@ export default function XrayLogModal({ open, onClose }: XrayLogModalProps) {
         }
       })
       .join('\n');
-    FileManager.downloadTextFile(lines, 'alreef.log');
+    FileManager.downloadTextFile(lines, 'veilo.log');
   }
 
   return (

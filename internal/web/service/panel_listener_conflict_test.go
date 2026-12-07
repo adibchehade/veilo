@@ -7,10 +7,10 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 const (
@@ -73,12 +73,12 @@ func TestPortConflictWithPanelListeners(t *testing.T) {
 			want:     "port 2053 (tcp) already used by this panel's own web listener on 127.0.0.2",
 		},
 		{
-			name:    "ALREEF_PORT moves the web listener off the stored port",
+			name:    "VEILO_PORT moves the web listener off the stored port",
 			xuiPort: "9000",
 			inbound: model.Inbound{Port: 2053, Protocol: model.VLESS, StreamSettings: rawTCPStream, Settings: vlessNoUsers},
 		},
 		{
-			name:    "ALREEF_PORT is the port the web listener holds",
+			name:    "VEILO_PORT is the port the web listener holds",
 			xuiPort: "9000",
 			inbound: model.Inbound{Port: 9000, Protocol: model.VLESS, StreamSettings: rawTCPStream, Settings: vlessNoUsers},
 			want:    "port 9000 (tcp) already used by this panel's own web listener on *",
@@ -87,7 +87,7 @@ func TestPortConflictWithPanelListeners(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			setupConflictDB(t)
-			t.Setenv("ALREEF_PORT", tc.xuiPort)
+			t.Setenv("VEILO_PORT", tc.xuiPort)
 			seedPanelSettings(t, tc.settings)
 
 			conflict, err := (&InboundService{}).checkPortConflict(&tc.inbound, 0)
@@ -242,7 +242,7 @@ func TestResetSettingsReportsInboundsOnTheDefaultPorts(t *testing.T) {
 // the file an operator would download from Back Up.
 func restoreBackupBytes(t *testing.T, settings map[string]string, inbounds ...*model.Inbound) []byte {
 	t.Helper()
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
 	path := config.GetDBPath()
 	dbtest.InitDB(t, path)
 	seedPanelSettings(t, settings)

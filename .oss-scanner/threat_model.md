@@ -1,8 +1,8 @@
-# alreef-ui threat model
+# veilo threat model
 
 ## What this project does and why it matters
 
-alreef-ui is a self-hosted web control panel for Xray-core. One Go binary stores
+veilo is a self-hosted web control panel for Xray-core. One Go binary stores
 inbounds, clients and settings in SQLite (default) or PostgreSQL, renders an
 Xray JSON config from that state, supervises Xray-core and the `mtg-multi`
 MTProto sidecar as child processes, runs AmneziaWG and TUIC servers in-process,
@@ -136,8 +136,8 @@ per node.
   is inherent to the design and not a finding.
 - In the other direction, a master holds only `node-sync` or `node-admin`
   authority on a node; see section 3.
-- Node bearer tokens are encrypted at rest when `ALREEF_NODE_TOKEN_KEY` or
-  `ALREEF_NODE_TOKEN_KEY_FILE` is set.
+- Node bearer tokens are encrypted at rest when `VEILO_NODE_TOKEN_KEY` or
+  `VEILO_NODE_TOKEN_KEY_FILE` is set.
 
 ### 5. Proxy clients and raw proxy traffic
 
@@ -206,7 +206,7 @@ or the admin's browser as something other than data.
 
 ## How to exercise it
 
-- Checkout at `/src`. The panel binary is `/usr/local/bin/alreef` (built with
+- Checkout at `/src`. The panel binary is `/usr/local/bin/veilo` (built with
   `-N -l`), Xray-core is `/usr/local/bin/xray` (the release build the panel
   runs), and the sidecars and geo files are in `/src/build/bin`.
   `/usr/local/bin/xray-e2e` is the core built from the `go.mod` pin, which
@@ -221,7 +221,7 @@ or the admin's browser as something other than data.
   `internal/web/controller/api_auth_test.go` show how to drive the real
   router with a token.
 - Master + node end to end:
-  `go build -o /tmp/alreef . && ALREEF_NODE_E2E_BINARY=/tmp/alreef go test -count=1 -v ./internal/nodee2e/`.
+  `go build -o /tmp/veilo . && VEILO_NODE_E2E_BINARY=/tmp/veilo go test -count=1 -v ./internal/nodee2e/`.
 - Fuzz targets (`go test -run '^$' -fuzz=<name> -fuzztime=60s <pkg>`):
   `FuzzParseLink` in `./internal/util/link/`, `FuzzDecodeCertPin` in
   `./internal/web/runtime/`, `FuzzParseServerList` in `./internal/pia/`,
@@ -229,19 +229,19 @@ or the admin's browser as something other than data.
 - Frontend: `cd /src/frontend && npx vitest run --project unit --project components`.
   The Storybook browser project needs Chromium and is not provisioned.
 - Live panel:
-  `ALREEF_DB_FOLDER=/tmp/xui ALREEF_LOG_FOLDER=/tmp/xui ALREEF_BIN_FOLDER=/src/build/bin alreef`.
+  `VEILO_DB_FOLDER=/tmp/xui VEILO_LOG_FOLDER=/tmp/xui VEILO_BIN_FOLDER=/src/build/bin veilo`.
   It prints the generated username and password on first start. With the
-  same environment, `alreef setting -show true` prints the port and base path,
-  `alreef setting -username U -password P` sets credentials, and
-  `alreef setting -getApiToken -tokenName t -tokenScope monitor` (or
+  same environment, `veilo setting -show true` prints the port and base path,
+  `veilo setting -username U -password P` sets credentials, and
+  `veilo setting -getApiToken -tokenName t -tokenScope monitor` (or
   `node-sync`, `admin`) mints a token. Subscription paths are in the
-  `settings` table of `/tmp/xui/alreef.db`.
+  `settings` table of `/tmp/xui/veilo.db`.
 - Session requests with an unsafe method need the token from
   `GET {base}/csrf-token` in `X-CSRF-Token`; bearer requests do not.
 - Baseline logs from the image build: `/src/.oss-scanner-go-test.log` and
   `/src/.oss-scanner-vitest.log`. A built image does not prove the tests
   passed; read them before blaming a failure on a change.
-- PostgreSQL is not installed. Tests gated on `ALREEF_TEST_PG_DSN` skip, so a
+- PostgreSQL is not installed. Tests gated on `VEILO_TEST_PG_DSN` skip, so a
   green run says nothing about the Postgres dialect. Report a Postgres-only
   finding from code reading and say it was not executed.
 - Telegram, Discord, LDAP and SMTP servers are unreachable. Drive those
@@ -295,15 +295,15 @@ separately even when they share a route.
   files, panel update and database import. Admin self-XSS is out; XSS an
   admin triggers by viewing a value someone else planted is in.
 - Vulnerabilities inside Xray-core, mtg-multi, amneziawg-go, gVisor or other
-  dependencies, unless alreef-ui makes them reachable in a way upstream does
-  not; report the alreef-ui path.
+  dependencies, unless veilo makes them reachable in a way upstream does
+  not; report the veilo path.
 - The `skip` node TLS mode accepting any certificate, a panel left on plain
   HTTP, and LDAP `InsecureSkipVerify`: explicit, documented opt-outs.
 - The secrecy of the base path or subscription path. They are obscurity,
   not authentication; subId and the login are the boundaries.
 - Volumetric denial of service, and exhaustion that needs sustained traffic
   beyond the listener limits in `internal/web/network/`.
-- Behaviour only present under `ALREEF_DEBUG=true`.
+- Behaviour only present under `VEILO_DEBUG=true`.
 - The `docs/` site, `tools/`, install and management scripts, Docker files
   and CI workflows.
 - Missing hardening headers or cookie flags with no demonstrated exploit.

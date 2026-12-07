@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database"
 )
 
 // Every link page opens with what is left of the config: a dated expiry, the

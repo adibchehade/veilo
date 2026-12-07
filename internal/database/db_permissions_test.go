@@ -12,9 +12,9 @@ func TestInitDBRestrictsSQLiteFilePermissions(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("POSIX permission bits are not meaningful on Windows")
 	}
-	t.Setenv("ALREEF_DB_JOURNAL_MODE", "")
-	dbDir := filepath.Join(t.TempDir(), "alreef")
-	dbPath := filepath.Join(dbDir, "alreef.db")
+	t.Setenv("VEILO_DB_JOURNAL_MODE", "")
+	dbDir := filepath.Join(t.TempDir(), "veilo")
+	dbPath := filepath.Join(dbDir, "veilo.db")
 
 	if err := InitDB(dbPath); err != nil {
 		t.Fatalf("InitDB: %v", err)
@@ -44,8 +44,8 @@ func TestInitDBTightensExistingSQLiteFilePermissions(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("POSIX permission bits are not meaningful on Windows")
 	}
-	t.Setenv("ALREEF_DB_JOURNAL_MODE", "")
-	dbPath := filepath.Join(t.TempDir(), "alreef.db")
+	t.Setenv("VEILO_DB_JOURNAL_MODE", "")
+	dbPath := filepath.Join(t.TempDir(), "veilo.db")
 	if err := InitDB(dbPath); err != nil {
 		t.Fatalf("seed InitDB: %v", err)
 	}

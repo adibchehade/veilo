@@ -3,7 +3,7 @@ package middleware
 import (
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 // The inbound add/update handlers validate the body with this validator, so a protocol

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/util/wireguard"
 )
 
 // OutboundPeer is one remote AmneziaWG server: its public key, the routes

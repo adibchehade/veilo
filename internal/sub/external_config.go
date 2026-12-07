@@ -8,11 +8,11 @@ import (
 
 	"github.com/goccy/go-json"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/link"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/util/link"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 // externalLinkEntry is one client × external-link row resolved for a request.

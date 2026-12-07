@@ -25,15 +25,15 @@ import (
 	"github.com/gin-gonic/gin"
 	gormlog "gorm.io/gorm/logger"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/inboundsummary"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/middleware"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
+	"github.com/adibchehade/veilo/v3/internal/web/inboundsummary"
+	"github.com/adibchehade/veilo/v3/internal/web/middleware"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 const summaryProjectionToken = "disposable-inbound-summary-scale-token"
@@ -63,7 +63,7 @@ type summaryProjectionHTTPSample struct {
 func TestInboundSummaryProjectionScale(t *testing.T) {
 	sizes := []int{1000}
 	samples := 1
-	if os.Getenv("ALREEF_SUMMARY_SCALE_TEST") == "1" {
+	if os.Getenv("VEILO_SUMMARY_SCALE_TEST") == "1" {
 		sizes = append(sizes, 10000, 54000, 108000)
 		samples = 7
 	}
@@ -228,7 +228,7 @@ func newSummaryProjectionHTTPServer(t *testing.T) *httptest.Server {
 		t.Fatal(err)
 	}
 	router := gin.New()
-	router.Use(sessions.Sessions("alreef-ui", cookie.NewStore([]byte("disposable-summary-scale-cookie"))))
+	router.Use(sessions.Sessions("veilo", cookie.NewStore([]byte("disposable-summary-scale-cookie"))))
 	router.Use(gingzip.Gzip(gingzip.DefaultCompression))
 	router.Use(middleware.DatabaseWork(service.BeginDatabaseWork))
 	api := &APIController{}

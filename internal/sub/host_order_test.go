@@ -16,14 +16,14 @@ import (
 	"github.com/goccy/go-yaml"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 func TestSubHosts_Postgres(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("requires a disposable PostgreSQL database")
 	}
 	for _, scenario := range []struct {

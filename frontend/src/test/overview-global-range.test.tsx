@@ -7,7 +7,6 @@ import { renderWithProviders } from './test-utils';
 const { get, chart } = vi.hoisted(() => ({ get: vi.fn(), chart: vi.fn() }));
 
 vi.mock('@/layouts/AppSidebar', () => ({ default: () => null }));
-vi.mock('@/components/sponsor/SponsorSlot', () => ({ default: () => null }));
 vi.mock('@/components/viz', async (importOriginal) => {
   const original = await importOriginal<typeof import('@/components/viz')>();
   return {
@@ -28,7 +27,7 @@ vi.mock('@/utils', async (importOriginal) => {
   return { ...original, HttpUtil: { get, post: vi.fn().mockResolvedValue({ success: false }) } };
 });
 
-const key = 'alreef-ui:overview-range:/test/';
+const key = 'veilo:overview-range:/test/';
 const rangeControl = () => screen.getByRole('combobox', { name: 'Time range' });
 const historyRequests = () =>
   get.mock.calls
@@ -104,7 +103,7 @@ it.each([5, 30, 60, 360, 720])(
 
 it.each([null, '2', '90', 'bad'])('uses the live range for %s', async (saved) => {
   if (saved !== null) window.localStorage.setItem(key, saved);
-  window.localStorage.setItem('alreef-ui:overview-range:/another-panel/', '720');
+  window.localStorage.setItem('veilo:overview-range:/another-panel/', '720');
   renderWithProviders(<IndexPage />);
   expect(rangeControl()).toBeTruthy();
   await waitFor(() => expect(historyRequests()).toContain('/panel/api/server/history/cpu/2'));

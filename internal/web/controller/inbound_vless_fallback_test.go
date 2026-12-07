@@ -14,18 +14,18 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/xtls/xray-core/infra/conf"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
 )
 
 func TestVlessFallbackHTTPAndImportValidation(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	folder := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", folder)
-	dbtest.InitDB(t, filepath.Join(folder, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", folder)
+	dbtest.InitDB(t, filepath.Join(folder, "veilo.db"))
 	previous := runtime.GetManager()
 	runtime.SetManager(runtime.NewManager(runtime.LocalDeps{APIPort: func() int { return 0 }, SetNeedRestart: func() {}}))
 	t.Cleanup(func() { runtime.SetManager(previous) })

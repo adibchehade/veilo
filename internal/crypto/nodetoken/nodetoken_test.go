@@ -259,8 +259,8 @@ func TestEnvKeySource(t *testing.T) {
 	for i := range key {
 		key[i] = byte(i)
 	}
-	t.Setenv("ALREEF_NODE_TOKEN_KEY_TEST", base64.StdEncoding.EncodeToString(key))
-	kr, err := (EnvKeySource{Var: "ALREEF_NODE_TOKEN_KEY_TEST"}).Load()
+	t.Setenv("VEILO_NODE_TOKEN_KEY_TEST", base64.StdEncoding.EncodeToString(key))
+	kr, err := (EnvKeySource{Var: "VEILO_NODE_TOKEN_KEY_TEST"}).Load()
 	if err != nil {
 		t.Fatal(err)
 	}

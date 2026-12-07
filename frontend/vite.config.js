@@ -8,18 +8,18 @@ const outDir = path.resolve(import.meta.dirname, '../internal/web/dist');
 const BACKEND_TARGET = 'http://localhost:2053';
 
 function resolveDBPath() {
-  const envFolder = process.env.ALREEF_DB_FOLDER;
+  const envFolder = process.env.VEILO_DB_FOLDER;
   if (envFolder) {
     const abs = path.isAbsolute(envFolder)
       ? envFolder
       : path.resolve(import.meta.dirname, '..', envFolder);
-    return path.join(abs, 'alreef.db');
+    return path.join(abs, 'veilo.db');
   }
-  const repoSubDB = path.resolve(import.meta.dirname, '..', 'alreef', 'alreef.db');
+  const repoSubDB = path.resolve(import.meta.dirname, '..', 'veilo', 'veilo.db');
   if (fs.existsSync(repoSubDB)) return repoSubDB;
-  const repoDB = path.resolve(import.meta.dirname, '..', 'alreef.db');
+  const repoDB = path.resolve(import.meta.dirname, '..', 'veilo.db');
   if (fs.existsSync(repoDB)) return repoDB;
-  return '/etc/alreef/alreef.db';
+  return '/etc/veilo/veilo.db';
 }
 
 const PANEL_API_PREFIXES = ['panel/api/', 'panel/csrf-token'];
@@ -226,9 +226,9 @@ export default defineConfig({
     // production sourcemaps (~18MB across 112 files, 72% of dist) ship inside
     // every release build. Nothing consumes them there; `npm run dev` serves
     // its own maps regardless of this setting. To debug a minified bundle
-    // (including the ALREEF_DEBUG serve-from-disk path), build once with
-    // ALREEF_SOURCEMAP=true — no tracked-file edit to accidentally commit.
-    sourcemap: process.env.ALREEF_SOURCEMAP === 'true',
+    // (including the VEILO_DEBUG serve-from-disk path), build once with
+    // VEILO_SOURCEMAP=true — no tracked-file edit to accidentally commit.
+    sourcemap: process.env.VEILO_SOURCEMAP === 'true',
     target: 'es2020',
     chunkSizeWarningLimit: 1500,
     rollupOptions: {
@@ -286,7 +286,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      '^/(?:[^/]+/)?(login|logout|getTwoFactorEnable|csrf-token|sponsors|panel|server)(?:/|$)': makeBackendProxy(BACKEND_TARGET),
+      '^/(?:[^/]+/)?(login|logout|getTwoFactorEnable|csrf-token|panel|server)(?:/|$)': makeBackendProxy(BACKEND_TARGET),
       '^/$': makeBackendProxy(BACKEND_TARGET),
       '^/[^/]+/$': makeBackendProxy(BACKEND_TARGET),
       // No changeOrigin: the panel rejects an upgrade whose Origin port differs

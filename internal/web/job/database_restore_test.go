@@ -15,14 +15,14 @@ import (
 
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	xuilogger "github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestDatabaseRestoreDrainsAnInFlightNodePoll(t *testing.T) {
@@ -36,8 +36,8 @@ func TestDatabaseRestoreDrainsAnInFlightNodePoll(t *testing.T) {
 	t.Cleanup(cleanup)
 	xuilogger.InitLogger(logging.ERROR)
 	uploadPath := filepath.Join(t.TempDir(), "upload.db")
-	backend := os.Getenv("ALREEF_DB_TYPE")
-	t.Setenv("ALREEF_DB_TYPE", "sqlite")
+	backend := os.Getenv("VEILO_DB_TYPE")
+	t.Setenv("VEILO_DB_TYPE", "sqlite")
 	if err := database.InitDB(uploadPath); err != nil {
 		t.Fatal(err)
 	}
@@ -48,11 +48,11 @@ func TestDatabaseRestoreDrainsAnInFlightNodePoll(t *testing.T) {
 	if err := database.CloseDB(); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("ALREEF_DB_TYPE", backend)
+	t.Setenv("VEILO_DB_TYPE", backend)
 	target := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", target)
+	t.Setenv("VEILO_DB_FOLDER", target)
 	livePath := filepath.Join(t.TempDir(), "actual.db")
-	configuredPath := filepath.Join(target, "alreef.db")
+	configuredPath := filepath.Join(target, "veilo.db")
 	dbtest.InitDB(t, livePath)
 	if backend != database.DialectPostgres {
 		if err := os.Symlink(livePath, configuredPath); err != nil {
@@ -60,8 +60,8 @@ func TestDatabaseRestoreDrainsAnInFlightNodePoll(t *testing.T) {
 		}
 	}
 	binDir := t.TempDir()
-	t.Setenv("ALREEF_BIN_FOLDER", binDir)
-	t.Setenv("ALREEF_LOG_FOLDER", t.TempDir())
+	t.Setenv("VEILO_BIN_FOLDER", binDir)
+	t.Setenv("VEILO_LOG_FOLDER", t.TempDir())
 	if err := os.WriteFile(filepath.Join(binDir, xray.GetBinaryName()), []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}

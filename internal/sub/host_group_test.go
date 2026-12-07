@@ -11,8 +11,8 @@ import (
 	"github.com/goccy/go-yaml"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func seedClientGroup(t *testing.T, name string) *model.ClientGroup {

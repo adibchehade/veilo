@@ -1,4 +1,4 @@
-// Package model defines the database models and data structures used by the alreef-ui panel.
+// Package model defines the database models and data structures used by the veilo panel.
 package model
 
 import (
@@ -13,8 +13,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // Protocol represents the protocol type for Xray inbounds.
@@ -41,7 +41,7 @@ const (
 	MASQUE      Protocol = "masque"
 )
 
-// User represents a user account in the alreef-ui panel.
+// User represents a user account in the veilo panel.
 type User struct {
 	Id         int    `json:"id" gorm:"primaryKey;autoIncrement"`
 	Username   string `json:"username"`
@@ -875,14 +875,14 @@ func HealMtprotoClientSecrets(settings string) (string, bool) {
 	return string(out), true
 }
 
-// Setting stores key-value configuration settings for the alreef-ui panel.
+// Setting stores key-value configuration settings for the veilo panel.
 type Setting struct {
 	Id    int    `json:"id" form:"id" gorm:"primaryKey;autoIncrement"`
 	Key   string `json:"key" form:"key" gorm:"index:idx_settings_key"`
 	Value string `json:"value" form:"value"`
 }
 
-// Node represents a remote alreef-ui panel registered with the central panel.
+// Node represents a remote veilo panel registered with the central panel.
 // The central panel polls each node's existing /panel/api/server/status
 // endpoint over HTTP using the per-node ApiToken to populate the runtime
 // status fields below.

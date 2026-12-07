@@ -12,8 +12,8 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
 )
 
 func TestInboundMoveRestoreRequiresCompletedHistory(t *testing.T) {
@@ -101,18 +101,18 @@ func TestInboundMoveRestoreRequiresCompletedHistory(t *testing.T) {
 }
 
 func TestInboundMoveRestorePostgresRollsBackMissingHistory(t *testing.T) {
-	dsn := os.Getenv("ALREEF_TEST_PG_DSN")
+	dsn := os.Getenv("VEILO_TEST_PG_DSN")
 	if dsn == "" {
-		t.Skip("set ALREEF_TEST_PG_DSN to run restore history SQL in PostgreSQL")
+		t.Skip("set VEILO_TEST_PG_DSN to run restore history SQL in PostgreSQL")
 	}
-	t.Setenv("ALREEF_DB_TYPE", "postgres")
-	t.Setenv("ALREEF_DB_DSN", dsn)
+	t.Setenv("VEILO_DB_TYPE", "postgres")
+	t.Setenv("VEILO_DB_DSN", dsn)
 	cleanup, err := testpg.IsolatePackage("move_restore")
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(cleanup)
-	db, err := gorm.Open(postgres.Open(os.Getenv("ALREEF_DB_DSN")))
+	db, err := gorm.Open(postgres.Open(os.Getenv("VEILO_DB_DSN")))
 	if err != nil {
 		t.Fatal(err)
 	}

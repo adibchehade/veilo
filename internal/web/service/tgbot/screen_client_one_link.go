@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/link"
+	"github.com/adibchehade/veilo/v3/internal/util/link"
 
 	"github.com/mymmrac/telego"
 	tu "github.com/mymmrac/telego/telegoutil"

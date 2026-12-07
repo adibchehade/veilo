@@ -9,13 +9,13 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestNetworkTrafficSettingsPersistAndRejectInvalidChanges(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "alreef.db")
+	path := filepath.Join(t.TempDir(), "veilo.db")
 	dbtest.InitDB(t, path)
 	s := &SettingService{}
 	settings, err := s.GetAllSetting()

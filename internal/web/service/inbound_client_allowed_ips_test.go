@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 // The #7343 split-tunnel list: many prefixes, IPv4 and IPv6, comma separated.

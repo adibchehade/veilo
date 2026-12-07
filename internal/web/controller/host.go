@@ -3,9 +3,9 @@ package controller
 import (
 	"strconv"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/web/entity"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/middleware"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/entity"
+	"github.com/adibchehade/veilo/v3/internal/web/middleware"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 
 	"github.com/gin-gonic/gin"
 )

@@ -6,7 +6,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
 )
 
 type ClientNodeApplyOutcome struct {

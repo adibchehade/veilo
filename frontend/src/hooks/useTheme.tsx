@@ -105,11 +105,48 @@ const initialUltra = readUltra();
 const initialDark = resolveDark(initialMode, systemPrefersDark());
 applyDom(initialDark, initialUltra && initialDark);
 
+// Veilo brand: violet primary, rounder controls, system UI font stack.
+const BRAND_TOKENS = {
+  colorPrimary: '#6d5bff',
+  colorInfo: '#6d5bff',
+  colorLink: '#7c6cff',
+  borderRadius: 10,
+  borderRadiusLG: 14,
+  borderRadiusSM: 6,
+  controlHeight: 36,
+  fontFamily:
+    "'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif",
+};
+const LIGHT_BRAND_TOKENS = {
+  ...BRAND_TOKENS,
+  colorPrimary: '#5b47f5',
+  colorInfo: '#5b47f5',
+  colorLink: '#5b47f5',
+  colorBgLayout: '#f1f2f8',
+};
+const BUTTON_TOKENS = {
+  fontWeight: 500,
+  primaryShadow: '0 6px 16px -6px rgba(109, 91, 255, 0.55)',
+};
+const LIGHT_MENU_TOKENS = {
+  itemBorderRadius: 10,
+  itemSelectedBg: 'rgba(91, 71, 245, 0.1)',
+  itemSelectedColor: '#5b47f5',
+  itemHoverBg: 'rgba(91, 71, 245, 0.06)',
+};
+const LIGHT_TABLE_TOKENS = {
+  headerBg: '#f6f6fb',
+  rowHoverBg: 'rgba(91, 71, 245, 0.04)',
+};
+const DARK_TABLE_TOKENS = {
+  headerBg: '#1d2033',
+  rowHoverBg: 'rgba(109, 91, 255, 0.07)',
+};
 const DARK_TOKENS = {
-  colorBgBase: '#1a1b1f',
-  colorBgLayout: '#1a1b1f',
-  colorBgContainer: '#23252b',
-  colorBgElevated: '#2d2f37',
+  colorBgBase: '#11131f',
+  colorBgLayout: '#11131f',
+  colorBgContainer: '#191c2c',
+  colorBgElevated: '#23273b',
 };
 const ULTRA_DARK_TOKENS = {
   colorBgBase: '#000',
@@ -118,12 +155,12 @@ const ULTRA_DARK_TOKENS = {
   colorBgElevated: '#1a1a1e',
 };
 const DARK_LAYOUT_TOKENS = {
-  bodyBg: '#1a1b1f',
-  headerBg: '#15161a',
+  bodyBg: '#11131f',
+  headerBg: '#0d0f1a',
   headerColor: '#ffffff',
-  footerBg: '#1a1b1f',
-  siderBg: '#15161a',
-  triggerBg: '#23252b',
+  footerBg: '#11131f',
+  siderBg: '#0d0f1a',
+  triggerBg: '#191c2c',
   triggerColor: '#ffffff',
 };
 const ULTRA_DARK_LAYOUT_TOKENS = {
@@ -136,11 +173,17 @@ const ULTRA_DARK_LAYOUT_TOKENS = {
   triggerColor: '#ffffff',
 };
 const DARK_MENU_TOKENS = {
-  darkItemBg: '#15161a',
-  darkSubMenuItemBg: '#1a1b1f',
-  darkPopupBg: '#23252b',
+  itemBorderRadius: 10,
+  darkItemSelectedBg: 'rgba(109, 91, 255, 0.24)',
+  darkItemSelectedColor: '#ffffff',
+  darkItemBg: '#0d0f1a',
+  darkSubMenuItemBg: '#11131f',
+  darkPopupBg: '#191c2c',
 };
 const ULTRA_DARK_MENU_TOKENS = {
+  itemBorderRadius: 10,
+  darkItemSelectedBg: 'rgba(109, 91, 255, 0.22)',
+  darkItemSelectedColor: '#ffffff',
   darkItemBg: '#050507',
   darkSubMenuItemBg: '#000',
   darkPopupBg: '#101013',
@@ -164,9 +207,9 @@ const LIGHT_CONTRAST_TOKENS = {
   colorSuccessText: '#237804',
 };
 const LIGHT_BUTTON_TOKENS = {
-  colorPrimary: '#0958d9',
-  colorPrimaryHover: '#2468e5',
-  colorPrimaryActive: '#073ea8',
+  colorPrimary: '#5b47f5',
+  colorPrimaryHover: '#7564ff',
+  colorPrimaryActive: '#4532d6',
 };
 
 // hashed:false drops the `:where(.css-<hash>)` wrapper antd puts around every
@@ -188,22 +231,26 @@ export function buildAntdThemeConfig(isDark: boolean, isUltra: boolean): ThemeCo
     return {
       ...SHARED_STYLE_CONFIG,
       algorithm: antdTheme.defaultAlgorithm,
-      token: LIGHT_CONTRAST_TOKENS,
+      token: { ...LIGHT_BRAND_TOKENS, ...LIGHT_CONTRAST_TOKENS },
       components: {
         Statistic: STATISTIC_TOKENS,
-        Button: LIGHT_BUTTON_TOKENS,
+        Button: { ...BUTTON_TOKENS, ...LIGHT_BUTTON_TOKENS },
+        Menu: LIGHT_MENU_TOKENS,
+        Table: LIGHT_TABLE_TOKENS,
       },
     };
   }
   return {
     ...SHARED_STYLE_CONFIG,
     algorithm: antdTheme.darkAlgorithm,
-    token: isUltra ? ULTRA_DARK_TOKENS : DARK_TOKENS,
+    token: { ...BRAND_TOKENS, ...(isUltra ? ULTRA_DARK_TOKENS : DARK_TOKENS) },
     components: {
       Layout: isUltra ? ULTRA_DARK_LAYOUT_TOKENS : DARK_LAYOUT_TOKENS,
       Menu: isUltra ? ULTRA_DARK_MENU_TOKENS : DARK_MENU_TOKENS,
       Card: isUltra ? ULTRA_DARK_CARD_TOKENS : DARK_CARD_TOKENS,
       Statistic: STATISTIC_TOKENS,
+      Button: BUTTON_TOKENS,
+      Table: DARK_TABLE_TOKENS,
     },
   };
 }

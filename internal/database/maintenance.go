@@ -14,7 +14,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/config"
 )
 
 // PostgreSQL scopes advisory keys to a database. Share this key with writer transactions.
@@ -99,7 +99,7 @@ func postgresMaintenanceConfig(dsn string) (*pgx.ConnConfig, error) {
 	if err != nil {
 		return nil, fmt.Errorf("configure PostgreSQL maintenance connection: %w", err)
 	}
-	cfg.RuntimeParams["application_name"] = "alreef-ui-maintenance"
+	cfg.RuntimeParams["application_name"] = "veilo-maintenance"
 	return cfg, nil
 }
 

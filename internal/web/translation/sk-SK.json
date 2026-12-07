@@ -123,8 +123,6 @@
     "routing": "Smerovanie",
     "outbounds": "Výstupy",
     "apiDocs": "Dokumentácia API",
-    "donate": "Podporiť projekt",
-    "sponsors": "Sponzori",
     "docs": "Dokumentácia",
     "openMenu": "Otvoriť menu",
     "pinSidebar": "Pripnúť bočné menu",
@@ -165,7 +163,7 @@
       "xrayUpdates": "Aktualizácie Xray",
       "xraySwitchClickDesk": "Verziu vyberajte opatrne. Staršie verzie nemusia podporovať aktuálnu konfiguráciu.",
       "updatePanel": "Aktualizovať panel",
-      "panelUpdateDesc": "Aktualizuje sa samotný Alreef na najnovšie vydanie a reštartuje sa služba panelu.",
+      "panelUpdateDesc": "Aktualizuje sa samotný Veilo na najnovšie vydanie a reštartuje sa služba panelu.",
       "currentPanelVersion": "Aktuálna verzia panelu",
       "latestPanelVersion": "Najnovšia verzia panelu",
       "panelUpToDate": "Panel je aktuálny",
@@ -230,10 +228,10 @@
       "xraySwitchVersionDialogDesc": "Verzia Xray sa zmení na #version#.",
       "xraySwitchVersionPopover": "Xray bol úspešne aktualizovaný",
       "panelUpdateDialog": "Naozaj chcete aktualizovať panel?",
-      "panelUpdateDialogDesc": "Alreef sa aktualizuje na #version# a reštartuje sa služba panelu.",
+      "panelUpdateDialogDesc": "Veilo sa aktualizuje na #version# a reštartuje sa služba panelu.",
       "panelUpdateStartedPopover": "Aktualizácia panelu sa začala",
       "panelUpdateFailedTitle": "Aktualizácia panelu zlyhala",
-      "panelUpdateFailedDesc": "Aktualizácia sa nedokončila úspešne. Skontrolujte záznamy servera alebo spustite príkaz 'alreef update'.",
+      "panelUpdateFailedDesc": "Aktualizácia sa nedokončila úspešne. Skontrolujte záznamy servera alebo spustite príkaz 'veilo update'.",
       "panelUpdateUnknownTitle": "Nepodarilo sa potvrdiť dokončenie aktualizácie",
       "panelUpdateUnknownDesc": "Panel neoznámil výsledok včas. Obnovte stránku a skontrolujte aktuálnu verziu alebo si pozrite záznamy servera.",
       "geofileUpdateDialog": "Naozaj chcete aktualizovať geodáta?",
@@ -969,7 +967,7 @@
       "unblockHwidConfirm": "Znova povoliť tomuto zariadeniu získanie tohto odberu?",
       "hwidBlockHint": "Blokovanie zariadení platí pre tento odber aj pri limite HWID 0. Vymazanie zoznamu blokovanie zachová.",
       "clearHwidsConfirm": "Odstrániť všetky neblokované zariadenia? Pri ďalšom načítaní odberu sa znova zaregistrujú. Blokované zariadenia zostanú blokované.",
-      "limitIpFail2banMissing": "Fail2ban nie je nainštalovaný, preto nemožno vynútiť limit IP adries. Na zapnutie tejto možnosti nainštalujte Fail2ban z ponuky príkazu alreef.",
+      "limitIpFail2banMissing": "Fail2ban nie je nainštalovaný, preto nemožno vynútiť limit IP adries. Na zapnutie tejto možnosti nainštalujte Fail2ban z ponuky príkazu veilo.",
       "limitIpFail2banWindows": "Fail2ban nie je vo Windows dostupný, preto nemožno vynútiť limit IP adries.",
       "limitIpDisabled": "Funkcia limitu IP adries je na tomto serveri vypnutá.",
       "password": "Heslo",
@@ -1652,7 +1650,7 @@
       "subAnnounce": "Oznámenie",
       "subAnnounceDesc": "Text oznámenia vo VPN klientovi. Podporuje premenné identity klienta: {{EMAIL}}, {{ID}}, {{SHORT_ID}}, {{SUB_ID}}, {{TELEGRAM_ID}}.",
       "subThemeDir": "Priečinok vzhľadu odberu",
-      "subThemeDirDesc": "Absolútna cesta k priečinku s vlastnou šablónou klientskej stránky index.html/sub.html (napr. /etc/alreef-ui/sub_templates/my-theme/). Prázdne pole použije predvolenú stránku.",
+      "subThemeDirDesc": "Absolútna cesta k priečinku s vlastnou šablónou klientskej stránky index.html/sub.html (napr. /etc/veilo/sub_templates/my-theme/). Prázdne pole použije predvolenú stránku.",
       "subThemeDirDocs": "Návod na šablóny ↗",
       "subEnableRouting": "Zapnúť smerovanie",
       "happLinkEnable": "Šifrované odkazy na odber",
@@ -2756,15 +2754,6 @@
       "routingScript": "Skript smerovania",
       "routingScriptDesc": "Cesta k súboru .lua s funkciou HandleRoute, absolútna alebo vzhľadom na priečinok bin Xray. Skript vyberá každú trasu a Xray ignoruje všetky pravidlá vrátane pravidla api panelu. Vstup api preto smerujte na výstup api, inak prestanú fungovať štatistiky spotreby aj zmeny klientov za behu. Ak súbor chýba alebo je neplatný, Xray sa nespustí.",
       "routingScriptActive": "V časti {section} je nastavený skript smerovania, preto Xray tieto pravidlá ignoruje."
-    },
-    "sponsors": {
-      "title": "Sponzori",
-      "intro": "Spoločnosti podporujúce vývoj Alreef. Sponzorované odkazy sa otvoria na novej karte.",
-      "become": "Stať sa sponzorom",
-      "tag": "Sponzor",
-      "visit": "Navštíviť",
-      "yourBrand": "Miesto pre vašu značku",
-      "yourBrandText": "Predstavte svoju spoločnosť tisícom správcov serverov, ktorí denne otvárajú Alreef."
     }
   },
   "tgbot": {
@@ -2808,7 +2797,7 @@
       "report": "🕰 Plánované správy: {{ .RunTime }}\r\n",
       "datetime": "⏰ Dátum a čas: {{ .DateTime }}\r\n",
       "hostname": "💻 Hostiteľ: {{ .Hostname }}\r\n",
-      "version": "🚀 Verzia Alreef: {{ .Version }}\r\n",
+      "version": "🚀 Verzia Veilo: {{ .Version }}\r\n",
       "xrayVersion": "📡 Verzia Xray: {{ .XrayVersion }}\r\n",
       "ipv6": "🌐 IPv6: {{ .IPv6 }}\r\n",
       "ipv4": "🌐 IPv4: {{ .IPv4 }}\r\n",
@@ -3031,10 +3020,10 @@
   },
   "discord": {
     "test": {
-      "title": "Skúška upozornení Discordu v alreef-ui",
+      "title": "Skúška upozornení Discordu v veilo",
       "body": "Toto je skúšobné upozornenie na overenie správneho nastavenia upozornení Discordu."
     },
-    "footer": "Panel alreef-ui",
+    "footer": "Panel veilo",
     "fields": {
       "panelVersion": "Verzia panelu",
       "xrayCore": "Jadro Xray",
@@ -3069,13 +3058,13 @@
       "loginFailed": "Neúspešné prihlásenie"
     },
     "report": {
-      "title": "📊 Správa o stave alreef-ui",
+      "title": "📊 Správa o stave veilo",
       "summary": "Pravidelná správa o stave servera a proxy **{{ .Host }}**",
-      "footer": "Plánovaná správa alreef-ui • Plán: {{ .RunTime }}"
+      "footer": "Plánovaná správa veilo • Plán: {{ .RunTime }}"
     },
     "commands": {
-      "helpTitle": "🤖 Príkazy Discord bota alreef-ui",
-      "helpDescription": "Dostupné príkazy na sledovanie a správu servera alreef-ui:",
+      "helpTitle": "🤖 Príkazy Discord bota veilo",
+      "helpDescription": "Dostupné príkazy na sledovanie a správu servera veilo:",
       "helpStatus": "Zobraziť záťaž systému, RAM, CPU, spojenia a pripojených používateľov",
       "helpReport": "Vytvoriť úplnú správu o stave, prípadne aj so zálohou databázy",
       "helpBackup": "Okamžite poslať súbor so zálohou databázy",
@@ -3083,10 +3072,10 @@
       "helpInbounds": "Zobraziť všetky nastavené vstupy s portmi a štatistikami klientov",
       "helpRestart": "Reštartovať jadro Xray",
       "helpHelp": "Zobraziť tento zoznam dostupných príkazov",
-      "statusTitle": "⚡ Stav servera alreef-ui",
+      "statusTitle": "⚡ Stav servera veilo",
       "statusDescription": "Aktuálne prevádzkové údaje pre **{{ .Host }}**",
       "backupTitle": "🗄️ Záloha databázy",
-      "backupDescription": "Záloha alreef-ui vytvorená o `{{ .Time }}`",
+      "backupDescription": "Záloha veilo vytvorená o `{{ .Time }}`",
       "backupUnavailable": "❌ Služba zálohovania nie je dostupná",
       "backupFailed": "❌ Nepodarilo sa načítať zálohu databázy: {{ .Error }}",
       "usageHint": "⚠️ Použitie: `!usage <email>` alebo `/usage <email>`",
@@ -3136,14 +3125,14 @@
   },
   "wechat": {
     "test": {
-      "title": "Test oznámení WeChat z alreef-ui",
-      "body": "Toto je skúšobné oznámenie z alreef-ui. Neobsahuje súbory databázy ani konfigurácie."
+      "title": "Test oznámení WeChat z veilo",
+      "body": "Toto je skúšobné oznámenie z veilo. Neobsahuje súbory databázy ani konfigurácie."
     },
     "report": {
-      "title": "Správa o stave alreef-ui",
+      "title": "Správa o stave veilo",
       "counts": "Celkom: {{ .Total }} | Zakázané: {{ .Disabled }} | Platnosť skončila: {{ .Expired }} | Vyčerpané: {{ .Depleted }}",
-      "trafficUsed": "Použitý prenos alreef-ui",
-      "trafficRemaining": "Zostávajúci prenos alreef-ui",
+      "trafficUsed": "Použitý prenos veilo",
+      "trafficRemaining": "Zostávajúci prenos veilo",
       "trafficQuotaUnset": "Limit nie je nastavený"
     }
   }

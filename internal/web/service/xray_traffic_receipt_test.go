@@ -6,8 +6,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestXrayTrafficBatchSurvivesFullQueueAndWriterRestart(t *testing.T) {
@@ -15,7 +15,7 @@ func TestXrayTrafficBatchSurvivesFullQueueAndWriterRestart(t *testing.T) {
 }
 
 func TestXrayTrafficBatchSurvivesFullQueueAndWriterRestartPostgres(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("requires a disposable PostgreSQL database")
 	}
 	testXrayTrafficBatchSurvivesFullQueueAndWriterRestart(t)

@@ -1,8 +1,8 @@
 package job
 
 import (
-	"github.com/adibchehade/alreef-ui/v3/internal/eventbus"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/sys"
+	"github.com/adibchehade/veilo/v3/internal/eventbus"
+	"github.com/adibchehade/veilo/v3/internal/util/sys"
 
 	"github.com/shirou/gopsutil/v4/cpu"
 )

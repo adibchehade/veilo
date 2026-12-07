@@ -8,14 +8,14 @@
       "args": [
         "build",
         "-o",
-        "bin/alreef-ui",
+        "bin/veilo",
         "./main.go"
       ],
       "windows": {
         "args": [
           "build",
           "-o",
-          "bin/alreef-ui.exe",
+          "bin/veilo.exe",
           "./main.go"
         ]
       },
@@ -41,7 +41,7 @@
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "ALREEF_DEBUG": "true"
+          "VEILO_DEBUG": "true"
         }
       },
       "problemMatcher": [

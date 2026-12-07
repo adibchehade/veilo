@@ -8,13 +8,13 @@ import (
 	"strings"
 	"time"
 
-	piaprotocol "github.com/adibchehade/alreef-ui/v3/internal/pia"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/integration"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/outbound"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	piaprotocol "github.com/adibchehade/veilo/v3/internal/pia"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service/integration"
+	"github.com/adibchehade/veilo/v3/internal/web/service/outbound"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 
 	"github.com/gin-gonic/gin"
 )

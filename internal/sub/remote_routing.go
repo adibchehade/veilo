@@ -16,12 +16,12 @@ import (
 
 	yaml "github.com/goccy/go-yaml"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/netsafe"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/util/netsafe"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 // Remote sources reuse the existing settings fields (one HTTPS URL = remote,
@@ -273,7 +273,7 @@ func (r *remoteRoutingResolver) fetch(key remoteRoutingKey, previous remoteRouti
 	if err != nil {
 		return remoteRoutingCacheEntry{}, err
 	}
-	req.Header.Set("User-Agent", "alreef-ui-remote-routing/1.0")
+	req.Header.Set("User-Agent", "veilo-remote-routing/1.0")
 	if hasPrevious {
 		if previous.ETag != "" {
 			req.Header.Set("If-None-Match", previous.ETag)

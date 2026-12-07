@@ -3,9 +3,9 @@ package tgbot
 // helpers.go holds the small shared primitives the screen layer needs, so the
 // router never grows a second copy of them.
 import (
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // xrayProcessOrNil returns the running Xray process, or nil; a panel whose Xray

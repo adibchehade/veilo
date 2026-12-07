@@ -3,7 +3,7 @@ package job
 import (
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/mtproto"
+	"github.com/adibchehade/veilo/v3/internal/mtproto"
 )
 
 // Fronted bytes leave through mtg's own dialer, never through the Xray bridge,

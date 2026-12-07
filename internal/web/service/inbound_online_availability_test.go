@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestInboundOnlineAvailabilityDistinguishesEmptyFromMissing(t *testing.T) {

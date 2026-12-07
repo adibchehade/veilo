@@ -15,8 +15,8 @@ import (
 )
 
 const (
-	dbTypeEnv = "ALREEF_DB_TYPE"
-	dbDSNEnv  = "ALREEF_DB_DSN"
+	dbTypeEnv = "VEILO_DB_TYPE"
+	dbDSNEnv  = "VEILO_DB_DSN"
 )
 
 // IsolatePackage gives one test package its own PostgreSQL schema: package test

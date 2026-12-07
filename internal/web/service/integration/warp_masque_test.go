@@ -15,9 +15,9 @@ import (
 
 	"github.com/xtls/xray-core/infra/conf"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func withWarpMasqueAPIBase(t *testing.T, base string) {
@@ -30,7 +30,7 @@ func withWarpMasqueAPIBase(t *testing.T, base string) {
 // Enrolling an ECDSA key replaces a device's WireGuard key, so MASQUE gets a device of
 // its own; the returned warp block must pair the enrolled key and load in xray-core.
 func TestRegWarpMasqueEnrollsASeparateP256Device(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	seedWarp(t, "")
 
 	endpointKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)

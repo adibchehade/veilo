@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 
 	clientquic "github.com/quic-go/quic-go"
 )

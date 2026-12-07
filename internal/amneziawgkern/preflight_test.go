@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-// TestInstallCommandNamesThePanelBinary: /usr/bin/alreef is the management shell
+// TestInstallCommandNamesThePanelBinary: /usr/bin/veilo is the management shell
 // script, whose case list has no install-awg-kernel -- it just opens the menu.
 func TestInstallCommandNamesThePanelBinary(t *testing.T) {
 	resetReadinessCache()

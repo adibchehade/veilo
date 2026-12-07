@@ -18,18 +18,18 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/netproxy"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/random"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/reflect_util"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/totp"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/entity"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray/dnsconf"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/util/netproxy"
+	"github.com/adibchehade/veilo/v3/internal/util/random"
+	"github.com/adibchehade/veilo/v3/internal/util/reflect_util"
+	"github.com/adibchehade/veilo/v3/internal/util/totp"
+	"github.com/adibchehade/veilo/v3/internal/web/entity"
+	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/xray/dnsconf"
 )
 
 //go:embed config.json
@@ -75,7 +75,7 @@ var defaultValueMap = map[string]string{
 	"nodeMtlsClientKeyPem":        "",
 	"nodeMtlsClientCertSha256":    "",
 	"nodeMtlsClientCAPem":         "",
-	"webBasePath":                 normalizeBasePath(getEnv("ALREEF_INIT_WEB_BASE_PATH", "/")),
+	"webBasePath":                 normalizeBasePath(getEnv("VEILO_INIT_WEB_BASE_PATH", "/")),
 	"sessionMaxAge":               "360",
 	"publicIpRefreshMinutes":      "5",
 	"publicIpv6Detect":            "true",
@@ -780,7 +780,7 @@ func (s *SettingService) GetPort() (int, error) {
 }
 
 // GetListenPort returns the port the panel actually listens on: a valid
-// ALREEF_PORT overrides the stored webPort.
+// VEILO_PORT overrides the stored webPort.
 func (s *SettingService) GetListenPort() (int, error) {
 	if port, configured, err := config.GetPortOverride(); configured && err == nil {
 		return port, nil

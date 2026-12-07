@@ -3,8 +3,8 @@
 # smoke-noninteractive.sh — verify the non-interactive install path.
 #
 # Runs install.sh inside an Ubuntu container with NO TTY (piped) and
-# ALREEF_NONINTERACTIVE=1, then asserts:
-#   * /etc/alreef/install-result.env exists (mode 600) with random, non-default creds
+# VEILO_NONINTERACTIVE=1, then asserts:
+#   * /etc/veilo/install-result.env exists (mode 600) with random, non-default creds
 #   * the panel reports hasDefaultCredential: false (no admin/admin remains)
 #   * the panel HTTP server actually serves on the generated port/base path
 #   * with a [version] argument: the installed binary reports exactly that version
@@ -18,41 +18,41 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 IMAGE="${SMOKE_IMAGE:-ubuntu:24.04}"
-ALREEF_SMOKE_VERSION="${1:-}"
+VEILO_SMOKE_VERSION="${1:-}"
 
 if ! command -v docker > /dev/null 2>&1; then
     echo "ERROR: docker is required for this smoke test." >&2
     exit 1
 fi
 
-echo "== non-interactive install smoke test (image: $IMAGE, version: ${ALREEF_SMOKE_VERSION:-latest}) =="
+echo "== non-interactive install smoke test (image: $IMAGE, version: ${VEILO_SMOKE_VERSION:-latest}) =="
 
 docker run --rm \
     -v "${REPO_ROOT}/install.sh:/root/install.sh:ro" \
-    -e ALREEF_NONINTERACTIVE=1 \
-    -e ALREEF_SSL_MODE=none \
-    -e ALREEF_SMOKE_VERSION="$ALREEF_SMOKE_VERSION" \
+    -e VEILO_NONINTERACTIVE=1 \
+    -e VEILO_SSL_MODE=none \
+    -e VEILO_SMOKE_VERSION="$VEILO_SMOKE_VERSION" \
     -e DEBIAN_FRONTEND=noninteractive \
     "$IMAGE" bash -euo pipefail -c '
         apt-get update -qq
         apt-get install -y -qq curl tar openssl ca-certificates > /dev/null
 
-        echo "--- running install.sh piped (no TTY), version: ${ALREEF_SMOKE_VERSION:-latest} ---"
+        echo "--- running install.sh piped (no TTY), version: ${VEILO_SMOKE_VERSION:-latest} ---"
         # Piping guarantees stdin is not a TTY, exercising the auto non-interactive path.
-        if [ -n "${ALREEF_SMOKE_VERSION:-}" ]; then
-            cat /root/install.sh | bash -s -- "$ALREEF_SMOKE_VERSION"
+        if [ -n "${VEILO_SMOKE_VERSION:-}" ]; then
+            cat /root/install.sh | bash -s -- "$VEILO_SMOKE_VERSION"
         else
             cat /root/install.sh | bash
         fi
 
         echo "--- assertions ---"
-        if [ -n "${ALREEF_SMOKE_VERSION:-}" ]; then
-            installed=$(/usr/local/alreef/alreef -v)
-            [ "$installed" = "${ALREEF_SMOKE_VERSION#v}" ] \
-                || { echo "FAIL: installed version $installed, want ${ALREEF_SMOKE_VERSION#v}"; exit 1; }
+        if [ -n "${VEILO_SMOKE_VERSION:-}" ]; then
+            installed=$(/usr/local/veilo/veilo -v)
+            [ "$installed" = "${VEILO_SMOKE_VERSION#v}" ] \
+                || { echo "FAIL: installed version $installed, want ${VEILO_SMOKE_VERSION#v}"; exit 1; }
         fi
 
-        RESULT=/etc/alreef/install-result.env
+        RESULT=/etc/veilo/install-result.env
         test -f "$RESULT" || { echo "FAIL: $RESULT missing"; exit 1; }
 
         perms=$(stat -c %a "$RESULT")
@@ -60,23 +60,23 @@ docker run --rm \
 
         # shellcheck disable=SC1090
         . "$RESULT"
-        [ -n "${ALREEF_USERNAME:-}" ] && [ "$ALREEF_USERNAME" != "admin" ] \
+        [ -n "${VEILO_USERNAME:-}" ] && [ "$VEILO_USERNAME" != "admin" ] \
             || { echo "FAIL: username missing or still admin"; exit 1; }
-        [ -n "${ALREEF_PASSWORD:-}" ] && [ "$ALREEF_PASSWORD" != "admin" ] \
+        [ -n "${VEILO_PASSWORD:-}" ] && [ "$VEILO_PASSWORD" != "admin" ] \
             || { echo "FAIL: password missing or still admin"; exit 1; }
-        [ -n "${ALREEF_PANEL_PORT:-}" ] || { echo "FAIL: port missing"; exit 1; }
+        [ -n "${VEILO_PANEL_PORT:-}" ] || { echo "FAIL: port missing"; exit 1; }
 
         # No default admin in the DB.
-        /usr/local/alreef/alreef setting -show | grep -q "hasDefaultCredential: false" \
+        /usr/local/veilo/veilo setting -show | grep -q "hasDefaultCredential: false" \
             || { echo "FAIL: hasDefaultCredential is not false"; exit 1; }
 
         echo "--- verifying the panel serves HTTP ---"
-        cd /usr/local/alreef
-        ./alreef > /tmp/xui.log 2>&1 &
+        cd /usr/local/veilo
+        ./veilo > /tmp/xui.log 2>&1 &
         xpid=$!
         for _ in $(seq 1 15); do
             code=$(curl -s -o /dev/null -w "%{http_code}" \
-                "http://127.0.0.1:${ALREEF_PANEL_PORT}/${ALREEF_WEB_BASE_PATH}/" 2>/dev/null || true)
+                "http://127.0.0.1:${VEILO_PANEL_PORT}/${VEILO_WEB_BASE_PATH}/" 2>/dev/null || true)
             case "$code" in 200|301|302|307|308) break ;; esac
             sleep 1
         done
@@ -88,24 +88,24 @@ docker run --rm \
         esac
 
         echo "--- verifying a second install preserves custom bin/ files ---"
-        echo "custom-sentinel" > /usr/local/alreef/bin/geoip_custom.dat
-        geoip_sum_before=$(sha256sum /usr/local/alreef/bin/geoip.dat | cut -d" " -f1)
+        echo "custom-sentinel" > /usr/local/veilo/bin/geoip_custom.dat
+        geoip_sum_before=$(sha256sum /usr/local/veilo/bin/geoip.dat | cut -d" " -f1)
 
-        if [ -n "${ALREEF_SMOKE_VERSION:-}" ]; then
-            cat /root/install.sh | bash -s -- "$ALREEF_SMOKE_VERSION"
+        if [ -n "${VEILO_SMOKE_VERSION:-}" ]; then
+            cat /root/install.sh | bash -s -- "$VEILO_SMOKE_VERSION"
         else
             cat /root/install.sh | bash
         fi
 
-        test -f /usr/local/alreef/bin/geoip_custom.dat \
+        test -f /usr/local/veilo/bin/geoip_custom.dat \
             || { echo "FAIL: custom bin/ file did not survive a second install"; exit 1; }
-        [ "$(cat /usr/local/alreef/bin/geoip_custom.dat)" = "custom-sentinel" ] \
+        [ "$(cat /usr/local/veilo/bin/geoip_custom.dat)" = "custom-sentinel" ] \
             || { echo "FAIL: custom bin/ file content changed across a second install"; exit 1; }
-        geoip_sum_after=$(sha256sum /usr/local/alreef/bin/geoip.dat | cut -d" " -f1)
+        geoip_sum_after=$(sha256sum /usr/local/veilo/bin/geoip.dat | cut -d" " -f1)
         [ "$geoip_sum_after" = "$geoip_sum_before" ] \
             || { echo "FAIL: bundled geoip.dat changed across a same-version reinstall"; exit 1; }
 
-        echo "SMOKE_PASS: user=$ALREEF_USERNAME port=$ALREEF_PANEL_PORT path=$ALREEF_WEB_BASE_PATH"
+        echo "SMOKE_PASS: user=$VEILO_USERNAME port=$VEILO_PANEL_PORT path=$VEILO_WEB_BASE_PATH"
     '
 
 echo "== non-interactive smoke test PASSED =="

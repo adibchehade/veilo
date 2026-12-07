@@ -9,11 +9,11 @@ import (
 
 	"github.com/op/go-logging"
 
-	xuilogger "github.com/adibchehade/alreef-ui/v3/internal/logger"
+	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 func TestMain(m *testing.M) {
-	_ = os.Setenv("ALREEF_LOG_FOLDER", os.TempDir())
+	_ = os.Setenv("VEILO_LOG_FOLDER", os.TempDir())
 	xuilogger.InitLogger(logging.ERROR)
 	os.Exit(m.Run())
 }

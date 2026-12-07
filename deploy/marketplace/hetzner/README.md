@@ -1,13 +1,13 @@
-# alreef-ui on Hetzner Cloud
+# veilo on Hetzner Cloud
 
 Hetzner Cloud does **not** have a third-party image marketplace the way AWS does.
-Ship alreef-ui via **cloud-init**: each instance installs non-interactively and
+Ship veilo via **cloud-init**: each instance installs non-interactively and
 generates unique per-instance credentials (no `admin/admin`, no shared secret).
 
 ## cloud-init (no image build)
 
 Use the generic user-data from [`../../cloud-init/`](../../cloud-init/). It installs
-alreef-ui non-interactively and generates unique per-instance credentials.
+veilo non-interactively and generates unique per-instance credentials.
 
 Web console: **Create Server → Cloud config** → paste
 [`deploy/cloud-init/cloud-init.yaml`](../../cloud-init/cloud-init.yaml).
@@ -25,13 +25,13 @@ hcloud server create \
 After boot, fetch the generated credentials:
 
 ```bash
-ssh root@<server-ip> 'cat /etc/alreef/install-result.env'
+ssh root@<server-ip> 'cat /etc/veilo/install-result.env'
 ```
 
 ## "App"-style listing
 
 Hetzner's curated apps live in the community repo
 [`github.com/hetznercloud/apps`](https://github.com/hetznercloud/apps): each app
-is essentially a documented cloud-init config plus metadata. To propose alreef-ui as
+is essentially a documented cloud-init config plus metadata. To propose veilo as
 a Hetzner app, follow that repo's contribution pattern and base the app's
 cloud-config on [`deploy/cloud-init/cloud-init.yaml`](../../cloud-init/cloud-init.yaml).

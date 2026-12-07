@@ -3,7 +3,7 @@ package xray
 import (
 	"bytes"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
 )
 
 // InboundConfig represents an Xray inbound configuration.

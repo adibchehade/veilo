@@ -19,19 +19,19 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	panelruntime "github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	panelruntime "github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestDepletionCutoffAcrossTwoNodes(t *testing.T) {
-	if runtime.GOOS != "linux" || os.Getenv("ALREEF_NODE_E2E_XRAY_BINARY") == "" {
+	if runtime.GOOS != "linux" || os.Getenv("VEILO_NODE_E2E_XRAY_BINARY") == "" {
 		t.Skip("requires Linux and a real Xray binary")
 	}
 	bin := panelBinary(t)
 	t.Run("master-first", func(t *testing.T) { runDepletionCutoffAcrossTwoNodes(t, bin, bin, false) })
 	t.Run("local-first", func(t *testing.T) { runDepletionCutoffAcrossTwoNodes(t, bin, bin, true) })
-	if old := os.Getenv("ALREEF_NODE_E2E_OLD_BINARY"); old != "" {
+	if old := os.Getenv("VEILO_NODE_E2E_OLD_BINARY"); old != "" {
 		t.Run("legacy-receiver", func(t *testing.T) { runDepletionCutoffAcrossTwoNodes(t, bin, old, false) })
 	}
 }

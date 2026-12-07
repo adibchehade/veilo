@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestEnsureClientGroupRows_CreatesMissingAndCanonicalizes(t *testing.T) {
@@ -52,7 +52,7 @@ func TestEnsureClientGroupRows_CreatesMissingAndCanonicalizes(t *testing.T) {
 }
 
 func TestEnsureClientGroupRows_UpgradeExistingDB(t *testing.T) {
-	dbPath := filepath.Join(t.TempDir(), "alreef.db")
+	dbPath := filepath.Join(t.TempDir(), "veilo.db")
 	if err := InitDB(dbPath); err != nil {
 		t.Fatalf("InitDB: %v", err)
 	}
@@ -102,8 +102,8 @@ func TestPruneHostGroupClientGroups(t *testing.T) {
 }
 
 func TestEnsureClientGroupRows_Postgres(t *testing.T) {
-	if strings.TrimSpace(os.Getenv("ALREEF_DB_DSN")) == "" || os.Getenv("ALREEF_DB_TYPE") != "postgres" {
-		t.Skip("set ALREEF_DB_TYPE=postgres and ALREEF_DB_DSN to run the postgres test")
+	if strings.TrimSpace(os.Getenv("VEILO_DB_DSN")) == "" || os.Getenv("VEILO_DB_TYPE") != "postgres" {
+		t.Skip("set VEILO_DB_TYPE=postgres and VEILO_DB_DSN to run the postgres test")
 	}
 	if err := InitDB(""); err != nil {
 		t.Fatalf("InitDB: %v", err)

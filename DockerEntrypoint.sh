@@ -1,26 +1,26 @@
 #!/bin/sh
 
-# Start fail2ban with the alreef-ipl jail
-if [ "$ALREEF_ENABLE_FAIL2BAN" = "true" ]; then
-    LOG_FOLDER="${ALREEF_LOG_FOLDER:-/var/log/alreef}"
+# Start fail2ban with the veilo-ipl jail
+if [ "$VEILO_ENABLE_FAIL2BAN" = "true" ]; then
+    LOG_FOLDER="${VEILO_LOG_FOLDER:-/var/log/veilo}"
     mkdir -p "$LOG_FOLDER"
     touch "$LOG_FOLDER/3xipl.log" "$LOG_FOLDER/3xipl-banned.log"
 
     mkdir -p /etc/fail2ban/jail.d /etc/fail2ban/filter.d /etc/fail2ban/action.d
 
-    cat > /etc/fail2ban/jail.d/alreef-ipl.conf << EOF
-[alreef-ipl]
+    cat > /etc/fail2ban/jail.d/veilo-ipl.conf << EOF
+[veilo-ipl]
 enabled=true
 backend=auto
-filter=alreef-ipl
-action=alreef-ipl
+filter=veilo-ipl
+action=veilo-ipl
 logpath=$LOG_FOLDER/3xipl.log
 maxretry=1
 findtime=32
 bantime=30m
 EOF
 
-    cat > /etc/fail2ban/filter.d/alreef-ipl.conf << 'EOF'
+    cat > /etc/fail2ban/filter.d/veilo-ipl.conf << 'EOF'
 [Definition]
 datepattern = ^%%Y/%%m/%%d %%H:%%M:%%S
 failregex   = \[LIMIT_IP\]\s*Email\s*=\s*<F-USER>.+</F-USER>\s*\|\|\s*Disconnecting OLD IP\s*=\s*<ADDR>\s*\|\|\s*Timestamp\s*=\s*\d+
@@ -33,11 +33,11 @@ EOF
     # added later without regenerating these files.
     SSH_PORTS=$(grep -oE '^[[:space:]]*Port[[:space:]]+[0-9]+' /etc/ssh/sshd_config 2>/dev/null | grep -oE '[0-9]+' | paste -sd, -)
     [ -z "$SSH_PORTS" ] && SSH_PORTS="22"
-    PANEL_PORT=$(/app/alreef setting -show true 2>/dev/null | grep -Eo 'port: .+' | awk '{print $2}')
+    PANEL_PORT=$(/app/veilo setting -show true 2>/dev/null | grep -Eo 'port: .+' | awk '{print $2}')
     EXEMPT_PORTS="$SSH_PORTS"
     [ -n "$PANEL_PORT" ] && EXEMPT_PORTS="$EXEMPT_PORTS,$PANEL_PORT"
 
-    cat > /etc/fail2ban/action.d/alreef-ipl.conf << EOF
+    cat > /etc/fail2ban/action.d/veilo-ipl.conf << EOF
 [INCLUDES]
 before = iptables-allports.conf
 
@@ -78,5 +78,5 @@ if [ -f /root/.acme.sh/acme.sh ]; then
     crond
 fi
 
-# Run alreef
-exec /app/alreef
+# Run veilo
+exec /app/veilo

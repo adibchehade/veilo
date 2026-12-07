@@ -1,4 +1,4 @@
-name: Release Alreef for Docker
+name: Release Veilo for Docker
 
 permissions:
   contents: read
@@ -24,8 +24,8 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: |
-            adibchehade/alreef-ui
-            ghcr.io/adibchehade/alreef-ui
+            adibchehade/veilo
+            ghcr.io/adibchehade/veilo
           tags: |
             type=ref,event=branch
             type=ref,event=tag

@@ -4,20 +4,20 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/wirecodec"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/mcp"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/middleware"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/panel"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/tgbot"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/session"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/wirecodec"
+	"github.com/adibchehade/veilo/v3/internal/web/mcp"
+	"github.com/adibchehade/veilo/v3/internal/web/middleware"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service/panel"
+	"github.com/adibchehade/veilo/v3/internal/web/service/tgbot"
+	"github.com/adibchehade/veilo/v3/internal/web/session"
 
 	"github.com/gin-gonic/gin"
 )
 
-// APIController handles the main API routes for the alreef-ui panel, including inbounds and server management.
+// APIController handles the main API routes for the veilo panel, including inbounds and server management.
 type APIController struct {
 	BaseController
 	inboundController     *InboundController

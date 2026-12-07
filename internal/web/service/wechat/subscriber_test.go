@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/eventbus"
+	"github.com/adibchehade/veilo/v3/internal/eventbus"
 )
 
 func TestSubscriberFiltersEventsAndUsesIndependentWechatThresholds(t *testing.T) {

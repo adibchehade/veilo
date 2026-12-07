@@ -17,21 +17,21 @@ import (
 
 	"golang.org/x/crypto/chacha20poly1305"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 func initHappTestDB(t *testing.T) {
 	t.Helper()
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	t.Setenv("ALREEF_BIN_FOLDER", dbDir)
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	t.Setenv("VEILO_BIN_FOLDER", dbDir)
 	if err := os.WriteFile(filepath.Join(dbDir, "config.json"), []byte(`{"log":{}}`), 0o600); err != nil {
 		t.Fatalf("write Xray config: %v", err)
 	}
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 }
 
 func seedHappClient(t *testing.T, subID string) *model.ClientRecord {

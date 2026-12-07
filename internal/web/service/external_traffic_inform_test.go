@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
 )
 
 func TestExternalTrafficInformIntervalSurvivesLegacySave(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	service := new(SettingService)
 	all, err := service.GetAllSetting()
 	if err != nil {

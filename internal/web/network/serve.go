@@ -5,7 +5,7 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/logger"
 )
 
 // ServeHTTP runs a panel HTTP server and records unexpected listener failures.

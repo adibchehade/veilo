@@ -12,9 +12,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestNodeClientReconcileRollback(t *testing.T) {
@@ -22,7 +22,7 @@ func TestNodeClientReconcileRollback(t *testing.T) {
 }
 
 func TestNodeClientReconcileRollbackPostgres(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("requires a disposable PostgreSQL database")
 	}
 	testNodeClientReconcileRollback(t)
@@ -143,7 +143,7 @@ func TestNodeRefusedFirstAdoptionKeepsNodeSettings(t *testing.T) {
 }
 
 func TestNodeRefusedFirstAdoptionKeepsNodeSettingsPostgres(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || os.Getenv("ALREEF_DB_DSN") == "" {
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || os.Getenv("VEILO_DB_DSN") == "" {
 		t.Skip("requires a disposable PostgreSQL database")
 	}
 	testNodeRefusedFirstAdoptionKeepsNodeSettings(t)

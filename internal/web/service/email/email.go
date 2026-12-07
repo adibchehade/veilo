@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 // EmailService sends email notifications via SMTP.
@@ -232,9 +232,9 @@ func (s *EmailService) TestConnection() SMTPTestResult {
 		}
 	}
 
-	msg := buildMessage(from, fromName, recipients, "[alreef-ui] Test email",
+	msg := buildMessage(from, fromName, recipients, "[veilo] Test email",
 		`<html><body style="font-family:monospace;font-size:14px">
-<h2>Test email from alreef-ui</h2>
+<h2>Test email from veilo</h2>
 <p>If you received this, SMTP is configured correctly.</p>
 </body></html>`)
 
@@ -345,9 +345,9 @@ func (s *EmailService) sendPlain(addr string, auth smtp.Auth, from string, to []
 // SendTest sends a test email and returns any error with detail.
 func (s *EmailService) SendTest() error {
 	return s.Send(
-		"[alreef-ui] Test email",
+		"[veilo] Test email",
 		`<html><body style="font-family:monospace;font-size:14px">
-<h2>Test email from alreef-ui</h2>
+<h2>Test email from veilo</h2>
 <p>If you received this, SMTP is configured correctly.</p>
 </body></html>`,
 	)

@@ -8,10 +8,10 @@
     "#1": {
       "0409": {
         "identity": {
-          "name": "alreef-ui",
+          "name": "veilo",
           "version": ""
         },
-        "description": "Alreef web panel for Xray-core",
+        "description": "Veilo web panel for Xray-core",
         "minimum-os": "win7",
         "execution-level": "as invoker",
         "ui-access": false,
@@ -38,13 +38,13 @@
         },
         "info": {
           "0409": {
-            "CompanyName": "Alreef",
-            "FileDescription": "Alreef web panel for Xray-core",
+            "CompanyName": "Veilo",
+            "FileDescription": "Veilo web panel for Xray-core",
             "FileVersion": "",
-            "InternalName": "alreef-ui",
-            "LegalCopyright": "Alreef contributors, licensed under GPL-3.0",
-            "OriginalFilename": "alreef-ui.exe",
-            "ProductName": "Alreef",
+            "InternalName": "veilo",
+            "LegalCopyright": "Veilo contributors, licensed under GPL-3.0",
+            "OriginalFilename": "veilo.exe",
+            "ProductName": "Veilo",
             "ProductVersion": ""
           }
         }

@@ -6,11 +6,11 @@ import (
 	"strconv"
 	"strings"
 
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
 )
 
 func ownershipMarker(name string) string {
-	return "# alreef-ui-owned-amneziawg: " + name
+	return "# veilo-owned-amneziawg: " + name
 }
 
 func parseOwnedInterfaceName(name string) (int, bool) {

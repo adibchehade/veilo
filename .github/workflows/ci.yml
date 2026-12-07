@@ -12,7 +12,7 @@ on:
       - "install.sh"
       - "deploy/test/installer-panel-port.sh"
       - ".github/workflows/ci.yml"
-      - "alreef.sh"
+      - "veilo.sh"
       - "scripts/lib/ip-ssl.sh"
       - "scripts/sync-ip-ssl-helpers.sh"
       - "scripts/test/**"
@@ -29,7 +29,7 @@ on:
       - "install.sh"
       - "deploy/test/installer-panel-port.sh"
       - ".github/workflows/ci.yml"
-      - "alreef.sh"
+      - "veilo.sh"
       - "scripts/lib/ip-ssl.sh"
       - "scripts/sync-ip-ssl-helpers.sh"
       - "scripts/test/**"
@@ -71,8 +71,8 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     env:
-      ALREEF_DB_TYPE: postgres
-      ALREEF_DB_DSN: "host=127.0.0.1 port=5432 user=postgres password=postgres dbname=xui_durable sslmode=disable"
+      VEILO_DB_TYPE: postgres
+      VEILO_DB_DSN: "host=127.0.0.1 port=5432 user=postgres password=postgres dbname=xui_durable sslmode=disable"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -325,8 +325,8 @@ jobs:
       - name: PostgreSQL node client ownership scopes
         run: |
           set -o pipefail
-          test "$ALREEF_DB_TYPE" = postgres
-          test -n "$ALREEF_DB_DSN"
+          test "$VEILO_DB_TYPE" = postgres
+          test -n "$VEILO_DB_DSN"
           go test ./internal/web/service -run '^TestClientLinkScopes(HighFanout)?$' -count=1 -v | tee /tmp/postgres-client-link-scopes.log
           grep -q '^--- PASS: TestClientLinkScopes ' /tmp/postgres-client-link-scopes.log
           grep -q '^--- PASS: TestClientLinkScopesHighFanout ' /tmp/postgres-client-link-scopes.log
@@ -354,8 +354,8 @@ jobs:
       - name: PostgreSQL shared-client snapshot cache regressions
         run: |
           set -o pipefail
-          test "$ALREEF_DB_TYPE" = postgres
-          test -n "$ALREEF_DB_DSN"
+          test "$VEILO_DB_TYPE" = postgres
+          test -n "$VEILO_DB_DSN"
           tests=(
             TestNodeSnapshotSharedCachePreservesTraffic
             TestNodeSnapshotCacheInvalidatesOnOutsideMembershipChange
@@ -412,8 +412,8 @@ jobs:
       - name: PostgreSQL node delete recovery regressions
         run: |
           set -o pipefail
-          test "$ALREEF_DB_TYPE" = postgres
-          test -n "$ALREEF_DB_DSN"
+          test "$VEILO_DB_TYPE" = postgres
+          test -n "$VEILO_DB_DSN"
           tests=(TestMigratedNodeDeleteQueuePreservesOriginalGeneration TestBoundNodeDeleteRepairsMatchingLegacyMembership TestBoundNodeDeleteRetainsEvidenceUntilRuntimeRecovers TestFailedDeleteAndSnapshotRecoverAccountingExactlyOnce)
           pattern=$(IFS='|'; echo "${tests[*]}")
           go test ./internal/web/service -run "^($pattern)$" -count=1 -v | tee /tmp/postgres-node-delete-recovery.log
@@ -517,7 +517,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     env:
-      ALREEF_TEST_PG_DSN: "host=127.0.0.1 port=5432 user=postgres password=postgres dbname=xui_scratch sslmode=disable"
+      VEILO_TEST_PG_DSN: "host=127.0.0.1 port=5432 user=postgres password=postgres dbname=xui_scratch sslmode=disable"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -644,10 +644,10 @@ jobs:
             git archive "$baseline_ref" Makefile go.mod go.sum "${go_files[@]}" internal scripts/install-amneziawg-kernel.sh | tar -x -C "$baseline_src"
             (cd "$baseline_src" && make dist-stub && go build -o "$binary" .)
           }
-          build_fixture c621ba9014a6aa21fd7c9ecf45655e44e24ebf13 "$RUNNER_TEMP/alreef-node-baseline"
-          build_fixture d8e2613d679da347b69653f4571481d87e1942d2 "$RUNNER_TEMP/alreef-pre-upgrade"
-          echo "ALREEF_NODE_E2E_OLD_BINARY=$RUNNER_TEMP/alreef-node-baseline" >> "$GITHUB_ENV"
-          echo "ALREEF_NODE_E2E_PRE_UPGRADE_BINARY=$RUNNER_TEMP/alreef-pre-upgrade" >> "$GITHUB_ENV"
+          build_fixture c621ba9014a6aa21fd7c9ecf45655e44e24ebf13 "$RUNNER_TEMP/veilo-node-baseline"
+          build_fixture d8e2613d679da347b69653f4571481d87e1942d2 "$RUNNER_TEMP/veilo-pre-upgrade"
+          echo "VEILO_NODE_E2E_OLD_BINARY=$RUNNER_TEMP/veilo-node-baseline" >> "$GITHUB_ENV"
+          echo "VEILO_NODE_E2E_PRE_UPGRADE_BINARY=$RUNNER_TEMP/veilo-pre-upgrade" >> "$GITHUB_ENV"
       - name: Master + node end to end
         run: |
           set -o pipefail
@@ -655,9 +655,9 @@ jobs:
           if grep -q -- '--- SKIP' /tmp/node-e2e.log; then echo "node-e2e skipped"; exit 1; fi
       - name: PostgreSQL combined node recovery
         env:
-          ALREEF_NODE_E2E_POSTGRES_DSN: postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
-          ALREEF_NODE_E2E_BINARY: ${{ github.workspace }}/.cache/node-e2e/alreef
-          ALREEF_NODE_E2E_XRAY_BINARY: ${{ github.workspace }}/.cache/xray-e2e/xray
+          VEILO_NODE_E2E_POSTGRES_DSN: postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
+          VEILO_NODE_E2E_BINARY: ${{ github.workspace }}/.cache/node-e2e/veilo
+          VEILO_NODE_E2E_XRAY_BINARY: ${{ github.workspace }}/.cache/xray-e2e/xray
         run: |
           set -o pipefail
           go test ./internal/nodee2e -run '^(TestNodeSnapshotVersionCompatibility|TestPersistedMasterDeleteQueueAcrossUpgrade)$/^new-master-new-node$' -count=1 -timeout 10m -v | tee /tmp/node-e2e-postgres.log
@@ -740,12 +740,12 @@ jobs:
       - name: shellcheck
         run: |
           shellcheck --severity=style DockerInit.sh DockerEntrypoint.sh deploy/test/smoke-noninteractive.sh deploy/test/installer-panel-port.sh
-          shellcheck --severity=error install.sh update.sh alreef.sh
+          shellcheck --severity=error install.sh update.sh veilo.sh
           shellcheck --severity=style -e SC1091 scripts/lib/ip-ssl.sh scripts/sync-ip-ssl-helpers.sh scripts/test/ip-ssl-*.sh
       - name: IP certificate regressions (no ACME orders)
         run: |
           bash -n install.sh
-          bash -n alreef.sh
+          bash -n veilo.sh
           bash scripts/sync-ip-ssl-helpers.sh --check
           bash scripts/test/ip-ssl-test.sh
           bash scripts/test/ip-ssl-entrypoint-test.sh

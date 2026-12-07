@@ -12,18 +12,18 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // Legacy JSON of either serialization style must remain discoverable after
 // the supported ClientsTable startup migration (#5805, #6886).
 func TestGetClientTrafficTgBot_SettingsSerializationStyles(t *testing.T) {
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 
 	db := database.GetDB()
 
@@ -65,7 +65,7 @@ func TestGetClientTrafficTgBot_SettingsSerializationStyles(t *testing.T) {
 	if err := database.CloseDB(); err != nil {
 		t.Fatal(err)
 	}
-	if err := database.InitDB(filepath.Join(dbDir, "alreef.db")); err != nil {
+	if err := database.InitDB(filepath.Join(dbDir, "veilo.db")); err != nil {
 		t.Fatal(err)
 	}
 	var records []model.ClientRecord
@@ -109,7 +109,7 @@ func (l *tgLookupSQL) Trace(_ context.Context, _ time.Time, fc func() (string, i
 }
 
 func TestGetClientTrafficTgBot_Indexed(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	testIndexedTgLookup(t, database.GetDB())
 }
 
@@ -118,7 +118,7 @@ func TestGetClientTrafficTgBot_IndexedPostgres(t *testing.T) {
 }
 
 func TestGetClientTrafficTgBot_LargeAccount(t *testing.T) {
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	db := database.GetDB()
 	inbound := &model.Inbound{UserId: 1, Tag: "large-tg", Port: 41888, Protocol: model.VLESS, Settings: `{"clients":[]}`}
 	if err := db.Create(inbound).Error; err != nil {

@@ -15,11 +15,11 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func sqliteImportHostValues(machine string) map[string]string {
@@ -89,8 +89,8 @@ func sqliteImportPostgresDestination(t *testing.T, dsn string) {
 		parsed.RawQuery = query.Encode()
 		scoped = parsed.String()
 	}
-	t.Setenv("ALREEF_DB_TYPE", "postgres")
-	t.Setenv("ALREEF_DB_DSN", scoped)
+	t.Setenv("VEILO_DB_TYPE", "postgres")
+	t.Setenv("VEILO_DB_DSN", scoped)
 	if err := database.InitDB(""); err != nil {
 		t.Fatal(err)
 	}
@@ -104,8 +104,8 @@ func sqliteImportPostgresDestination(t *testing.T, dsn string) {
 func sqliteImportTestCore(t *testing.T) {
 	t.Helper()
 	bin := t.TempDir()
-	t.Setenv("ALREEF_BIN_FOLDER", bin)
-	t.Setenv("ALREEF_LOG_FOLDER", t.TempDir())
+	t.Setenv("VEILO_BIN_FOLDER", bin)
+	t.Setenv("VEILO_LOG_FOLDER", t.TempDir())
 	stub := "#!/bin/sh\nif [ \"$1\" = -version ]; then echo 'Xray 0.0.0 test'; exit 0; fi\nexec sleep 60\n"
 	if err := os.WriteFile(filepath.Join(bin, xray.GetBinaryName()), []byte(stub), 0o700); err != nil {
 		t.Fatal(err)
@@ -126,16 +126,16 @@ func sqliteImportTestCore(t *testing.T) {
 }
 
 func TestImportSQLiteIntoPostgresHostSettings(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("ALREEF_TEST_PG_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("VEILO_TEST_PG_DSN"))
 	if dsn == "" {
-		t.Skip("set ALREEF_TEST_PG_DSN to run real SQLite-to-PostgreSQL imports")
+		t.Skip("set VEILO_TEST_PG_DSN to run real SQLite-to-PostgreSQL imports")
 	}
 	if runtime.GOOS == "windows" {
 		t.Skip("the isolated core executable fixture requires a POSIX environment")
 	}
-	t.Setenv("ALREEF_DB_TYPE", "sqlite")
-	t.Setenv("ALREEF_DB_DSN", "")
-	t.Setenv("ALREEF_DB_FOLDER", t.TempDir())
+	t.Setenv("VEILO_DB_TYPE", "sqlite")
+	t.Setenv("VEILO_DB_DSN", "")
+	t.Setenv("VEILO_DB_FOLDER", t.TempDir())
 	sourcePath := config.GetDBPath()
 	dbtest.InitDB(t, sourcePath)
 	sourceValues := sqliteImportHostValues("source")

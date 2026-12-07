@@ -14,13 +14,13 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestNodeMixedCreateConverges(t *testing.T) {
 	bin := panelBinary(t)
-	old := os.Getenv("ALREEF_NODE_E2E_OLD_BINARY")
-	if old == "" || os.Getenv("ALREEF_NODE_E2E_XRAY_BINARY") == "" {
+	old := os.Getenv("VEILO_NODE_E2E_OLD_BINARY")
+	if old == "" || os.Getenv("VEILO_NODE_E2E_XRAY_BINARY") == "" {
 		t.Skip("requires a baseline panel and Xray")
 	}
 	target := newPayloadTarget(t)
@@ -154,7 +154,7 @@ func TestNodeMixedCreateConverges(t *testing.T) {
 
 func TestEnabledAliasDeleteRemovesLiveVLESSUser(t *testing.T) {
 	bin := panelBinary(t)
-	if os.Getenv("ALREEF_NODE_E2E_XRAY_BINARY") == "" {
+	if os.Getenv("VEILO_NODE_E2E_XRAY_BINARY") == "" {
 		t.Skip("requires Xray")
 	}
 	p := newPanel(t, bin, "enabled-alias-delete")

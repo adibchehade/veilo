@@ -3,11 +3,11 @@ package service
 import (
 	"strconv"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/entity"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/web/entity"
 
 	"gorm.io/gorm"
 )
@@ -28,7 +28,7 @@ const (
 type settingLookup func(key string) (string, error)
 
 // panelListenersFrom derives the sockets a set of settings opens the way web.Server
-// and sub.Server read them: ALREEF_PORT beats webPort, subEnable gates the second.
+// and sub.Server read them: VEILO_PORT beats webPort, subEnable gates the second.
 func panelListenersFrom(get settingLookup) ([]panelListener, error) {
 	read := func(key string) (string, error) {
 		value, err := get(key)

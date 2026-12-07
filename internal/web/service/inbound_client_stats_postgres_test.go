@@ -4,12 +4,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/testpg"
+	"github.com/adibchehade/veilo/v3/internal/testpg"
 )
 
 func TestClientStatsIdentitiesPostgres(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != "postgres" || os.Getenv("ALREEF_DB_DSN") == "" {
-		t.Skip("requires ALREEF_DB_TYPE=postgres and ALREEF_DB_DSN")
+	if os.Getenv("VEILO_DB_TYPE") != "postgres" || os.Getenv("VEILO_DB_DSN") == "" {
+		t.Skip("requires VEILO_DB_TYPE=postgres and VEILO_DB_DSN")
 	}
 	cleanup, err := testpg.IsolatePackage("stats_identities")
 	if err != nil {

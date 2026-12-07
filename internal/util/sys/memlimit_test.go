@@ -7,7 +7,7 @@ import (
 )
 
 func TestCgroupMemoryLimitAt(t *testing.T) {
-	const service = "/system.slice/alreef.service"
+	const service = "/system.slice/veilo.service"
 	tests := []struct {
 		name       string
 		selfCgroup string

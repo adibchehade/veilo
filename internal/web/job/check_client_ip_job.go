@@ -13,13 +13,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawgkern"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/mtproto"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/amneziawgkern"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/mtproto"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 
 	xnet "github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/infra/conf"
@@ -80,7 +80,7 @@ func (j *CheckClientIpJob) Run() {
 		return
 	}
 
-	// ALREEF_ENABLE_FAIL2BAN=false disables enforcement, not tracking (#6722):
+	// VEILO_ENABLE_FAIL2BAN=false disables enforcement, not tracking (#6722):
 	// the scan still records IPs so the panel keeps showing them.
 	hasLimit := j.hasLimitIp()
 	f2bInstalled := false
@@ -508,7 +508,7 @@ func (j *CheckClientIpJob) checkFail2BanInstalled() bool {
 }
 
 func isFail2BanEnabled() bool {
-	value, ok := os.LookupEnv("ALREEF_ENABLE_FAIL2BAN")
+	value, ok := os.LookupEnv("VEILO_ENABLE_FAIL2BAN")
 	return !ok || value == "true"
 }
 
@@ -710,7 +710,7 @@ func acceptsUnverifiedSources(inbound *model.Inbound) bool {
 }
 
 // writeBanLines emits one line per address; the wording is load-bearing, since
-// alreef.sh create_iplimit_jails builds filter.d/alreef-ipl.conf failregex from it.
+// veilo.sh create_iplimit_jails builds filter.d/veilo-ipl.conf failregex from it.
 func writeBanLines(w io.Writer, clientEmail string, actionable []model.ClientIpEntry) error {
 	stamp := time.Now().Format("2006/01/02 15:04:05")
 	for _, ipTime := range actionable {

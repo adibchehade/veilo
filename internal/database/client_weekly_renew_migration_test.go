@@ -7,8 +7,8 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestClientWeeklyRenewMigration(t *testing.T) {
@@ -18,7 +18,7 @@ func TestClientWeeklyRenewMigration(t *testing.T) {
 			name = "nullable columns and configured weekday"
 		}
 		t.Run(name, func(t *testing.T) {
-			path := filepath.Join(t.TempDir(), "alreef.db")
+			path := filepath.Join(t.TempDir(), "veilo.db")
 			legacy, err := gorm.Open(sqlite.Open(path), &gorm.Config{})
 			if err != nil {
 				t.Fatal(err)

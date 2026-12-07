@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/web/global"
+	"github.com/adibchehade/veilo/v3/internal/web/global"
 
 	"github.com/mymmrac/telego"
 )

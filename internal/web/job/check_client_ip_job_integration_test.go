@@ -12,14 +12,14 @@ import (
 
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	xuilogger "github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
-// alreef-ui logger must be initialised once before any code path that can
+// veilo logger must be initialised once before any code path that can
 // log a warning. otherwise log.Warningf panics on a nil logger.
 var loggerInitOnce sync.Once
 
@@ -35,10 +35,10 @@ func setupIntegrationDB(t *testing.T) {
 	dbDir := t.TempDir()
 	logDir := t.TempDir()
 
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	t.Setenv("ALREEF_DB_TYPE", "sqlite")
-	t.Setenv("ALREEF_DB_DSN", "")
-	t.Setenv("ALREEF_LOG_FOLDER", logDir)
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	t.Setenv("VEILO_DB_TYPE", "sqlite")
+	t.Setenv("VEILO_DB_DSN", "")
+	t.Setenv("VEILO_LOG_FOLDER", logDir)
 
 	// updateInboundClientIps calls log.SetOutput on the package global,
 	// which would leak to other tests in the same binary.
@@ -49,7 +49,7 @@ func setupIntegrationDB(t *testing.T) {
 		log.SetFlags(origLogFlags)
 	})
 
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 }
 
 // enforceIpLimitForTest runs the same two steps processObserved does: select
@@ -162,7 +162,7 @@ func ipSet(entries []model.ClientIpEntry) map[string]int64 {
 // ban log, and no inbound_client_ips rows — never a crash or partial work.
 func TestRun_NoOpWhenOnlineApiUnavailable(t *testing.T) {
 	setupIntegrationDB(t)
-	t.Setenv("ALREEF_ENABLE_FAIL2BAN", "true")
+	t.Setenv("VEILO_ENABLE_FAIL2BAN", "true")
 	marker := fakeFail2BanClient(t)
 
 	const email = "no-api-user"
@@ -357,7 +357,7 @@ func (s staticOnlineUsers) GetOnlineUsers() ([]xray.OnlineUser, bool, error) {
 // the setup can ban (limit 1, two IPs, fake fail2ban), so the flag stops it.
 func TestRun_RecordsIpsWhenFail2banDisabled(t *testing.T) {
 	setupIntegrationDB(t)
-	t.Setenv("ALREEF_ENABLE_FAIL2BAN", "false")
+	t.Setenv("VEILO_ENABLE_FAIL2BAN", "false")
 	fakeFail2BanClient(t)
 
 	const email = "track-only-user"
@@ -412,7 +412,7 @@ func TestProcessObserved_StaleEmailIsSkippedAndOrphanDropped(t *testing.T) {
 // just for the path helper (which would pull a lot more deps into the
 // test binary). The env-derived log folder is deterministic.
 func readIpLimitLogPath() string {
-	folder := os.Getenv("ALREEF_LOG_FOLDER")
+	folder := os.Getenv("VEILO_LOG_FOLDER")
 	if folder == "" {
 		folder = filepath.Join(".", "log")
 	}
@@ -561,7 +561,7 @@ func TestUpdateInboundClientIps_AllowlistedIpIsNeitherCountedNorBanned(t *testin
 // and must be recorded and limited even while the online-stats API has nothing.
 func TestRun_EnforcesIpLimitOnMtprotoClients(t *testing.T) {
 	setupIntegrationDB(t)
-	t.Setenv("ALREEF_ENABLE_FAIL2BAN", "true")
+	t.Setenv("VEILO_ENABLE_FAIL2BAN", "true")
 	fakeFail2BanClient(t)
 
 	const email = "mtproto-user"

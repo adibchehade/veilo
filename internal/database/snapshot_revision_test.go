@@ -11,7 +11,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestSnapshotRevisionsDirectWritesAndRollback(t *testing.T) {
@@ -19,12 +19,12 @@ func TestSnapshotRevisionsDirectWritesAndRollback(t *testing.T) {
 		t.Run(dialect, func(t *testing.T) {
 			driver := sqlite.Open(filepath.Join(t.TempDir(), "revisions.db"))
 			if dialect == "postgres" {
-				dsn := os.Getenv("ALREEF_TEST_PG_DSN")
+				dsn := os.Getenv("VEILO_TEST_PG_DSN")
 				if dsn == "" {
-					dsn = os.Getenv("ALREEF_DB_DSN")
+					dsn = os.Getenv("VEILO_DB_DSN")
 				}
 				if dsn == "" {
-					t.Skip("set ALREEF_TEST_PG_DSN for PostgreSQL")
+					t.Skip("set VEILO_TEST_PG_DSN for PostgreSQL")
 				}
 				driver = postgres.Open(dsn)
 			}

@@ -6,8 +6,8 @@ blue='\033[0;34m'
 yellow='\033[0;33m'
 plain='\033[0m'
 
-xui_folder="${ALREEF_MAIN_FOLDER:=/usr/local/alreef}"
-xui_service="${ALREEF_SERVICE:=/etc/systemd/system}"
+xui_folder="${VEILO_MAIN_FOLDER:=/usr/local/veilo}"
+xui_service="${VEILO_SERVICE:=/etc/systemd/system}"
 
 # check root
 [[ $EUID -ne 0 ]] && echo -e "${red}Fatal error: ${plain} Please run this script with root privilege \n " && exit 1
@@ -40,10 +40,10 @@ arch() {
 
 echo "Arch: $(arch)"
 
-# Non-interactive mode: triggered explicitly via ALREEF_NONINTERACTIVE=1, or
+# Non-interactive mode: triggered explicitly via VEILO_NONINTERACTIVE=1, or
 # implicitly when stdin is not a TTY (e.g. `curl ... | bash`, cloud-init).
 # In this mode every prompt below is replaced by an env var or a sane default.
-if [[ "${ALREEF_NONINTERACTIVE:-0}" == "1" ]] || [[ ! -t 0 ]]; then
+if [[ "${VEILO_NONINTERACTIVE:-0}" == "1" ]] || [[ ! -t 0 ]]; then
     NONINTERACTIVE=1
 else
     NONINTERACTIVE=0
@@ -171,7 +171,7 @@ ip_ssl_select_ipv6() {
     local -a candidates=() labels=()
     if [[ -n "$configured" ]]; then
         if ! ip_ssl_public_ipv6 "$configured"; then
-            printf 'Invalid public IPv6 in ALREEF_SSL_IPV6: %s\n' "$configured" >&2
+            printf 'Invalid public IPv6 in VEILO_SSL_IPV6: %s\n' "$configured" >&2
             return 1
         fi
         printf '%s\n' "$configured"
@@ -516,7 +516,7 @@ ip_ssl_schedule() (
     # Different destinations share the user's crontab, but can order and stage in parallel.
     exec 8>>"$home/.xui-ip-crontab.lock" && flock -x 8 || return 1
     command=$(ip_ssl_shell_quote "$state/renew-v1")
-    line="19 * * * * $command # alreef managed IP certificate"
+    line="19 * * * * $command # veilo managed IP certificate"
     if ! existing=$(LC_ALL=C crontab -l 2>&1); then
         case "$existing" in
             *"no crontab for "*|*"No such file or directory"*) existing='' ;;
@@ -668,7 +668,7 @@ ip_ssl_write_runner() {
     local state="$1" temp
     temp=$(mktemp "$state/.runner.XXXXXX") || return 1
     if {
-        printf '#!/bin/bash\n# alreef managed IP certificate deployment v1\n'
+        printf '#!/bin/bash\n# veilo managed IP certificate deployment v1\n'
         # The OpenRC service commands live in /sbin on Alpine.
         # shellcheck disable=SC2016
         printf 'export PATH="${PATH:+$PATH:}/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"\n'
@@ -751,7 +751,7 @@ normalize_panel_port() {
 select_panel_port() {
     local confirm=n port attempt
     if [[ "$NONINTERACTIVE" == 1 ]]; then
-        [[ -z "${ALREEF_PANEL_PORT+x}" ]] || confirm=y
+        [[ -z "${VEILO_PANEL_PORT+x}" ]] || confirm=y
     else
         while true; do
             if ! IFS= read -rp "Would you like to customize the Panel Port settings? (If not, a random port will be applied) [y/N]: " confirm; then
@@ -786,7 +786,7 @@ select_panel_port() {
 
     while true; do
         if [[ "$NONINTERACTIVE" == 1 ]]; then
-            port="$ALREEF_PANEL_PORT"
+            port="$VEILO_PANEL_PORT"
         elif ! read -rp 'Please set up the panel port: ' port; then
             echo 'Cannot read the custom panel port; aborting.' >&2
             return 1
@@ -861,23 +861,23 @@ prompt_or_default() {
 # spaces, quotes, $(...) or backticks is shell-escaped and the file stays safely
 # source-able (consumers do '. install-result.env'). For the alphanumeric random
 # values gen_random_string emits, %q is a no-op. This is a DIFFERENT file from the
-# Postgres env file (/etc/default/alreef).
+# Postgres env file (/etc/default/veilo).
 write_install_result() {
     local u="$1" p="$2" port="$3" wbp="$4" scheme="$5" host="$6" token="$7" dbtype="$8"
-    local result_file="/etc/alreef/install-result.env"
+    local result_file="/etc/veilo/install-result.env"
     local url_host="${host:-SERVER_IP_UNKNOWN}"
-    install -d -m 700 /etc/alreef 2> /dev/null
+    install -d -m 700 /etc/veilo 2> /dev/null
     local prev_umask
     prev_umask=$(umask)
     umask 077
     if ! {
-        printf 'ALREEF_USERNAME=%q\n' "$u"
-        printf 'ALREEF_PASSWORD=%q\n' "$p"
-        printf 'ALREEF_PANEL_PORT=%q\n' "$port"
-        printf 'ALREEF_WEB_BASE_PATH=%q\n' "$wbp"
-        printf 'ALREEF_ACCESS_URL=%q\n' "${scheme}://${url_host}:${port}/${wbp}"
-        printf 'ALREEF_API_TOKEN=%q\n' "$token"
-        printf 'ALREEF_DB_TYPE=%q\n' "$dbtype"
+        printf 'VEILO_USERNAME=%q\n' "$u"
+        printf 'VEILO_PASSWORD=%q\n' "$p"
+        printf 'VEILO_PANEL_PORT=%q\n' "$port"
+        printf 'VEILO_WEB_BASE_PATH=%q\n' "$wbp"
+        printf 'VEILO_ACCESS_URL=%q\n' "${scheme}://${url_host}:${port}/${wbp}"
+        printf 'VEILO_API_TOKEN=%q\n' "$token"
+        printf 'VEILO_DB_TYPE=%q\n' "$dbtype"
     } > "$result_file"; then
         umask "$prev_umask"
         echo -e "${yellow}Warning: failed to write ${result_file}.${plain}" >&2
@@ -903,7 +903,7 @@ pg_ensure_hba_password_auth() {
     local tmp
     tmp=$(mktemp) || return 1
     {
-        echo "# Added by alreef-ui: allow password logins for the panel database."
+        echo "# Added by veilo: allow password logins for the panel database."
         echo "host    ${pg_db}    all    127.0.0.1/32    md5"
         echo "host    ${pg_db}    all    ::1/128         md5"
         cat "${hba_file}"
@@ -1168,7 +1168,7 @@ setup_ssl_certificate() {
 
     if [ $? -ne 0 ]; then
         echo -e "${yellow}Failed to issue certificate for ${domain}${plain}"
-        echo -e "${yellow}Please ensure port 80 is open and try again later with: alreef${plain}"
+        echo -e "${yellow}Please ensure port 80 is open and try again later with: veilo${plain}"
         rm -rf ~/.acme.sh/${domain} ~/.acme.sh/${domain}_ecc 2> /dev/null
         rm -rf "$certPath" 2> /dev/null
         return 1
@@ -1178,7 +1178,7 @@ setup_ssl_certificate() {
     ~/.acme.sh/acme.sh --installcert --force -d ${domain} \
         --key-file /root/cert/${domain}/privkey.pem \
         --fullchain-file /root/cert/${domain}/fullchain.pem \
-        --reloadcmd "systemctl restart alreef" > /dev/null 2>&1
+        --reloadcmd "systemctl restart veilo" > /dev/null 2>&1
 
     if [ $? -ne 0 ]; then
         echo -e "${yellow}Failed to install certificate${plain}"
@@ -1196,7 +1196,7 @@ setup_ssl_certificate() {
     local webKeyFile="/root/cert/${domain}/privkey.pem"
 
     if [[ -f "$webCertFile" && -f "$webKeyFile" ]]; then
-        ${xui_folder}/alreef cert -webCert "$webCertFile" -webCertKey "$webKeyFile" > /dev/null 2>&1
+        ${xui_folder}/veilo cert -webCert "$webCertFile" -webCertKey "$webKeyFile" > /dev/null 2>&1
         echo -e "${green}SSL certificate installed and configured successfully!${plain}"
         return 0
     else
@@ -1229,11 +1229,11 @@ setup_ip_certificate() {
         fi
     fi
 
-    local reloadCmd="systemctl restart alreef 2>/dev/null || rc-service alreef restart 2>/dev/null"
+    local reloadCmd="systemctl restart veilo 2>/dev/null || rc-service veilo restart 2>/dev/null"
 
     # Choose port for HTTP-01 listener (default 80, prompt override)
     local WebPort=""
-    prompt_or_default WebPort "Port to use for ACME HTTP-01 listener (default 80): " "80" ALREEF_ACME_HTTP_PORT
+    prompt_or_default WebPort "Port to use for ACME HTTP-01 listener (default 80): " "80" VEILO_ACME_HTTP_PORT
     WebPort="${WebPort:-80}"
     if ! [[ "${WebPort}" =~ ^[0-9]+$ ]] || ((WebPort < 1 || WebPort > 65535)); then
         echo -e "${red}Invalid port provided. Falling back to 80.${plain}"
@@ -1273,9 +1273,9 @@ setup_ip_certificate() {
     done
 
     ip_ssl_enable_openrc_cron "$release" || return 1
-    if [[ -n "${ALREEF_ACME_EMAIL:-}" ]]; then
-        ~/.acme.sh/acme.sh --register-account --server letsencrypt -m "${ALREEF_ACME_EMAIL}" \
-            || echo -e "${yellow}Could not register ${ALREEF_ACME_EMAIL} with Let's Encrypt; continuing without it.${plain}"
+    if [[ -n "${VEILO_ACME_EMAIL:-}" ]]; then
+        ~/.acme.sh/acme.sh --register-account --server letsencrypt -m "${VEILO_ACME_EMAIL}" \
+            || echo -e "${yellow}Could not register ${VEILO_ACME_EMAIL} with Let's Encrypt; continuing without it.${plain}"
     fi
     if ! ip_ssl_issue_and_install "$HOME/.acme.sh/acme.sh" "$ipv4" "$ipv6" "$WebPort" "$certDir" "$reloadCmd"; then
         return 1
@@ -1285,7 +1285,7 @@ setup_ip_certificate() {
 
     # Configure panel to use the certificate
     echo -e "${green}Setting certificate paths for the panel...${plain}"
-    ${xui_folder}/alreef cert -webCert "${certDir}/fullchain.pem" -webCertKey "${certDir}/privkey.pem"
+    ${xui_folder}/veilo cert -webCert "${certDir}/fullchain.pem" -webCertKey "${certDir}/privkey.pem"
 
     if [ $? -ne 0 ]; then
         echo -e "${yellow}Warning: Could not set certificate paths automatically${plain}"
@@ -1297,14 +1297,14 @@ setup_ip_certificate() {
     fi
 
     echo -e "${green}IP certificate installed and configured successfully!${plain}"
-    echo -e "${green}Certificate valid for ~6 days, auto-renews via the alreef IP certificate job.${plain}"
+    echo -e "${green}Certificate valid for ~6 days, auto-renews via the veilo IP certificate job.${plain}"
     return 0
 }
 
 # Comprehensive manual SSL certificate issuance via acme.sh
 ssl_cert_issue() {
-    local existing_webBasePath=$(${xui_folder}/alreef setting -show true | grep 'webBasePath:' | awk -F': ' '{print $2}' | tr -d '[:space:]' | sed 's#^/##')
-    local existing_port=$(${xui_folder}/alreef setting -show true | grep 'port:' | awk -F': ' '{print $2}' | tr -d '[:space:]')
+    local existing_webBasePath=$(${xui_folder}/veilo setting -show true | grep 'webBasePath:' | awk -F': ' '{print $2}' | tr -d '[:space:]' | sed 's#^/##')
+    local existing_port=$(${xui_folder}/veilo setting -show true | grep 'port:' | awk -F': ' '{print $2}' | tr -d '[:space:]')
 
     # check for acme.sh first
     if ! command -v ~/.acme.sh/acme.sh &> /dev/null; then
@@ -1322,9 +1322,9 @@ ssl_cert_issue() {
     # get the domain here, and we need to verify it
     local domain=""
     if [[ "$NONINTERACTIVE" == "1" ]]; then
-        domain="${ALREEF_DOMAIN// /}"
+        domain="${VEILO_DOMAIN// /}"
         if [[ -z "$domain" ]] || ! is_domain "$domain"; then
-            echo -e "${red}ALREEF_SSL_MODE=domain requires a valid ALREEF_DOMAIN (got: '${ALREEF_DOMAIN:-}').${plain}"
+            echo -e "${red}VEILO_SSL_MODE=domain requires a valid VEILO_DOMAIN (got: '${VEILO_DOMAIN:-}').${plain}"
             return 1
         fi
     else
@@ -1386,7 +1386,7 @@ ssl_cert_issue() {
 
     # get the port number for the standalone server
     local WebPort=80
-    prompt_or_default WebPort "Please choose which port to use (default is 80): " "80" ALREEF_ACME_HTTP_PORT
+    prompt_or_default WebPort "Please choose which port to use (default is 80): " "80" VEILO_ACME_HTTP_PORT
     if [[ -z ${WebPort} ]]; then
         WebPort=80
     elif [[ ! ${WebPort} =~ ^[1-9][0-9]*$ || ${WebPort} -gt 65535 ]]; then
@@ -1397,17 +1397,17 @@ ssl_cert_issue() {
 
     # Stop panel temporarily
     echo -e "${yellow}Stopping panel temporarily...${plain}"
-    systemctl stop alreef 2> /dev/null || rc-service alreef stop 2> /dev/null
+    systemctl stop veilo 2> /dev/null || rc-service veilo stop 2> /dev/null
 
     if [[ ${cert_exists} -eq 0 ]]; then
         # issue the certificate
         ~/.acme.sh/acme.sh --set-default-ca --server letsencrypt --force
-        [[ -n "${ALREEF_ACME_EMAIL:-}" ]] && ~/.acme.sh/acme.sh --register-account -m "${ALREEF_ACME_EMAIL}" > /dev/null 2>&1
+        [[ -n "${VEILO_ACME_EMAIL:-}" ]] && ~/.acme.sh/acme.sh --register-account -m "${VEILO_ACME_EMAIL}" > /dev/null 2>&1
         ~/.acme.sh/acme.sh --issue -d ${domain} $(acme_listen_flag) --standalone --httpport ${WebPort} --force
         if [ $? -ne 0 ]; then
             echo -e "${red}Issuing certificate failed, please check logs.${plain}"
             rm -rf ~/.acme.sh/${domain} ~/.acme.sh/${domain}_ecc
-            systemctl start alreef 2> /dev/null || rc-service alreef start 2> /dev/null
+            systemctl start veilo 2> /dev/null || rc-service veilo start 2> /dev/null
             return 1
         else
             echo -e "${green}Issuing certificate succeeded, installing certificates...${plain}"
@@ -1417,8 +1417,8 @@ ssl_cert_issue() {
     fi
 
     # Setup reload command
-    reloadCmd="systemctl restart alreef || rc-service alreef restart"
-    echo -e "${green}Default --reloadcmd for ACME is: ${yellow}systemctl restart alreef || rc-service alreef restart${plain}"
+    reloadCmd="systemctl restart veilo || rc-service veilo restart"
+    echo -e "${green}Default --reloadcmd for ACME is: ${yellow}systemctl restart veilo || rc-service veilo restart${plain}"
     echo -e "${green}This command will run on every certificate issue and renew.${plain}"
     if [[ "$NONINTERACTIVE" == "1" ]]; then
         setReloadcmd="n"
@@ -1426,17 +1426,17 @@ ssl_cert_issue() {
         read -rp "Would you like to modify --reloadcmd for ACME? (y/n): " setReloadcmd
     fi
     if [[ "$setReloadcmd" == "y" || "$setReloadcmd" == "Y" ]]; then
-        echo -e "\n${green}\t1.${plain} Preset: systemctl reload nginx ; systemctl restart alreef"
+        echo -e "\n${green}\t1.${plain} Preset: systemctl reload nginx ; systemctl restart veilo"
         echo -e "${green}\t2.${plain} Input your own command"
         echo -e "${green}\t0.${plain} Keep default reloadcmd"
         read -rp "Choose an option: " choice
         case "$choice" in
             1)
-                echo -e "${green}Reloadcmd is: systemctl reload nginx ; systemctl restart alreef${plain}"
-                reloadCmd="systemctl reload nginx ; systemctl restart alreef"
+                echo -e "${green}Reloadcmd is: systemctl reload nginx ; systemctl restart veilo${plain}"
+                reloadCmd="systemctl reload nginx ; systemctl restart veilo"
                 ;;
             2)
-                echo -e "${yellow}It's recommended to put alreef restart at the end${plain}"
+                echo -e "${yellow}It's recommended to put veilo restart at the end${plain}"
                 read -rp "Please enter your custom reloadcmd: " reloadCmd
                 echo -e "${green}Reloadcmd is: ${reloadCmd}${plain}"
                 ;;
@@ -1466,7 +1466,7 @@ ssl_cert_issue() {
         if [[ ${cert_exists} -eq 0 ]]; then
             rm -rf ~/.acme.sh/${domain} ~/.acme.sh/${domain}_ecc
         fi
-        systemctl start alreef 2> /dev/null || rc-service alreef start 2> /dev/null
+        systemctl start veilo 2> /dev/null || rc-service veilo start 2> /dev/null
         return 1
     fi
 
@@ -1487,7 +1487,7 @@ ssl_cert_issue() {
     fi
 
     # start panel
-    systemctl start alreef 2> /dev/null || rc-service alreef start 2> /dev/null
+    systemctl start veilo 2> /dev/null || rc-service veilo start 2> /dev/null
 
     # Prompt user to set panel paths after successful certificate installation
     if [[ "$NONINTERACTIVE" == "1" ]]; then
@@ -1500,14 +1500,14 @@ ssl_cert_issue() {
         local webKeyFile="/root/cert/${domain}/privkey.pem"
 
         if [[ -f "$webCertFile" && -f "$webKeyFile" ]]; then
-            ${xui_folder}/alreef cert -webCert "$webCertFile" -webCertKey "$webKeyFile"
+            ${xui_folder}/veilo cert -webCert "$webCertFile" -webCertKey "$webKeyFile"
             echo -e "${green}Certificate paths set for the panel${plain}"
             echo -e "${green}Certificate File: $webCertFile${plain}"
             echo -e "${green}Private Key File: $webKeyFile${plain}"
             echo ""
             echo -e "${green}Access URL: https://${domain}:${existing_port}/${existing_webBasePath}${plain}"
             echo -e "${yellow}Panel will restart to apply SSL certificate...${plain}"
-            systemctl restart alreef 2> /dev/null || rc-service alreef restart 2> /dev/null
+            systemctl restart veilo 2> /dev/null || rc-service veilo restart 2> /dev/null
         else
             echo -e "${red}Error: Certificate or private key file not found for domain: $domain.${plain}"
         fi
@@ -1536,12 +1536,12 @@ prompt_and_setup_ssl() {
     echo -e "${blue}Note:${plain} Options 1 & 2 require port 80 open. Option 3 requires manual paths."
     echo -e "${blue}Note:${plain} Option 4 serves the panel over plain HTTP — only safe behind nginx/Caddy or an SSH tunnel."
     if [[ "$NONINTERACTIVE" == "1" ]]; then
-        case "${ALREEF_SSL_MODE:-none}" in
+        case "${VEILO_SSL_MODE:-none}" in
             domain) ssl_choice="1" ;;
             ip) ssl_choice="2" ;;
             none | "") ssl_choice="4" ;;
             *)
-                echo -e "${yellow}Unknown ALREEF_SSL_MODE='${ALREEF_SSL_MODE}', defaulting to none (HTTP).${plain}"
+                echo -e "${yellow}Unknown VEILO_SSL_MODE='${VEILO_SSL_MODE}', defaulting to none (HTTP).${plain}"
                 ssl_choice="4"
                 ;;
         esac
@@ -1601,18 +1601,18 @@ prompt_and_setup_ssl() {
 
             local ipv6_addr
             if ! ip_ssl_ipv4 "$server_ip"; then
-                echo -e "${red}✗ IP certificate setup failed. Provide a valid public IPv4 address in the alreef menu.${plain}"
+                echo -e "${red}✗ IP certificate setup failed. Provide a valid public IPv4 address in the veilo menu.${plain}"
                 SSL_HOST="${server_ip}"
-            elif ! ipv6_addr=$(ip_ssl_select_ipv6 "$((1 - NONINTERACTIVE))" "${ALREEF_SSL_IPV6:-}"); then
+            elif ! ipv6_addr=$(ip_ssl_select_ipv6 "$((1 - NONINTERACTIVE))" "${VEILO_SSL_IPV6:-}"); then
                 # A refused address neither shrinks the requested certificate nor aborts the install.
-                echo -e "${red}✗ IP certificate setup failed. Correct ALREEF_SSL_IPV6, then issue it from the alreef menu.${plain}"
+                echo -e "${red}✗ IP certificate setup failed. Correct VEILO_SSL_IPV6, then issue it from the veilo menu.${plain}"
                 SSL_HOST="${server_ip}"
             else
                 # Stop panel if running (port 80 needed)
                 if [[ $release == "alpine" ]]; then
-                    rc-service alreef stop > /dev/null 2>&1
+                    rc-service veilo stop > /dev/null 2>&1
                 else
-                    systemctl stop alreef > /dev/null 2>&1
+                    systemctl stop veilo > /dev/null 2>&1
                 fi
 
                 if setup_ip_certificate "${server_ip}" "${ipv6_addr}"; then
@@ -1669,8 +1669,8 @@ prompt_and_setup_ssl() {
                 fi
             done
 
-            # 3.4 Apply Settings via alreef binary
-            ${xui_folder}/alreef cert -webCert "$custom_cert" -webCertKey "$custom_key" > /dev/null 2>&1
+            # 3.4 Apply Settings via veilo binary
+            ${xui_folder}/veilo cert -webCert "$custom_cert" -webCertKey "$custom_key" > /dev/null 2>&1
 
             # Set SSL_HOST for composing Panel URL
             if [[ -n "$custom_domain" ]]; then
@@ -1682,7 +1682,7 @@ prompt_and_setup_ssl() {
             echo -e "${green}✓ Custom certificate paths applied.${plain}"
             echo -e "${yellow}Note: You are responsible for renewing these files externally.${plain}"
 
-            systemctl restart alreef > /dev/null 2>&1 || rc-service alreef restart > /dev/null 2>&1
+            systemctl restart veilo > /dev/null 2>&1 || rc-service veilo restart > /dev/null 2>&1
             ;;
         4)
             echo ""
@@ -1704,7 +1704,7 @@ prompt_and_setup_ssl() {
                 read -rp "Bind the panel to 127.0.0.1 only? (recommended — forces SSH tunnel / reverse-proxy access) [y/N]: " bind_local
             fi
             if [[ "$bind_local" == "y" || "$bind_local" == "Y" ]]; then
-                ${xui_folder}/alreef setting -listenIP "127.0.0.1" > /dev/null 2>&1
+                ${xui_folder}/veilo setting -listenIP "127.0.0.1" > /dev/null 2>&1
                 SSL_HOST="127.0.0.1"
                 echo -e "${green}✓ Panel bound to 127.0.0.1 only. It is now unreachable from the public internet.${plain}"
                 echo ""
@@ -1721,7 +1721,7 @@ prompt_and_setup_ssl() {
                 echo -e "${yellow}Panel will listen on all interfaces over plain HTTP. Make sure something else is terminating TLS in front of it.${plain}"
             fi
 
-            systemctl restart alreef > /dev/null 2>&1 || rc-service alreef restart > /dev/null 2>&1
+            systemctl restart veilo > /dev/null 2>&1 || rc-service veilo restart > /dev/null 2>&1
             echo -e "${green}✓ SSL setup skipped.${plain}"
             ;;
         *)
@@ -1733,7 +1733,7 @@ prompt_and_setup_ssl() {
 
 config_after_install() {
     local settings existing_webBasePath
-    if ! settings=$("${xui_folder}/alreef" setting -show true) ||
+    if ! settings=$("${xui_folder}/veilo" setting -show true) ||
         ! existing_webBasePath=$(printf '%s\n' "$settings" | awk '
             /^get .* failed, error info:/ { failed = 1 }
             /^hasDefaultCredential: (true|false)$/ { credentials++ }
@@ -1750,7 +1750,7 @@ config_after_install() {
     local existing_hasDefaultCredential=$(printf '%s\n' "$settings" | awk '/^hasDefaultCredential: / {print $2}')
     local existing_port=$(printf '%s\n' "$settings" | awk '/^port: / {print $2}')
     # Properly detect empty cert by checking if cert: line exists and has content after it
-    local existing_cert=$(${xui_folder}/alreef setting -getCert true | grep 'cert:' | awk -F': ' '{print $2}' | tr -d '[:space:]')
+    local existing_cert=$(${xui_folder}/veilo setting -getCert true | grep 'cert:' | awk -F': ' '{print $2}' | tr -d '[:space:]')
     local URL_lists=(
         "https://api4.ipify.org"
         "https://ipv4.icanhazip.com"
@@ -1773,8 +1773,8 @@ config_after_install() {
     if [[ -z "$server_ip" ]]; then
         if [[ "$NONINTERACTIVE" == "1" ]]; then
             # Panel binds 0.0.0.0 regardless; the IP is only used to compose the
-            # displayed access URL. Fall back to ALREEF_SERVER_IP or leave blank.
-            server_ip="${ALREEF_SERVER_IP:-}"
+            # displayed access URL. Fall back to VEILO_SERVER_IP or leave blank.
+            server_ip="${VEILO_SERVER_IP:-}"
         else
             echo -e "${yellow}Could not auto-detect server IP from any provider.${plain}"
             while [[ -z "$server_ip" ]]; do
@@ -1790,12 +1790,12 @@ config_after_install() {
 
     if [[ -z "$existing_webBasePath" ]]; then
         if [[ "$existing_hasDefaultCredential" == "true" ]]; then
-            local config_webBasePath="${ALREEF_WEB_BASE_PATH:-$(gen_random_string 18)}"
-            local config_username="${ALREEF_USERNAME:-$(gen_random_string 10)}"
-            local config_password="${ALREEF_PASSWORD:-$(gen_random_string 10)}"
+            local config_webBasePath="${VEILO_WEB_BASE_PATH:-$(gen_random_string 18)}"
+            local config_username="${VEILO_USERNAME:-$(gen_random_string 10)}"
+            local config_password="${VEILO_PASSWORD:-$(gen_random_string 10)}"
             local config_port=""
 
-            local db_label="SQLite (/etc/alreef/alreef.db)"
+            local db_label="SQLite (/etc/veilo/veilo.db)"
             echo ""
             echo -e "${green}═══════════════════════════════════════════${plain}"
             echo -e "${green}     Database Selection                    ${plain}"
@@ -1803,7 +1803,7 @@ config_after_install() {
             echo -e "  1) SQLite     (default — recommended for < 500 clients)"
             echo -e "  2) PostgreSQL (recommended for high client counts / many nodes)"
             if [[ "$NONINTERACTIVE" == "1" ]]; then
-                if [[ "${ALREEF_DB_TYPE:-sqlite}" == "postgres" ]]; then
+                if [[ "${VEILO_DB_TYPE:-sqlite}" == "postgres" ]]; then
                     db_choice="2"
                 else
                     db_choice="1"
@@ -1821,14 +1821,14 @@ config_after_install() {
                 local pg_local_installed=0
                 while [[ -z "$xui_dsn" ]]; do
                     if [[ "$NONINTERACTIVE" == "1" ]]; then
-                        if [[ -n "${ALREEF_DB_DSN:-}" ]]; then
-                            xui_dsn="${ALREEF_DB_DSN}"
+                        if [[ -n "${VEILO_DB_DSN:-}" ]]; then
+                            xui_dsn="${VEILO_DB_DSN}"
                             db_label="PostgreSQL (external)"
                             break
                         fi
                         echo -e "${yellow}Installing PostgreSQL locally (non-interactive)...${plain}"
                         local pg_cred_file
-                        pg_cred_file=$(mktemp 2> /dev/null) || pg_cred_file=$(mktemp -t alreef-pg-creds.XXXXXXXX)
+                        pg_cred_file=$(mktemp 2> /dev/null) || pg_cred_file=$(mktemp -t veilo-pg-creds.XXXXXXXX)
                         if [[ -n "${pg_cred_file}" ]] && xui_dsn=$(PG_CRED_FILE="${pg_cred_file}" install_postgres_local); then
                             pg_local_installed=1
                             if [[ -r "${pg_cred_file}" ]]; then
@@ -1841,7 +1841,7 @@ config_after_install() {
                         fi
                         rm -f "${pg_cred_file}"
                         echo -e "${red}PostgreSQL installation failed in non-interactive mode; aborting.${plain}"
-                        echo -e "${yellow}Set ALREEF_DB_DSN to use an existing server, or ALREEF_DB_TYPE=sqlite.${plain}"
+                        echo -e "${yellow}Set VEILO_DB_DSN to use an existing server, or VEILO_DB_TYPE=sqlite.${plain}"
                         exit 1
                     fi
                     echo ""
@@ -1858,7 +1858,7 @@ config_after_install() {
                     else
                         echo -e "${yellow}Installing PostgreSQL — this may take a moment...${plain}"
                         local pg_cred_file
-                        pg_cred_file=$(mktemp 2> /dev/null) || pg_cred_file=$(mktemp -t alreef-pg-creds.XXXXXXXX)
+                        pg_cred_file=$(mktemp 2> /dev/null) || pg_cred_file=$(mktemp -t veilo-pg-creds.XXXXXXXX)
                         if [[ -z "${pg_cred_file}" ]]; then
                             echo -e "${red}Failed to create temporary credentials file.${plain}"
                             xui_dsn=""
@@ -1902,13 +1902,13 @@ config_after_install() {
                     install -d -m 755 "$(dirname "$xui_env_file")"
                     umask 077
                     cat > "$xui_env_file" << EOF
-ALREEF_DB_TYPE=postgres
-ALREEF_DB_DSN=${xui_dsn}
+VEILO_DB_TYPE=postgres
+VEILO_DB_DSN=${xui_dsn}
 EOF
                     chmod 600 "$xui_env_file"
                     umask 022
-                    export ALREEF_DB_TYPE=postgres
-                    export ALREEF_DB_DSN="${xui_dsn}"
+                    export VEILO_DB_TYPE=postgres
+                    export VEILO_DB_DSN="${xui_dsn}"
                     ensure_pg_client || echo -e "${yellow}⚠ Could not install pg_dump/pg_restore. In-panel database backup/restore will be unavailable until you install the postgresql-client package.${plain}"
                 fi
             fi
@@ -1916,7 +1916,7 @@ EOF
             config_port=$(select_panel_port) || exit 1
 
             local settings_output settings_status=0
-            settings_output=$("${xui_folder}/alreef" setting -username "${config_username}" -password "${config_password}" -port "${config_port}" -webBasePath "${config_webBasePath}" 2>&1) || settings_status=$?
+            settings_output=$("${xui_folder}/veilo" setting -username "${config_username}" -password "${config_password}" -port "${config_port}" -webBasePath "${config_webBasePath}" 2>&1) || settings_status=$?
             printf '%s\n' "$settings_output"
             # Released CLIs may print a settings/database error and still exit 0.
             # Require all three existing success messages before claiming success.
@@ -1940,7 +1940,7 @@ EOF
             prompt_and_setup_ssl "${config_port}" "${config_webBasePath}" "${server_ip}"
 
             # Retrieve the API token for display
-            local config_apiToken=$(${xui_folder}/alreef setting -getApiToken | grep -Eo 'apiToken: .+' | awk '{print $2}')
+            local config_apiToken=$(${xui_folder}/veilo setting -getApiToken | grep -Eo 'apiToken: .+' | awk '{print $2}')
 
             # Display final credentials and access information
             echo ""
@@ -2001,7 +2001,7 @@ EOF
         else
             local config_webBasePath=$(gen_random_string 18)
             echo -e "${yellow}WebBasePath is missing or set to root. Generating a new one...${plain}"
-            ${xui_folder}/alreef setting -webBasePath "${config_webBasePath}"
+            ${xui_folder}/veilo setting -webBasePath "${config_webBasePath}"
             echo -e "${green}New WebBasePath: ${config_webBasePath}${plain}"
 
             # If the panel is already installed but no certificate is configured, prompt for SSL now
@@ -2021,11 +2021,11 @@ EOF
         fi
     else
         if [[ "$existing_hasDefaultCredential" == "true" ]]; then
-            local config_username="${ALREEF_USERNAME:-$(gen_random_string 10)}"
-            local config_password="${ALREEF_PASSWORD:-$(gen_random_string 10)}"
+            local config_username="${VEILO_USERNAME:-$(gen_random_string 10)}"
+            local config_password="${VEILO_PASSWORD:-$(gen_random_string 10)}"
 
             echo -e "${yellow}Default credentials detected. Security update required...${plain}"
-            ${xui_folder}/alreef setting -username "${config_username}" -password "${config_password}"
+            ${xui_folder}/veilo setting -username "${config_username}" -password "${config_password}"
             echo -e "Generated new random login credentials:"
             echo -e "###############################################"
             echo -e "${green}Username: ${config_username}${plain}"
@@ -2034,18 +2034,18 @@ EOF
 
             # Persist a machine-parseable credentials file for cloud-init / MOTD.
             local config_apiToken
-            config_apiToken=$(${xui_folder}/alreef setting -getApiToken | grep -Eo 'apiToken: .+' | awk '{print $2}')
+            config_apiToken=$(${xui_folder}/veilo setting -getApiToken | grep -Eo 'apiToken: .+' | awk '{print $2}')
             : "${SSL_SCHEME:=https}"
             : "${SSL_HOST:=${server_ip}}"
             write_install_result "${config_username}" "${config_password}" "${existing_port}" \
-                "${existing_webBasePath}" "${SSL_SCHEME}" "${SSL_HOST}" "${config_apiToken}" "${ALREEF_DB_TYPE:-sqlite}"
+                "${existing_webBasePath}" "${SSL_SCHEME}" "${SSL_HOST}" "${config_apiToken}" "${VEILO_DB_TYPE:-sqlite}"
         else
             echo -e "${green}Username, Password, and WebBasePath are properly set.${plain}"
         fi
 
         # Existing install: if no cert configured, prompt user for SSL setup
         # Properly detect empty cert by checking if cert: line exists and has content after it
-        existing_cert=$(${xui_folder}/alreef setting -getCert true | grep 'cert:' | awk -F': ' '{print $2}' | tr -d '[:space:]')
+        existing_cert=$(${xui_folder}/veilo setting -getCert true | grep 'cert:' | awk -F': ' '{print $2}' | tr -d '[:space:]')
         if [[ -z "$existing_cert" ]]; then
             echo ""
             echo -e "${green}═══════════════════════════════════════════${plain}"
@@ -2063,9 +2063,9 @@ EOF
 
 xui_env_file_path() {
     case "$release" in
-        ubuntu | debian | armbian) printf '/etc/default/alreef\n' ;;
-        arch | manjaro | parch | alpine) printf '/etc/conf.d/alreef\n' ;;
-        *) printf '/etc/sysconfig/alreef\n' ;;
+        ubuntu | debian | armbian) printf '/etc/default/veilo\n' ;;
+        arch | manjaro | parch | alpine) printf '/etc/conf.d/veilo\n' ;;
+        *) printf '/etc/sysconfig/veilo\n' ;;
     esac
 }
 
@@ -2082,11 +2082,11 @@ load_xui_env() {
 
 # Delegate only to releases that can honor and persist the administrator's choice.
 setup_fail2ban() {
-    if [[ ! -x /usr/bin/alreef ]] || ! grep -Fq 'setup_fail2ban_for_lifecycle()' /usr/bin/alreef; then
+    if [[ ! -x /usr/bin/veilo ]] || ! grep -Fq 'setup_fail2ban_for_lifecycle()' /usr/bin/veilo; then
         echo -e "${yellow}This release does not support the persistent IP Limit setup policy. Skipping automatic setup.${plain}"
         return 0
     fi
-    if ! /usr/bin/alreef setup-fail2ban "${1:-install}"; then
+    if ! /usr/bin/veilo setup-fail2ban "${1:-install}"; then
         echo -e "${yellow}Fail2ban setup did not finish. Use the IP Limit menu to check its configuration.${plain}"
     fi
     return 0
@@ -2128,7 +2128,7 @@ _xui_warn_unsupported_hardening() {
         fi
     done
     [[ -n "$missing" ]] || return 0
-    echo -e "${yellow}Note: systemd ${version} ignores part of the hardening in alreef.service; the panel still starts.${plain}"
+    echo -e "${yellow}Note: systemd ${version} ignores part of the hardening in veilo.service; the panel still starts.${plain}"
     echo "      Not applied, needs a newer systemd: ${missing}."
     if [[ "$version" -lt 231 ]]; then
         echo "      The panel's folders stay writable through ReadWriteDirectories=, the alias this script installs."
@@ -2140,10 +2140,10 @@ _xui_warn_unsupported_hardening() {
 # ProtectSystem=full makes /usr, /boot, /efi and /etc read-only. ProtectSystem=
 # strict would make the whole hierarchy read-only (only the kernel API
 # filesystems stay as they are), and that would break the panel's own use of
-# /tmp. The panel's stores are configurable (ALREEF_DB_FOLDER, ALREEF_LOG_FOLDER,
-# ALREEF_BIN_FOLDER), and ALREEF_MAIN_FOLDER is the folder install.sh/update.sh place
+# /tmp. The panel's stores are configurable (VEILO_DB_FOLDER, VEILO_LOG_FOLDER,
+# VEILO_BIN_FOLDER), and VEILO_MAIN_FOLDER is the folder install.sh/update.sh place
 # the files in -- the unit's WorkingDirectory on a stock install, and what a
-# relative ALREEF_BIN_FOLDER is resolved against. So a hard-coded list in the unit
+# relative VEILO_BIN_FOLDER is resolved against. So a hard-coded list in the unit
 # either misses a relocated store -- the panel then cannot write its own SQLite
 # database and sits in a Restart=on-failure loop -- or forces the operator to
 # edit a file that every install/update overwrites from the release tarball.
@@ -2152,7 +2152,7 @@ _xui_warn_unsupported_hardening() {
 # plain-install defaults. A relocated store means re-running install or update:
 # the drop-in is only written here.
 _xui_service_write_paths_dropin() {
-    # $1 is the env file to resolve the ALREEF_* folders from; callers pass nothing
+    # $1 is the env file to resolve the VEILO_* folders from; callers pass nothing
     # and get the OS-specific path the unit itself uses.
     local env_file="${1:-}"
     local dropin_dir dropin temp_file
@@ -2161,15 +2161,15 @@ _xui_service_write_paths_dropin() {
 
     load_xui_env "$env_file"
 
-    # ALREEF_* wins over the script's own default: the unit hands that same env
+    # VEILO_* wins over the script's own default: the unit hands that same env
     # file to the panel through EnvironmentFile=, so these are the folders it
     # will actually use.
-    main_folder="${ALREEF_MAIN_FOLDER:-${xui_folder}}"
-    db_folder="${ALREEF_DB_FOLDER:-/etc/alreef}"
-    log_folder="${ALREEF_LOG_FOLDER:-/var/log/alreef}"
-    # An empty ALREEF_BIN_FOLDER resolves to "bin" relative to the panel's working
+    main_folder="${VEILO_MAIN_FOLDER:-${xui_folder}}"
+    db_folder="${VEILO_DB_FOLDER:-/etc/veilo}"
+    log_folder="${VEILO_LOG_FOLDER:-/var/log/veilo}"
+    # An empty VEILO_BIN_FOLDER resolves to "bin" relative to the panel's working
     # directory, which the unit sets to the main folder.
-    bin_folder="${ALREEF_BIN_FOLDER:-bin}"
+    bin_folder="${VEILO_BIN_FOLDER:-bin}"
     if [[ "$bin_folder" != /* ]]; then
         bin_folder="${main_folder%/}/${bin_folder#./}"
     fi
@@ -2202,17 +2202,17 @@ _xui_service_write_paths_dropin() {
     line="${line# }"
     [[ -n "$line" ]] || return 1
 
-    dropin_dir="${xui_service}/alreef.service.d"
+    dropin_dir="${xui_service}/veilo.service.d"
     dropin="${dropin_dir}/10-xui-sandbox.conf"
     temp_file="${dropin}.tmp.$$"
 
     mkdir -p "$dropin_dir" || return 1
     cat > "$temp_file" << EOF
 # Regenerated by install.sh/update.sh on every install and update: edits here
-# are lost, and the list only reflects the ALREEF_* variables read from
+# are lost, and the list only reflects the VEILO_* variables read from
 # ${env_file} at that moment. Re-run install/update after moving a store.
 # It lists the folders the panel writes to. Put local additions in their own
-# drop-in, for example 20-alreef-local.conf, which nothing here touches.
+# drop-in, for example 20-veilo-local.conf, which nothing here touches.
 [Service]
 ReadWritePaths=${line}
 ReadWriteDirectories=${line}
@@ -2220,7 +2220,7 @@ EOF
     if [[ "$(_xui_systemd_major_version)" -ge 239 ]]; then
         cat >> "$temp_file" << 'EOF'
 # @system-service needs systemd >= 239; on older versions the unknown group
-# would leave the panel with a filter it cannot start under (alreef.service.*).
+# would leave the panel with a filter it cannot start under (veilo.service.*).
 SystemCallFilter=@system-service
 SystemCallErrorNumber=EPERM
 EOF
@@ -2237,16 +2237,16 @@ EOF
     return 0
 }
 
-# Lands a systemd unit file at ${xui_service}/alreef.service via a temp file +
+# Lands a systemd unit file at ${xui_service}/veilo.service via a temp file +
 # atomic mv, so a failed cp/curl or an interrupted mv never leaves a
 # truncated unit file at the live path -- systemd would then fail to parse
 # it on the next daemon-reload/start. Same pattern already used for
-# /usr/bin/alreef elsewhere in this script. source_is_url picks cp (from a
+# /usr/bin/veilo elsewhere in this script. source_is_url picks cp (from a
 # file already extracted from the release tarball) vs curl (GitHub fallback).
 _install_xui_service_unit() {
     local source="$1"
     local source_is_url="$2"
-    local dest="${xui_service}/alreef.service"
+    local dest="${xui_service}/veilo.service"
     local temp_file="${dest}.tmp.$$"
 
     rm -f "$temp_file"
@@ -2269,8 +2269,8 @@ _install_xui_service_unit() {
         return 1
     fi
     if ! _xui_service_write_paths_dropin; then
-        echo -e "${yellow}Warning: could not refresh ${xui_service}/alreef.service.d/10-xui-sandbox.conf.${plain}"
-        echo -e "${yellow}If ALREEF_DB_FOLDER or ALREEF_LOG_FOLDER points outside /etc/alreef and /var/log/alreef, the panel may not be able to write to it under ProtectSystem=full.${plain}"
+        echo -e "${yellow}Warning: could not refresh ${xui_service}/veilo.service.d/10-xui-sandbox.conf.${plain}"
+        echo -e "${yellow}If VEILO_DB_FOLDER or VEILO_LOG_FOLDER points outside /etc/veilo and /var/log/veilo, the panel may not be able to write to it under ProtectSystem=full.${plain}"
     fi
     _xui_warn_unsupported_hardening
     return 0
@@ -2279,16 +2279,16 @@ _install_xui_service_unit() {
 # resolve_latest_tag prints the latest stable release tag. It prefers the web
 # releases/latest redirect, which is not subject to the unauthenticated API's
 # 60 req/h-per-IP limit that trips shared CI/CGNAT addresses (the install then
-# fails with "Failed to fetch alreef version"), and falls back to the API.
+# fails with "Failed to fetch veilo version"), and falls back to the API.
 resolve_latest_tag() {
     local url tag
-    url=$(curl -sSLI -o /dev/null -w '%{url_effective}' --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://github.com/adibchehade/alreef-ui/releases/latest" 2>/dev/null)
+    url=$(curl -sSLI -o /dev/null -w '%{url_effective}' --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://github.com/adibchehade/veilo/releases/latest" 2>/dev/null)
     tag=${url##*/tag/}
     if [[ "$tag" != "$url" && -n "$tag" && "$tag" != "latest" ]]; then
         echo "$tag"
         return 0
     fi
-    curl -Ls --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://api.github.com/repos/adibchehade/alreef-ui/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/'
+    curl -Ls --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://api.github.com/repos/adibchehade/veilo/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/'
 }
 
 # Releases publish <asset>.sha256 next to each archive. A mismatch or a failed
@@ -2319,7 +2319,7 @@ verify_release_checksum() {
     echo -e "${green}Checksum verified: ${actual}${plain}"
 }
 
-# Older tags predate some of these files (alreef.rc arrived in v2.8.4). Serving
+# Older tags predate some of these files (veilo.rc arrived in v2.8.4). Serving
 # main's copy against an old binary is the mismatch this pinning exists to
 # prevent, so probe before anything is stopped or removed and refuse the tag.
 require_repo_files() {
@@ -2327,7 +2327,7 @@ require_repo_files() {
     shift
     [[ "${ref}" == "main" ]] && return 0
     for name in "$@"; do
-        status=$(curl -sIL --retry 3 --connect-timeout 15 -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/adibchehade/alreef-ui/${ref}/${name}")
+        status=$(curl -sIL --retry 3 --connect-timeout 15 -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/adibchehade/veilo/${ref}/${name}")
         if [[ "${status}" != "200" ]]; then
             echo -e "${red}${name} is not available for ${ref} (HTTP ${status})${plain}"
             echo -e "${red}Install a release that ships it, or 'dev' for the rolling build. Your existing installation has not been touched.${plain}"
@@ -2336,10 +2336,10 @@ require_repo_files() {
     done
 }
 
-install_alreef() {
-    cd ${xui_folder%/alreef}/
+install_veilo() {
+    cd ${xui_folder%/veilo}/
     local fail2ban_mode=install
-    if [[ -x "${xui_folder}/alreef" ]]; then
+    if [[ -x "${xui_folder}/veilo" ]]; then
         fail2ban_mode=update
     fi
     load_xui_env
@@ -2348,21 +2348,21 @@ install_alreef() {
     if [ $# == 0 ]; then
         tag_version=$(resolve_latest_tag)
         if [[ ! -n "$tag_version" ]]; then
-            echo -e "${red}Failed to fetch alreef version, it may be due to GitHub API restrictions, please try it later${plain}"
+            echo -e "${red}Failed to fetch veilo version, it may be due to GitHub API restrictions, please try it later${plain}"
             exit 1
         fi
-        echo -e "Got alreef latest version: ${tag_version}, beginning the installation..."
-        curl -fLR --retry 5 --retry-delay 3 --connect-timeout 15 --speed-limit 1 --speed-time 300 -o ${xui_folder}-linux-$(arch).tar.gz https://github.com/adibchehade/alreef-ui/releases/download/${tag_version}/alreef-linux-$(arch).tar.gz
+        echo -e "Got veilo latest version: ${tag_version}, beginning the installation..."
+        curl -fLR --retry 5 --retry-delay 3 --connect-timeout 15 --speed-limit 1 --speed-time 300 -o ${xui_folder}-linux-$(arch).tar.gz https://github.com/adibchehade/veilo/releases/download/${tag_version}/veilo-linux-$(arch).tar.gz
         if [[ $? -ne 0 ]]; then
-            echo -e "${red}Downloading alreef failed, please be sure that your server can access GitHub ${plain}"
+            echo -e "${red}Downloading veilo failed, please be sure that your server can access GitHub ${plain}"
             exit 1
         fi
         if [[ ! -s ${xui_folder}-linux-$(arch).tar.gz ]]; then
             rm ${xui_folder}-linux-$(arch).tar.gz -f
-            echo -e "${red}Downloaded alreef release archive is empty${plain}"
+            echo -e "${red}Downloaded veilo release archive is empty${plain}"
             exit 1
         fi
-        verify_release_checksum "https://github.com/adibchehade/alreef-ui/releases/download/${tag_version}/alreef-linux-$(arch).tar.gz" "${xui_folder}-linux-$(arch).tar.gz"
+        verify_release_checksum "https://github.com/adibchehade/veilo/releases/download/${tag_version}/veilo-linux-$(arch).tar.gz" "${xui_folder}-linux-$(arch).tar.gz"
     else
         tag_version=$1
         # The rolling dev channel ships under a fixed, non-semver tag that is
@@ -2381,21 +2381,21 @@ install_alreef() {
             fi
         fi
 
-        url="https://github.com/adibchehade/alreef-ui/releases/download/${tag_version}/alreef-linux-$(arch).tar.gz"
-        echo -e "Beginning to install alreef ${tag_version}"
+        url="https://github.com/adibchehade/veilo/releases/download/${tag_version}/veilo-linux-$(arch).tar.gz"
+        echo -e "Beginning to install veilo ${tag_version}"
         curl -fLR --retry 5 --retry-delay 3 --connect-timeout 15 --speed-limit 1 --speed-time 300 -o ${xui_folder}-linux-$(arch).tar.gz ${url}
         if [[ $? -ne 0 ]]; then
-            echo -e "${red}Download alreef ${tag_version} failed, please check if the version exists ${plain}"
+            echo -e "${red}Download veilo ${tag_version} failed, please check if the version exists ${plain}"
             exit 1
         fi
         if [[ ! -s ${xui_folder}-linux-$(arch).tar.gz ]]; then
             rm ${xui_folder}-linux-$(arch).tar.gz -f
-            echo -e "${red}Downloaded alreef release archive is empty${plain}"
+            echo -e "${red}Downloaded veilo release archive is empty${plain}"
             exit 1
         fi
         verify_release_checksum "${url}" "${xui_folder}-linux-$(arch).tar.gz"
     fi
-    # alreef.sh, alreef.rc and the unit files must come from the same release as
+    # veilo.sh, veilo.rc and the unit files must come from the same release as
     # the binary; only the rolling dev build tracks main.
     local script_ref="${tag_version}"
     if [[ "${tag_version}" == "dev-latest" ]]; then
@@ -2403,32 +2403,32 @@ install_alreef() {
     fi
     # The unit files are only fetched when the release tarball lacks them, so
     # they are checked at that point instead of here.
-    local required_files=("alreef.sh")
-    [[ $release == "alpine" ]] && required_files+=("alreef.rc")
+    local required_files=("veilo.sh")
+    [[ $release == "alpine" ]] && required_files+=("veilo.rc")
     require_repo_files "${script_ref}" "${required_files[@]}"
-    local xui_script_temp="/usr/bin/alreef-temp.$$"
+    local xui_script_temp="/usr/bin/veilo-temp.$$"
     rm -f "${xui_script_temp}"
-    curl -fLRo "${xui_script_temp}" "https://raw.githubusercontent.com/adibchehade/alreef-ui/${script_ref}/alreef.sh"
+    curl -fLRo "${xui_script_temp}" "https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.sh"
     if [[ $? -ne 0 ]]; then
         rm -f "${xui_script_temp}"
-        echo -e "${red}Failed to download alreef.sh${plain}"
+        echo -e "${red}Failed to download veilo.sh${plain}"
         exit 1
     fi
     if [[ ! -s "${xui_script_temp}" ]]; then
         rm -f "${xui_script_temp}"
-        echo -e "${red}Downloaded alreef.sh is empty${plain}"
+        echo -e "${red}Downloaded veilo.sh is empty${plain}"
         exit 1
     fi
 
-    # Stop alreef service and remove old resources
+    # Stop veilo service and remove old resources
     local custom_bin_backup=""
     if [[ -e ${xui_folder}/ ]]; then
         if [[ $release == "alpine" ]]; then
-            rc-service alreef stop
+            rc-service veilo stop
         else
-            systemctl stop alreef
+            systemctl stop veilo
         fi
-        # Kill any leftover mtg (MTProto) sidecars. alreef runs them outside its own
+        # Kill any leftover mtg (MTProto) sidecars. veilo runs them outside its own
         # lifecycle, so on Linux a stale one can survive the stop and keep holding
         # an inbound port with an outdated secret, silently breaking new clients.
         # The freshly installed panel respawns a clean mtg per inbound on start.
@@ -2447,7 +2447,7 @@ install_alreef() {
         # runs out mid-copy, unlike `cp`) and keeps the snapshot under
         # /usr/local rather than a separate, possibly small/tmpfs $TMPDIR.
         if [[ -d "${xui_folder}/bin" ]]; then
-            custom_bin_backup="${xui_folder%/alreef}/alreef-bin-backup.$$"
+            custom_bin_backup="${xui_folder%/veilo}/veilo-bin-backup.$$"
             rm -rf "${custom_bin_backup}"
             if ! mv "${xui_folder}/bin" "${custom_bin_backup}"; then
                 custom_bin_backup=""
@@ -2463,23 +2463,23 @@ install_alreef() {
     fi
 
     # Extract resources and set permissions
-    tar zxvf alreef-linux-$(arch).tar.gz
+    tar zxvf veilo-linux-$(arch).tar.gz
     if [[ $? -ne 0 ]]; then
-        rm alreef-linux-$(arch).tar.gz -f
+        rm veilo-linux-$(arch).tar.gz -f
         rm -f "${xui_script_temp}"
-        echo -e "${red}Failed to extract the alreef release archive -- the previous installation has already been removed, so the panel will not start until this is fixed; try running the installer again${plain}"
+        echo -e "${red}Failed to extract the veilo release archive -- the previous installation has already been removed, so the panel will not start until this is fixed; try running the installer again${plain}"
         exit 1
     fi
-    rm alreef-linux-$(arch).tar.gz -f
+    rm veilo-linux-$(arch).tar.gz -f
 
-    cd alreef
-    if [[ $? -ne 0 || ! -s alreef ]]; then
+    cd veilo
+    if [[ $? -ne 0 || ! -s veilo ]]; then
         rm -f "${xui_script_temp}"
-        echo -e "${red}Extracted alreef archive is missing the alreef binary -- the previous installation has already been removed, so the panel will not start until this is fixed; try running the installer again${plain}"
+        echo -e "${red}Extracted veilo archive is missing the veilo binary -- the previous installation has already been removed, so the panel will not start until this is fixed; try running the installer again${plain}"
         exit 1
     fi
-    chmod +x alreef
-    chmod +x alreef.sh
+    chmod +x veilo
+    chmod +x veilo.sh
 
     # Check the system's architecture and rename the file accordingly.
     # The panel binary maps GOARCH=arm to "arm32" (internal/xray/process.go),
@@ -2492,7 +2492,7 @@ install_alreef() {
             chmod +x bin/mtg-linux-arm
         fi
     fi
-    chmod +x alreef bin/xray-linux-$(arch)
+    chmod +x veilo bin/xray-linux-$(arch)
     if [[ -f bin/mtg-linux-arm ]]; then
         chmod +x bin/mtg-linux-arm
     elif [[ -f bin/mtg-linux-$(arch) ]]; then
@@ -2535,17 +2535,17 @@ install_alreef() {
     rm -f bin/tuic-server bin/tuic-server-* > /dev/null 2>&1 || true
     rm -rf bin/tuic > /dev/null 2>&1 || true
 
-    # Update alreef cli and se set permission
-    mv -f "${xui_script_temp}" /usr/bin/alreef
+    # Update veilo cli and se set permission
+    mv -f "${xui_script_temp}" /usr/bin/veilo
     if [[ $? -ne 0 ]]; then
         rm -f "${xui_script_temp}"
-        echo -e "${red}Failed to install alreef.sh${plain}"
+        echo -e "${red}Failed to install veilo.sh${plain}"
         exit 1
     fi
-    chmod +x /usr/bin/alreef
-    mkdir -p /var/log/alreef
+    chmod +x /usr/bin/veilo
+    mkdir -p /var/log/veilo
     config_after_install
-    if ! "${xui_folder}/alreef" migrate; then
+    if ! "${xui_folder}/veilo" migrate; then
         echo -e "${red}ERROR: Database migration failed; stopping installation.${plain}" >&2
         exit 1
     fi
@@ -2554,47 +2554,47 @@ install_alreef() {
     # Etckeeper compatibility
     if [ -d "/etc/.git" ]; then
         if [ -f "/etc/.gitignore" ]; then
-            if ! grep -q "alreef/alreef.db" "/etc/.gitignore"; then
+            if ! grep -q "veilo/veilo.db" "/etc/.gitignore"; then
                 echo "" >> "/etc/.gitignore"
-                echo "alreef/alreef.db" >> "/etc/.gitignore"
-                echo -e "${green}Added alreef.db to /etc/.gitignore for etckeeper${plain}"
+                echo "veilo/veilo.db" >> "/etc/.gitignore"
+                echo -e "${green}Added veilo.db to /etc/.gitignore for etckeeper${plain}"
             fi
         else
-            echo "alreef/alreef.db" > "/etc/.gitignore"
-            echo -e "${green}Created /etc/.gitignore and added alreef.db for etckeeper${plain}"
+            echo "veilo/veilo.db" > "/etc/.gitignore"
+            echo -e "${green}Created /etc/.gitignore and added veilo.db for etckeeper${plain}"
         fi
     fi
 
     if [[ $release == "alpine" ]]; then
-        xui_rc_temp="/etc/init.d/alreef.tmp.$$"
+        xui_rc_temp="/etc/init.d/veilo.tmp.$$"
         rm -f "${xui_rc_temp}"
-        curl -fLRo "${xui_rc_temp}" "https://raw.githubusercontent.com/adibchehade/alreef-ui/${script_ref}/alreef.rc"
+        curl -fLRo "${xui_rc_temp}" "https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.rc"
         if [[ $? -ne 0 ]]; then
             rm -f "${xui_rc_temp}"
-            echo -e "${red}Failed to download alreef.rc${plain}"
+            echo -e "${red}Failed to download veilo.rc${plain}"
             exit 1
         fi
         if [[ ! -s "${xui_rc_temp}" ]]; then
             rm -f "${xui_rc_temp}"
-            echo -e "${red}Downloaded alreef.rc is empty${plain}"
+            echo -e "${red}Downloaded veilo.rc is empty${plain}"
             exit 1
         fi
-        mv -f "${xui_rc_temp}" /etc/init.d/alreef
+        mv -f "${xui_rc_temp}" /etc/init.d/veilo
         if [[ $? -ne 0 ]]; then
             rm -f "${xui_rc_temp}"
-            echo -e "${red}Failed to install alreef.rc${plain}"
+            echo -e "${red}Failed to install veilo.rc${plain}"
             exit 1
         fi
-        chmod +x /etc/init.d/alreef
-        rc-update add alreef
-        rc-service alreef restart
+        chmod +x /etc/init.d/veilo
+        rc-update add veilo
+        rc-service veilo restart
     else
         # Install systemd service file
         service_installed=false
 
-        if [ -f "alreef.service" ]; then
-            echo -e "${green}Found alreef.service in extracted files, installing...${plain}"
-            if _install_xui_service_unit "alreef.service" "false"; then
+        if [ -f "veilo.service" ]; then
+            echo -e "${green}Found veilo.service in extracted files, installing...${plain}"
+            if _install_xui_service_unit "veilo.service" "false"; then
                 service_installed=true
             fi
         fi
@@ -2602,25 +2602,25 @@ install_alreef() {
         if [ "$service_installed" = false ]; then
             case "${release}" in
                 ubuntu | debian | armbian)
-                    if [ -f "alreef.service.debian" ]; then
-                        echo -e "${green}Found alreef.service.debian in extracted files, installing...${plain}"
-                        if _install_xui_service_unit "alreef.service.debian" "false"; then
+                    if [ -f "veilo.service.debian" ]; then
+                        echo -e "${green}Found veilo.service.debian in extracted files, installing...${plain}"
+                        if _install_xui_service_unit "veilo.service.debian" "false"; then
                             service_installed=true
                         fi
                     fi
                     ;;
                 arch | manjaro | parch)
-                    if [ -f "alreef.service.arch" ]; then
-                        echo -e "${green}Found alreef.service.arch in extracted files, installing...${plain}"
-                        if _install_xui_service_unit "alreef.service.arch" "false"; then
+                    if [ -f "veilo.service.arch" ]; then
+                        echo -e "${green}Found veilo.service.arch in extracted files, installing...${plain}"
+                        if _install_xui_service_unit "veilo.service.arch" "false"; then
                             service_installed=true
                         fi
                     fi
                     ;;
                 *)
-                    if [ -f "alreef.service.rhel" ]; then
-                        echo -e "${green}Found alreef.service.rhel in extracted files, installing...${plain}"
-                        if _install_xui_service_unit "alreef.service.rhel" "false"; then
+                    if [ -f "veilo.service.rhel" ]; then
+                        echo -e "${green}Found veilo.service.rhel in extracted files, installing...${plain}"
+                        if _install_xui_service_unit "veilo.service.rhel" "false"; then
                             service_installed=true
                         fi
                     fi
@@ -2633,18 +2633,18 @@ install_alreef() {
             echo -e "${yellow}Service files not found in tar.gz, downloading from GitHub...${plain}"
             case "${release}" in
                 ubuntu | debian | armbian)
-                    service_unit_url="https://raw.githubusercontent.com/adibchehade/alreef-ui/${script_ref}/alreef.service.debian"
+                    service_unit_url="https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.service.debian"
                     ;;
                 arch | manjaro | parch)
-                    service_unit_url="https://raw.githubusercontent.com/adibchehade/alreef-ui/${script_ref}/alreef.service.arch"
+                    service_unit_url="https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.service.arch"
                     ;;
                 *)
-                    service_unit_url="https://raw.githubusercontent.com/adibchehade/alreef-ui/${script_ref}/alreef.service.rhel"
+                    service_unit_url="https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.service.rhel"
                     ;;
             esac
 
             if ! _install_xui_service_unit "$service_unit_url" "true"; then
-                echo -e "${red}Failed to install alreef.service from GitHub (${script_ref}) -- the release tarball did not ship one either${plain}"
+                echo -e "${red}Failed to install veilo.service from GitHub (${script_ref}) -- the release tarball did not ship one either${plain}"
                 exit 1
             fi
             service_installed=true
@@ -2652,39 +2652,39 @@ install_alreef() {
 
         if [ "$service_installed" = true ]; then
             echo -e "${green}Setting up systemd unit...${plain}"
-            chown root:root ${xui_service}/alreef.service > /dev/null 2>&1
-            chmod 644 ${xui_service}/alreef.service > /dev/null 2>&1
+            chown root:root ${xui_service}/veilo.service > /dev/null 2>&1
+            chmod 644 ${xui_service}/veilo.service > /dev/null 2>&1
             systemctl daemon-reload
-            systemctl enable alreef
-            systemctl restart alreef
+            systemctl enable veilo
+            systemctl restart veilo
         else
-            echo -e "${red}Failed to install alreef.service file${plain}"
+            echo -e "${red}Failed to install veilo.service file${plain}"
             exit 1
         fi
     fi
 
-    echo -e "${green}alreef ${tag_version}${plain} installation finished, it is running now..."
+    echo -e "${green}veilo ${tag_version}${plain} installation finished, it is running now..."
     echo -e ""
     echo -e "┌───────────────────────────────────────────────────────┐
-│  ${blue}alreef control menu usages (subcommands):${plain}              │
+│  ${blue}veilo control menu usages (subcommands):${plain}              │
 │                                                       │
-│  ${blue}alreef${plain}              - Admin Management Script          │
-│  ${blue}alreef start${plain}        - Start                            │
-│  ${blue}alreef stop${plain}         - Stop                             │
-│  ${blue}alreef restart${plain}      - Restart                          │
-│  ${blue}alreef status${plain}       - Current Status                   │
-│  ${blue}alreef settings${plain}     - Current Settings                 │
-│  ${blue}alreef enable${plain}       - Enable Autostart on OS Startup   │
-│  ${blue}alreef disable${plain}      - Disable Autostart on OS Startup  │
-│  ${blue}alreef log${plain}          - Check logs                       │
-│  ${blue}alreef banlog${plain}       - Check Fail2ban ban logs          │
-│  ${blue}alreef update${plain}       - Update                           │
-│  ${blue}alreef legacy${plain}       - Legacy version                   │
-│  ${blue}alreef install${plain}      - Install                          │
-│  ${blue}alreef uninstall${plain}    - Uninstall                        │
+│  ${blue}veilo${plain}              - Admin Management Script          │
+│  ${blue}veilo start${plain}        - Start                            │
+│  ${blue}veilo stop${plain}         - Stop                             │
+│  ${blue}veilo restart${plain}      - Restart                          │
+│  ${blue}veilo status${plain}       - Current Status                   │
+│  ${blue}veilo settings${plain}     - Current Settings                 │
+│  ${blue}veilo enable${plain}       - Enable Autostart on OS Startup   │
+│  ${blue}veilo disable${plain}      - Disable Autostart on OS Startup  │
+│  ${blue}veilo log${plain}          - Check logs                       │
+│  ${blue}veilo banlog${plain}       - Check Fail2ban ban logs          │
+│  ${blue}veilo update${plain}       - Update                           │
+│  ${blue}veilo legacy${plain}       - Legacy version                   │
+│  ${blue}veilo install${plain}      - Install                          │
+│  ${blue}veilo uninstall${plain}    - Uninstall                        │
 └───────────────────────────────────────────────────────┘"
 }
 
 echo -e "${green}Running...${plain}"
 install_base
-install_alreef $1
+install_veilo $1

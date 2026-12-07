@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
 )
 
 func TestMergeClientIps_EvictsStaleOldEntries(t *testing.T) {
@@ -197,8 +197,8 @@ func TestPartitionLiveIps_ConcurrentLiveIpsSortedAscending(t *testing.T) {
 
 func TestGetInboundByEmailFallbackIgnoresProtocolScalarFields(t *testing.T) {
 	dbDir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dbDir)
-	dbtest.InitDB(t, filepath.Join(dbDir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dbDir)
+	dbtest.InitDB(t, filepath.Join(dbDir, "veilo.db"))
 
 	inbound := &model.Inbound{
 		UserId:   1,
@@ -266,11 +266,11 @@ func TestPartitionLiveIps_RecentSyncedIpIsLive(t *testing.T) {
 }
 
 func TestCheckFail2BanInstalled_DisabledEnvSkipsClientProbe(t *testing.T) {
-	t.Setenv("ALREEF_ENABLE_FAIL2BAN", "false")
+	t.Setenv("VEILO_ENABLE_FAIL2BAN", "false")
 	marker := fakeFail2BanClient(t)
 
 	if (&CheckClientIpJob{}).checkFail2BanInstalled() {
-		t.Fatal("fail2ban should be unavailable when ALREEF_ENABLE_FAIL2BAN=false")
+		t.Fatal("fail2ban should be unavailable when VEILO_ENABLE_FAIL2BAN=false")
 	}
 	if _, err := os.Stat(marker); !os.IsNotExist(err) {
 		t.Fatalf("fail2ban-client should not have been executed, stat error: %v", err)
@@ -278,11 +278,11 @@ func TestCheckFail2BanInstalled_DisabledEnvSkipsClientProbe(t *testing.T) {
 }
 
 func TestCheckFail2BanInstalled_EmptyEnvSkipsClientProbe(t *testing.T) {
-	t.Setenv("ALREEF_ENABLE_FAIL2BAN", "")
+	t.Setenv("VEILO_ENABLE_FAIL2BAN", "")
 	marker := fakeFail2BanClient(t)
 
 	if (&CheckClientIpJob{}).checkFail2BanInstalled() {
-		t.Fatal("fail2ban should be unavailable when ALREEF_ENABLE_FAIL2BAN is empty")
+		t.Fatal("fail2ban should be unavailable when VEILO_ENABLE_FAIL2BAN is empty")
 	}
 	if _, err := os.Stat(marker); !os.IsNotExist(err) {
 		t.Fatalf("fail2ban-client should not have been executed, stat error: %v", err)
@@ -314,23 +314,23 @@ func TestPartitionLiveIps_TiedTimestampsKeepStableIpOrder(t *testing.T) {
 }
 
 func TestIsFail2BanEnabled_DefaultsToEnabledWhenUnset(t *testing.T) {
-	value, ok := os.LookupEnv("ALREEF_ENABLE_FAIL2BAN")
-	os.Unsetenv("ALREEF_ENABLE_FAIL2BAN")
+	value, ok := os.LookupEnv("VEILO_ENABLE_FAIL2BAN")
+	os.Unsetenv("VEILO_ENABLE_FAIL2BAN")
 	t.Cleanup(func() {
 		if ok {
-			os.Setenv("ALREEF_ENABLE_FAIL2BAN", value)
+			os.Setenv("VEILO_ENABLE_FAIL2BAN", value)
 		} else {
-			os.Unsetenv("ALREEF_ENABLE_FAIL2BAN")
+			os.Unsetenv("VEILO_ENABLE_FAIL2BAN")
 		}
 	})
 
 	if !isFail2BanEnabled() {
-		t.Fatal("fail2ban should default to enabled when ALREEF_ENABLE_FAIL2BAN is unset")
+		t.Fatal("fail2ban should default to enabled when VEILO_ENABLE_FAIL2BAN is unset")
 	}
 }
 
 func TestCheckFail2BanInstalled_EnabledEnvProbesClient(t *testing.T) {
-	t.Setenv("ALREEF_ENABLE_FAIL2BAN", "true")
+	t.Setenv("VEILO_ENABLE_FAIL2BAN", "true")
 	marker := fakeFail2BanClient(t)
 
 	if !(&CheckClientIpJob{}).checkFail2BanInstalled() {

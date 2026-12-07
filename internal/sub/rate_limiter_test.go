@@ -12,8 +12,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 func baseTime() time.Time {
@@ -244,8 +244,8 @@ func TestSUBControllerRateLimitCoversAllRoutes(t *testing.T) {
 	if err := os.WriteFile("internal/web/dist/subpage.html", []byte("<html><head></head><body></body></html>"), 0o644); err != nil {
 		t.Fatalf("write subpage: %v", err)
 	}
-	t.Setenv("ALREEF_DB_FOLDER", tmp)
-	dbtest.InitDB(t, filepath.Join(tmp, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", tmp)
+	dbtest.InitDB(t, filepath.Join(tmp, "veilo.db"))
 
 	limited := func(withLimit bool) *gin.Engine {
 		router := gin.New()

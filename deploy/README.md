@@ -1,6 +1,6 @@
 # Cloud deployment (unattended install)
 
-Tooling to ship the alreef-ui panel via unattended install, with **per-instance
+Tooling to ship the veilo panel via unattended install, with **per-instance
 credentials generated on first boot** (never `admin/admin`, never a shared
 session secret). Works on amd64 and arm64.
 
@@ -12,7 +12,7 @@ session secret). Works on amd64 and arm64.
 
 ## How it works
 
-`install.sh` runs unattended when `ALREEF_NONINTERACTIVE=1` or stdin is not a TTY.
+`install.sh` runs unattended when `VEILO_NONINTERACTIVE=1` or stdin is not a TTY.
 Each instance installs and configures itself with random credentials. See
 [`cloud-init/README.md`](cloud-init/README.md).
 
@@ -21,19 +21,19 @@ Each instance installs and configures itself with random credentials. See
 `install.sh` reads these env vars in non-interactive mode (all optional; unset ⇒
 secure random / default):
 
-`ALREEF_USERNAME`, `ALREEF_PASSWORD`, `ALREEF_PANEL_PORT`, `ALREEF_WEB_BASE_PATH`,
-`ALREEF_SSL_MODE` (`none`|`ip`|`domain`, default `none`), `ALREEF_DOMAIN`,
-`ALREEF_ACME_EMAIL`, `ALREEF_ACME_HTTP_PORT` (ACME HTTP-01 listener port, default `80`),
-`ALREEF_SSL_IPV6` (explicit public IPv6 literal to add to an `ip`-mode cert),
-`ALREEF_SERVER_IP` (fallback IP for the displayed access URL when auto-detection fails),
-`ALREEF_DB_TYPE` (`sqlite`|`postgres`), `ALREEF_DB_DSN`.
+`VEILO_USERNAME`, `VEILO_PASSWORD`, `VEILO_PANEL_PORT`, `VEILO_WEB_BASE_PATH`,
+`VEILO_SSL_MODE` (`none`|`ip`|`domain`, default `none`), `VEILO_DOMAIN`,
+`VEILO_ACME_EMAIL`, `VEILO_ACME_HTTP_PORT` (ACME HTTP-01 listener port, default `80`),
+`VEILO_SSL_IPV6` (explicit public IPv6 literal to add to an `ip`-mode cert),
+`VEILO_SERVER_IP` (fallback IP for the displayed access URL when auto-detection fails),
+`VEILO_DB_TYPE` (`sqlite`|`postgres`), `VEILO_DB_DSN`.
 
-The resulting credentials are written to `/etc/alreef/install-result.env` (mode 600).
+The resulting credentials are written to `/etc/veilo/install-result.env` (mode 600).
 
 ### IPv6 in IP certificates
 
 Unattended installation never discovers or includes IPv6 unless you explicitly
-set `ALREEF_SSL_IPV6` to one public IPv6 address. Unset or empty means IPv4 only;
+set `VEILO_SSL_IPV6` to one public IPv6 address. Unset or empty means IPv4 only;
 `auto`, a subnet (`/64`), a zone ID (`%eth0`), and malformed or nonpublic addresses
 are rejected. An invalid explicit value fails the SSL setup before stopping the
 panel or requesting a certificate; the install itself continues over plain HTTP.
@@ -47,6 +47,6 @@ Dual-stack issuance requires acme.sh **3.1.5+**, socat, and working local IPv4 a
 IPv6 listeners. The installer checks both families on the chosen listener port
 and sends both listen flags so acme.sh saves them for renewal. External port
 **80 must reach that listener over both addresses**, including when
-`ALREEF_ACME_HTTP_PORT` selects another internal port. A local probe cannot verify
+`VEILO_ACME_HTTP_PORT` selects another internal port. A local probe cannot verify
 the provider firewall or external forwarding; the CA validates each IP SAN.
 Failure never silently drops the configured IPv6 or deletes the prior certificate.

@@ -90,7 +90,7 @@ new_case() {
     : > "$CASE_DIR/events"
     xui_folder="$CASE_DIR/bin"
     mkdir -p "$xui_folder"
-    cat > "$xui_folder/alreef" <<'MOCK'
+    cat > "$xui_folder/veilo" <<'MOCK'
 #!/usr/bin/env bash
 set -eu
 if [[ "${1:-}" == migrate ]]; then
@@ -118,10 +118,10 @@ case "${2:-}" in
     *) echo 'Unexpected configuration command' >&2; exit 1 ;;
 esac
 MOCK
-    chmod +x "$xui_folder/alreef"
+    chmod +x "$xui_folder/veilo"
     export red='' green='' blue='' yellow='' plain='' release=ubuntu
-    export ALREEF_USERNAME=test-user ALREEF_PASSWORD=test-pass ALREEF_WEB_BASE_PATH=test-path
-    unset ALREEF_PANEL_PORT SETTING_FAILURE BUSY_PORT RANDOM_NEXT SHUF_FAIL
+    export VEILO_USERNAME=test-user VEILO_PASSWORD=test-pass VEILO_WEB_BASE_PATH=test-path
+    unset VEILO_PANEL_PORT SETTING_FAILURE BUSY_PORT RANDOM_NEXT SHUF_FAIL
     PORT_BACKEND=ss
     NONINTERACTIVE=0
 }
@@ -218,7 +218,7 @@ random_exhaustion() {
 noninteractive() {
     new_case
     NONINTERACTIVE=1
-    case "$1" in unset) ;; *) export ALREEF_PANEL_PORT=$1 ;; esac
+    case "$1" in unset) ;; *) export VEILO_PANEL_PORT=$1 ;; esac
     run_config ''
     expect_port "$2"
     ! grep -q '^read$' "$CASE_DIR/events"
@@ -226,7 +226,7 @@ noninteractive() {
 noninteractive_invalid() {
     new_case
     NONINTERACTIVE=1
-    export ALREEF_PANEL_PORT=$1
+    export VEILO_PANEL_PORT=$1
     run_config ''
     expect_failure
     [[ ! -f "$CASE_DIR/settings-args" ]]
@@ -235,7 +235,7 @@ noninteractive_invalid() {
 noninteractive_busy() {
     new_case
     NONINTERACTIVE=1 BUSY_PORT=2053
-    export ALREEF_PANEL_PORT=2053
+    export VEILO_PANEL_PORT=2053
     run_config ''
     expect_failure
     [[ ! -f "$CASE_DIR/settings-args" ]]

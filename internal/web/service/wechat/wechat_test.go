@@ -19,12 +19,12 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/netsafe"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/locale"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/netsafe"
+	"github.com/adibchehade/veilo/v3/internal/web/locale"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
 )
 
 type botLanguage struct{}
@@ -40,7 +40,7 @@ func TestMain(main *testing.M) {
 
 func setupSettings(t *testing.T, values map[string]string) service.SettingService {
 	t.Helper()
-	dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))
+	dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))
 	for key, value := range values {
 		if err := database.GetDB().Where("key = ?", key).Delete(&model.Setting{}).Error; err != nil {
 			t.Fatal(err)
@@ -100,7 +100,7 @@ func TestWebhookRetriesKeepOneEnvelopeIdentityAndBearerCredential(t *testing.T) 
 	if err := json.Unmarshal(bodies[0], &payload); err != nil {
 		t.Fatal(err)
 	}
-	if payload.Version != 1 || payload.Type != "test" || payload.Event != "test" || len(payload.ID) != 36 || payload.Hostname == "" || !strings.Contains(payload.Text, "alreef-ui") {
+	if payload.Version != 1 || payload.Type != "test" || payload.Event != "test" || len(payload.ID) != 36 || payload.Hostname == "" || !strings.Contains(payload.Text, "veilo") {
 		t.Fatalf("invalid webhook contract: %+v", payload)
 	}
 	if _, err := time.Parse(time.RFC3339, payload.OccurredAt); err != nil {
@@ -172,7 +172,7 @@ func TestWecomSplitsOnlyAtUTF8BoundariesAndConfirmsErrcode(t *testing.T) {
 	if err := svc.send(context.Background(), "event", "node.down", text, time.Now()); err != nil {
 		t.Fatal(err)
 	}
-	if len(pieces) != 3 || !strings.HasSuffix(strings.Join(pieces, ""), "\n"+text) || !strings.HasPrefix(pieces[0], "alreef-ui · ") {
+	if len(pieces) != 3 || !strings.HasSuffix(strings.Join(pieces, ""), "\n"+text) || !strings.HasPrefix(pieces[0], "veilo · ") {
 		t.Fatalf("segments lost text: count=%d", len(pieces))
 	}
 }

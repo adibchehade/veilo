@@ -17,15 +17,15 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestNodeBoundDeleteRecoversLiveRemnantAcrossUpgrade(t *testing.T) {
 	current := panelBinary(t)
-	legacy := os.Getenv("ALREEF_NODE_E2E_OLD_BINARY")
-	if legacy == "" || os.Getenv("ALREEF_NODE_E2E_XRAY_BINARY") == "" {
+	legacy := os.Getenv("VEILO_NODE_E2E_OLD_BINARY")
+	if legacy == "" || os.Getenv("VEILO_NODE_E2E_XRAY_BINARY") == "" {
 		t.Skip("requires the baseline panel and Xray binaries")
 	}
 	const email = "runtime-only-e2e"

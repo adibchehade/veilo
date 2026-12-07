@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawg"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/amneziawg"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
 )
 
 func TestEnsureUniqueProxyNames(t *testing.T) {
@@ -237,7 +237,7 @@ func TestApplyTransport_TCPHeader(t *testing.T) {
 		wantHost     string
 	}{
 		{
-			name:      "Actual alreef-ui Panel Inbound Data Structure (Including Empty Response Headers)",
+			name:      "Actual veilo Panel Inbound Data Structure (Including Empty Response Headers)",
 			proxyType: "ss",
 			stream: map[string]any{
 				"tcpSettings": map[string]any{

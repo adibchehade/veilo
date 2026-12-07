@@ -5,14 +5,14 @@ import (
 	"path"
 	"strings"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/web/entity"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/middleware"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/session"
+	"github.com/adibchehade/veilo/v3/internal/web/entity"
+	"github.com/adibchehade/veilo/v3/internal/web/middleware"
+	"github.com/adibchehade/veilo/v3/internal/web/session"
 
 	"github.com/gin-gonic/gin"
 )
 
-// XUIController is the main controller for the Alreef panel, serving the SPA shell.
+// XUIController is the main controller for the Veilo panel, serving the SPA shell.
 type XUIController struct {
 	BaseController
 }

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for taking the time to contribute to alreef-ui. This guide gets a development panel running locally and explains the conventions the project follows so changes land cleanly.
+Thanks for taking the time to contribute to veilo. This guide gets a development panel running locally and explains the conventions the project follows so changes land cleanly.
 
 ## Prerequisites
 
@@ -50,12 +50,12 @@ Cross-building the Linux SQLite target from Windows (or vice versa) requires a s
 ## First-time setup
 
 ```bash
-git clone https://github.com/adibchehade/alreef-ui.git
-cd alreef-ui
+git clone https://github.com/adibchehade/veilo.git
+cd veilo
 
 cp .env.example .env
 
-mkdir alreef
+mkdir veilo
 
 go mod download
 
@@ -65,18 +65,18 @@ npm run build
 cd ..
 ```
 
-`.env.example` ships with defaults that keep the database, logs, and xray binary inside the local `alreef/` folder so nothing escapes the project directory:
+`.env.example` ships with defaults that keep the database, logs, and xray binary inside the local `veilo/` folder so nothing escapes the project directory:
 
 ```
-ALREEF_DEBUG=true
-ALREEF_DB_FOLDER=alreef
-ALREEF_LOG_FOLDER=alreef
-ALREEF_BIN_FOLDER=alreef
-ALREEF_INIT_WEB_BASE_PATH=/
-# ALREEF_PORT=8080
+VEILO_DEBUG=true
+VEILO_DB_FOLDER=veilo
+VEILO_LOG_FOLDER=veilo
+VEILO_BIN_FOLDER=veilo
+VEILO_INIT_WEB_BASE_PATH=/
+# VEILO_PORT=8080
 ```
 
-Drop the xray binary (`xray-windows-amd64.exe` on Windows, `xray-linux-amd64` on Linux, etc.) plus the matching `geoip.dat` and `geosite.dat` files into `alreef/`. The easiest source is a [released Xray-core build](https://github.com/XTLS/Xray-core/releases). On Windows, `wintun.dll` is also required for testing TUN inbounds.
+Drop the xray binary (`xray-windows-amd64.exe` on Windows, `xray-linux-amd64` on Linux, etc.) plus the matching `geoip.dat` and `geosite.dat` files into `veilo/`. The easiest source is a [released Xray-core build](https://github.com/XTLS/Xray-core/releases). On Windows, `wintun.dll` is also required for testing TUN inbounds.
 
 ## Running
 
@@ -88,7 +88,7 @@ Open [http://localhost:2053](http://localhost:2053) and log in with the username
 
 ### Inside VS Code
 
-The repo checks in two VS Code launch profiles in `.vscode/launch.json`: **Run alreef-ui (Debug)** for the default SQLite setup, and **Run alreef-ui (Postgres)** which points `ALREEF_DB_TYPE`/`ALREEF_DB_DSN` at a local PostgreSQL. The Postgres profile also prepends the PostgreSQL `bin` to `PATH` so the panel can find `pg_dump`/`pg_restore` (the `postgresql-client` tools used for DB backup/restore) — adjust the DSN and that path to your machine:
+The repo checks in two VS Code launch profiles in `.vscode/launch.json`: **Run veilo (Debug)** for the default SQLite setup, and **Run veilo (Postgres)** which points `VEILO_DB_TYPE`/`VEILO_DB_DSN` at a local PostgreSQL. The Postgres profile also prepends the PostgreSQL `bin` to `PATH` so the panel can find `pg_dump`/`pg_restore` (the `postgresql-client` tools used for DB backup/restore) — adjust the DSN and that path to your machine:
 
 ```jsonc
 {
@@ -96,33 +96,33 @@ The repo checks in two VS Code launch profiles in `.vscode/launch.json`: **Run a
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run alreef-ui (Debug)",
+      "name": "Run veilo (Debug)",
       "type": "go",
       "request": "launch",
       "mode": "auto",
       "program": "${workspaceFolder}",
       "cwd": "${workspaceFolder}",
       "env": {
-        "ALREEF_DEBUG": "true",
-        "ALREEF_DB_FOLDER": "alreef",
-        "ALREEF_LOG_FOLDER": "alreef",
-        "ALREEF_BIN_FOLDER": "alreef"
+        "VEILO_DEBUG": "true",
+        "VEILO_DB_FOLDER": "veilo",
+        "VEILO_LOG_FOLDER": "veilo",
+        "VEILO_BIN_FOLDER": "veilo"
       },
       "console": "integratedTerminal"
     },
     {
-      "name": "Run alreef-ui (Postgres)",
+      "name": "Run veilo (Postgres)",
       "type": "go",
       "request": "launch",
       "mode": "auto",
       "program": "${workspaceFolder}",
       "cwd": "${workspaceFolder}",
       "env": {
-        "ALREEF_DEBUG": "true",
-        "ALREEF_LOG_FOLDER": "alreef",
-        "ALREEF_BIN_FOLDER": "alreef",
-        "ALREEF_DB_TYPE": "postgres",
-        "ALREEF_DB_DSN": "postgres://xui:xuipass@127.0.0.1:5432/xui?sslmode=disable",
+        "VEILO_DEBUG": "true",
+        "VEILO_LOG_FOLDER": "veilo",
+        "VEILO_BIN_FOLDER": "veilo",
+        "VEILO_DB_TYPE": "postgres",
+        "VEILO_DB_DSN": "postgres://xui:xuipass@127.0.0.1:5432/xui?sslmode=disable",
         "PATH": "C:\\Program Files\\PostgreSQL\\18\\bin;${env:PATH}"
       },
       "console": "integratedTerminal"
@@ -167,7 +167,7 @@ Locale strings live in `internal/web/translation/<locale>.json`, **not** under `
 
 The Vite dev proxy serves the admin SPA for any `/panel/*` URL — `bypassMigratedRoute` in `vite.config.js` rewrites those requests to `index.html` and lets React Router take over — while forwarding `/panel/api/*`, `/panel/api/setting/*`, `/panel/api/xray/*`, and the WebSocket to the Go panel. Because routing is now client-side, new panel routes need no proxy or allowlist changes.
 
-> **`ALREEF_DEBUG=true` gotcha** — in debug mode the panel serves HTML from the embedded FS (frozen at the last `go build` / `go run`) but JS/CSS off disk. Re-running `npm run build` without restarting Go leaves the embedded HTML pointing at the *old* hashed asset names, producing a blank page with 404s in the console. Always restart `go run .` after a frontend rebuild.
+> **`VEILO_DEBUG=true` gotcha** — in debug mode the panel serves HTML from the embedded FS (frozen at the last `go build` / `go run`) but JS/CSS off disk. Re-running `npm run build` without restarting Go leaves the embedded HTML pointing at the *old* hashed asset names, producing a blank page with 404s in the console. Always restart `go run .` after a frontend rebuild.
 
 ### Adding a new page
 
@@ -237,7 +237,7 @@ For deeper notes on the frontend toolchain see [`frontend/README.md`](frontend/R
 | `internal/xray/` | Xray-core process lifecycle and gRPC API client |
 | `internal/sub/` | Subscription endpoints (raw, JSON, Clash) |
 | `internal/config/` | Environment-variable helpers, paths, defaults |
-| `alreef/` | **Runtime data** — db, logs, xray binary, geo files (gitignored) |
+| `veilo/` | **Runtime data** — db, logs, xray binary, geo files (gitignored) |
 
 ## Testing
 
@@ -253,7 +253,7 @@ Tests live next to the code (`foo.go` ↔ `foo_test.go`); frontend specs and gol
 
 - **Stdlib `testing` only** — no testify. Table-driven with `t.Run` subtests and `t.Helper()` on helpers.
 - **Assert the contract, not internals.** Pin the exact value / typed error / emitted string — not `err != nil` or `len > 0`. A test that still passes when the behavior is broken is worse than no test.
-- **Real dependencies over mocks.** Get a throwaway DB with `dbtest.InitDB(t, filepath.Join(t.TempDir(), "alreef.db"))` from `internal/database/dbtest`: it copies a once-migrated template (migrating from scratch per test is ~7x slower, worst under `-race`) and closes the DB before `t.TempDir` cleanup (Windows-safe). Keep `database.InitDB` for reopening an existing file or migrating a hand-built legacy DB. Use `httptest` servers for HTTP. The `internal/sub` suite's `initSubDB(t)` is the template.
+- **Real dependencies over mocks.** Get a throwaway DB with `dbtest.InitDB(t, filepath.Join(t.TempDir(), "veilo.db"))` from `internal/database/dbtest`: it copies a once-migrated template (migrating from scratch per test is ~7x slower, worst under `-race`) and closes the DB before `t.TempDir` cleanup (Windows-safe). Keep `database.InitDB` for reopening an existing file or migrating a hand-built legacy DB. Use `httptest` servers for HTTP. The `internal/sub` suite's `initSubDB(t)` is the template.
 
 ### Running
 
@@ -303,24 +303,24 @@ CI runs this for you nightly (and on demand) via `.github/workflows/mutation.yml
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `ALREEF_DEBUG` | `false` | Verbose logs + Gin debug mode + serve `/assets` from disk |
-| `ALREEF_LOG_LEVEL` | `info` | `debug` / `info` / `notice` / `warning` / `error` |
-| `ALREEF_DB_FOLDER` | platform default | Where `alreef.db` lives |
-| `ALREEF_LOG_FOLDER` | platform default | Where `alreef.log` lives |
-| `ALREEF_BIN_FOLDER` | `bin` | Where the xray binary, geo files, and xray `config.json` live |
-| `ALREEF_INIT_WEB_BASE_PATH` | `/` | The initial URI path for the web panel |
-| `ALREEF_PORT` | persisted `webPort` | Runtime-only web panel listener port override (`1` through `65535`) |
-| `ALREEF_DB_TYPE` | `sqlite` | Set to `postgres` to use PostgreSQL via `ALREEF_DB_DSN` |
-| `ALREEF_DB_DSN` | — | PostgreSQL DSN when `ALREEF_DB_TYPE=postgres` |
+| `VEILO_DEBUG` | `false` | Verbose logs + Gin debug mode + serve `/assets` from disk |
+| `VEILO_LOG_LEVEL` | `info` | `debug` / `info` / `notice` / `warning` / `error` |
+| `VEILO_DB_FOLDER` | platform default | Where `veilo.db` lives |
+| `VEILO_LOG_FOLDER` | platform default | Where `veilo.log` lives |
+| `VEILO_BIN_FOLDER` | `bin` | Where the xray binary, geo files, and xray `config.json` live |
+| `VEILO_INIT_WEB_BASE_PATH` | `/` | The initial URI path for the web panel |
+| `VEILO_PORT` | persisted `webPort` | Runtime-only web panel listener port override (`1` through `65535`) |
+| `VEILO_DB_TYPE` | `sqlite` | Set to `postgres` to use PostgreSQL via `VEILO_DB_DSN` |
+| `VEILO_DB_DSN` | — | PostgreSQL DSN when `VEILO_DB_TYPE=postgres` |
 
-A valid `ALREEF_PORT` takes precedence over the database-backed `webPort` for the
+A valid `VEILO_PORT` takes precedence over the database-backed `webPort` for the
 current process without changing the stored setting. Unset, empty, whitespace-only,
 malformed, or out-of-range values fall back to `webPort`; invalid configured values
 also produce a warning. With Docker bridge networking, the published container port
-must match the override, for example `ALREEF_PORT: "8080"` with `ports: ["8080:8080"]`.
+must match the override, for example `VEILO_PORT: "8080"` with `ports: ["8080:8080"]`.
 
 ## Issues
 
-- Bug reports and feature requests: [GitHub Issues](https://github.com/adibchehade/alreef-ui/issues)
+- Bug reports and feature requests: [GitHub Issues](https://github.com/adibchehade/veilo/issues)
 
-Before filing a bug, include the OS, Go version, panel version (`/panel/api/server/status` or the dashboard footer), and the relevant excerpt from `alreef/alreef.log`.
+Before filing a bug, include the OS, Go version, panel version (`/panel/api/server/status` or the dashboard footer), and the relevant excerpt from `veilo/veilo.log`.

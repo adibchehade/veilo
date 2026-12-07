@@ -1,6 +1,6 @@
 ---
 title: Резервное копирование и восстановление
-description: Создавайте резервные копии базы данных и сертификатов alreef-ui и восстанавливайте их вручную или через Telegram-бота.
+description: Создавайте резервные копии базы данных и сертификатов veilo и восстанавливайте их вручную или через Telegram-бота.
 icon: DatabaseBackup
 ---
 
@@ -10,7 +10,7 @@ icon: DatabaseBackup
 
 ## Что копировать
 
-- **База данных** — по умолчанию SQLite в `/etc/alreef/alreef.db` (или ваша база
+- **База данных** — по умолчанию SQLite в `/etc/veilo/veilo.db` (или ваша база
   данных PostgreSQL, если вы используете этот бэкенд).
 - **Сертификаты** — всё, что находится в `/root/cert/` (или там, где вы храните
   сертификаты TLS).
@@ -21,7 +21,7 @@ icon: DatabaseBackup
 файл базы данных напрямую с сервера:
 
 ```bash title="copy the SQLite database"
-cp /etc/alreef/alreef.db /root/alreef-backup-$(date +%F).db
+cp /etc/veilo/veilo.db /root/veilo-backup-$(date +%F).db
 ```
 
 Чтобы выполнить восстановление, остановите панель, верните базу данных на место и
@@ -39,12 +39,12 @@ cp /etc/alreef/alreef.db /root/alreef-backup-$(date +%F).db
 
 ## Дамп / восстановление SQLite
 
-Команда `alreef migrate-db` преобразует базу данных SQLite в обычный текстовый дамп
+Команда `veilo migrate-db` преобразует базу данных SQLite в обычный текстовый дамп
 SQL и обратно (удобно для просмотра или переноса между машинами):
 
 ```bash
-alreef migrate-db --dump /root/alreef.sql       # SQLite -> SQL text
-alreef migrate-db --restore /root/alreef.sql     # SQL text -> SQLite
+veilo migrate-db --dump /root/veilo.sql       # SQLite -> SQL text
+veilo migrate-db --restore /root/veilo.sql     # SQL text -> SQLite
 ```
 
 Чтобы перейти на PostgreSQL, смотрите раздел [База данных](/docs/reference/database).

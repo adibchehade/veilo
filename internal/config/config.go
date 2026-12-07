@@ -1,4 +1,4 @@
-// Package config provides configuration management utilities for the alreef-ui panel,
+// Package config provides configuration management utilities for the veilo panel,
 // including version information, logging levels, database paths, and environment variable handling.
 package config
 
@@ -41,7 +41,7 @@ const (
 	Error   LogLevel = "error"
 )
 
-// GetBaseVersion returns the raw embedded release version of the alreef-ui panel
+// GetBaseVersion returns the raw embedded release version of the veilo panel
 // (e.g. "3.4.0"). This is the panel's own version, not the Xray version. For the
 // version a panel advertises/displays (which adds a "dev+<sha>" label on dev
 // builds), use GetPanelVersion.
@@ -49,7 +49,7 @@ func GetBaseVersion() string {
 	return strings.TrimSpace(version)
 }
 
-// GetName returns the name of the alreef-ui application.
+// GetName returns the name of the veilo application.
 func GetName() string {
 	return strings.TrimSpace(name)
 }
@@ -92,43 +92,43 @@ func GetLogLevel() LogLevel {
 	if IsDebug() {
 		return Debug
 	}
-	logLevel := os.Getenv("ALREEF_LOG_LEVEL")
+	logLevel := os.Getenv("VEILO_LOG_LEVEL")
 	if logLevel == "" {
 		return Info
 	}
 	return LogLevel(logLevel)
 }
 
-// IsDebug returns true if debug mode is enabled via the ALREEF_DEBUG environment variable.
+// IsDebug returns true if debug mode is enabled via the VEILO_DEBUG environment variable.
 func IsDebug() bool {
-	return os.Getenv("ALREEF_DEBUG") == "true"
+	return os.Getenv("VEILO_DEBUG") == "true"
 }
 
-// IsSkipHSTS returns true if skipping HSTS mode is enabled via the ALREEF_SKIP_HSTS environment variable.
+// IsSkipHSTS returns true if skipping HSTS mode is enabled via the VEILO_SKIP_HSTS environment variable.
 func IsSkipHSTS() bool {
-	return os.Getenv("ALREEF_SKIP_HSTS") == "true"
+	return os.Getenv("VEILO_SKIP_HSTS") == "true"
 }
 
 func GetPortOverride() (port int, configured bool, err error) {
-	value, ok := os.LookupEnv("ALREEF_PORT")
+	value, ok := os.LookupEnv("VEILO_PORT")
 	if !ok || strings.TrimSpace(value) == "" {
 		return 0, false, nil
 	}
 
 	port, err = strconv.Atoi(strings.TrimSpace(value))
 	if err != nil {
-		return 0, true, fmt.Errorf("parse ALREEF_PORT: %w", err)
+		return 0, true, fmt.Errorf("parse VEILO_PORT: %w", err)
 	}
 	if port < 1 || port > 65535 {
-		return 0, true, fmt.Errorf("ALREEF_PORT must be between 1 and 65535")
+		return 0, true, fmt.Errorf("VEILO_PORT must be between 1 and 65535")
 	}
 
 	return port, true, nil
 }
 
-// GetBinFolderPath returns the path to the binary folder, defaulting to "bin" if not set via ALREEF_BIN_FOLDER.
+// GetBinFolderPath returns the path to the binary folder, defaulting to "bin" if not set via VEILO_BIN_FOLDER.
 func GetBinFolderPath() string {
-	binFolderPath := os.Getenv("ALREEF_BIN_FOLDER")
+	binFolderPath := os.Getenv("VEILO_BIN_FOLDER")
 	if binFolderPath == "" {
 		binFolderPath = "bin"
 	}
@@ -154,14 +154,14 @@ func getBaseDir() string {
 
 // GetDBFolderPath returns the path to the database folder based on environment variables or platform defaults.
 func GetDBFolderPath() string {
-	dbFolderPath := os.Getenv("ALREEF_DB_FOLDER")
+	dbFolderPath := os.Getenv("VEILO_DB_FOLDER")
 	if dbFolderPath != "" {
 		return dbFolderPath
 	}
 	if runtime.GOOS == "windows" {
 		return getBaseDir()
 	}
-	return "/etc/alreef"
+	return "/etc/veilo"
 }
 
 // GetDBPath returns the full path to the database file.
@@ -171,7 +171,7 @@ func GetDBPath() string {
 
 // GetUpdateStatusFilePath returns the path to the panel self-update status
 // file update.sh writes on completion. It lives beside the database, outside
-// ALREEF_MAIN_FOLDER, so it survives an update regardless of what happens to
+// VEILO_MAIN_FOLDER, so it survives an update regardless of what happens to
 // that folder.
 func GetUpdateStatusFilePath() string {
 	return filepath.Join(GetDBFolderPath(), "update-status.json")
@@ -179,7 +179,7 @@ func GetUpdateStatusFilePath() string {
 
 // GetDBKind returns the configured database backend: "sqlite" (default) or "postgres".
 func GetDBKind() string {
-	v := strings.ToLower(strings.TrimSpace(os.Getenv("ALREEF_DB_TYPE")))
+	v := strings.ToLower(strings.TrimSpace(os.Getenv("VEILO_DB_TYPE")))
 	switch v {
 	case "postgres", "postgresql", "pg":
 		return "postgres"
@@ -188,9 +188,9 @@ func GetDBKind() string {
 	}
 }
 
-// GetDBDSN returns the PostgreSQL DSN from ALREEF_DB_DSN. Empty for sqlite.
+// GetDBDSN returns the PostgreSQL DSN from VEILO_DB_DSN. Empty for sqlite.
 func GetDBDSN() string {
-	return strings.TrimSpace(os.Getenv("ALREEF_DB_DSN"))
+	return strings.TrimSpace(os.Getenv("VEILO_DB_DSN"))
 }
 
 // GetNodeTokenEncryptionMode returns off, migration, or required. Explicit
@@ -200,18 +200,18 @@ func GetNodeTokenEncryptionMode() string {
 }
 
 // GetNodeTokenKeyFile returns the mode-0600 keyring path, configurable through
-// ALREEF_NODE_TOKEN_KEY_FILE.
+// VEILO_NODE_TOKEN_KEY_FILE.
 func GetNodeTokenKeyFile() string {
-	if p := strings.TrimSpace(os.Getenv("ALREEF_NODE_TOKEN_KEY_FILE")); p != "" {
+	if p := strings.TrimSpace(os.Getenv("VEILO_NODE_TOKEN_KEY_FILE")); p != "" {
 		return p
 	}
-	return "/etc/alreef/node_token_key.json"
+	return "/etc/veilo/node_token_key.json"
 }
 
 // GetNodeTokenKeyEnv returns the name of the env var holding a single base64
 // 32-byte node-token key (secondary to the key file). Empty value => unused.
 func GetNodeTokenKeyEnv() string {
-	return "ALREEF_NODE_TOKEN_KEY"
+	return "VEILO_NODE_TOKEN_KEY"
 }
 
 // GetEnvFilePaths returns the candidate service environment file paths (the file
@@ -221,15 +221,15 @@ func GetEnvFilePaths() []string {
 		return nil
 	}
 	return []string{
-		"/etc/default/alreef",
-		"/etc/conf.d/alreef",
-		"/etc/sysconfig/alreef",
+		"/etc/default/veilo",
+		"/etc/conf.d/veilo",
+		"/etc/sysconfig/veilo",
 	}
 }
 
 // GetLogFolder returns the path to the log folder based on environment variables or platform defaults.
 func GetLogFolder() string {
-	logFolderPath := os.Getenv("ALREEF_LOG_FOLDER")
+	logFolderPath := os.Getenv("VEILO_LOG_FOLDER")
 	if logFolderPath != "" {
 		return logFolderPath
 	}
@@ -237,12 +237,12 @@ func GetLogFolder() string {
 	// scatters a log/ directory through the source tree (one per tested package).
 	// Redirect test runs to a shared temp folder so the source tree stays clean.
 	if testing.Testing() {
-		return filepath.Join(os.TempDir(), "alreef-ui-test-log")
+		return filepath.Join(os.TempDir(), "veilo-test-log")
 	}
 	if runtime.GOOS == "windows" {
 		return filepath.Join(".", "log")
 	}
-	return "/var/log/alreef"
+	return "/var/log/veilo"
 }
 
 func copyFile(src, dst string) error {
@@ -270,10 +270,10 @@ func init() {
 	if runtime.GOOS != "windows" {
 		return
 	}
-	if os.Getenv("ALREEF_DB_FOLDER") != "" {
+	if os.Getenv("VEILO_DB_FOLDER") != "" {
 		return
 	}
-	oldDBFolder := "/etc/alreef"
+	oldDBFolder := "/etc/veilo"
 	oldDBPath := fmt.Sprintf("%s/%s.db", oldDBFolder, GetName())
 	newDBFolder := GetDBFolderPath()
 	newDBPath := fmt.Sprintf("%s/%s.db", newDBFolder, GetName())

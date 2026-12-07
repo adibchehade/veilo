@@ -1,17 +1,17 @@
 ---
 title: Troubleshooting
-description: Fix common alreef-ui problems — the panel won't start, 502 errors, certificate issues, and clients that can't connect.
+description: Fix common veilo problems — the panel won't start, 502 errors, certificate issues, and clients that can't connect.
 icon: Wrench
 ---
 
 A checklist for the most common issues. When in doubt, raise the log level
-(`ALREEF_LOG_LEVEL=debug`) and check the panel and Xray logs.
+(`VEILO_LOG_LEVEL=debug`) and check the panel and Xray logs.
 
 ## The panel won't start
 
-- Check the service status and logs (`alreef` menu → status/logs).
+- Check the service status and logs (`veilo` menu → status/logs).
 - Make sure the **panel port isn't already in use** by another service.
-- Verify the database path is writable (default `/etc/alreef/alreef.db`).
+- Verify the database path is writable (default `/etc/veilo/veilo.db`).
 
 ## Panel restart takes too long
 
@@ -22,7 +22,7 @@ A normal panel restart keeps the running Xray process. Each restart has a
 
 If a phase fails or overruns that budget, the panel exits with an error so its
 supervisor can restart it. This recovery can interrupt Xray sessions. On a
-systemd installation, inspect `journalctl -u alreef` for the phase and elapsed
+systemd installation, inspect `journalctl -u veilo` for the phase and elapsed
 time. Use a supervisor configured to restart the service after failures.
 
 ## 502 / panel unreachable behind a proxy
@@ -49,6 +49,6 @@ time. Use a supervisor configured to restart the service after failures.
 
 <Callout type="info">
   Still stuck? Search the
-  [GitHub issues](https://github.com/adibchehade/alreef-ui/issues) — your symptom has
+  [GitHub issues](https://github.com/adibchehade/veilo/issues) — your symptom has
   probably been seen before.
 </Callout>

@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestNodePresenceFencesAndCoverage(t *testing.T) {
@@ -126,7 +126,7 @@ func TestNodePresenceFencesAndCoverage(t *testing.T) {
 }
 
 func TestNodePresenceSurvivesPostgresAccountingFailure(t *testing.T) {
-	if os.Getenv("ALREEF_DB_TYPE") != database.DialectPostgres {
+	if os.Getenv("VEILO_DB_TYPE") != database.DialectPostgres {
 		t.Skip("requires PostgreSQL")
 	}
 	db, svc, snap, _ := sharedHomedSnapshotFixture(t, true)

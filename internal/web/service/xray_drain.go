@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // GetDrainedXrayTraffic reads the final sample through the normal accounting baseline.

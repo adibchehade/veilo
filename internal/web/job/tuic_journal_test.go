@@ -5,16 +5,16 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/dbtest"
-	"github.com/adibchehade/alreef-ui/v3/internal/tuic"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/adibchehade/veilo/v3/internal/tuic"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func TestTuicShutdownJournalSurvivesDatabaseFailureAndReplaysOnce(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("ALREEF_DB_FOLDER", dir)
-	dbtest.InitDB(t, filepath.Join(dir, "alreef.db"))
+	t.Setenv("VEILO_DB_FOLDER", dir)
+	dbtest.InitDB(t, filepath.Join(dir, "veilo.db"))
 	db := database.GetDB()
 	row := xray.ClientTraffic{Email: "journal@x", Enable: true}
 	if err := db.Create(&row).Error; err != nil {

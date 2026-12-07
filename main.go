@@ -1,4 +1,4 @@
-// Package main is the entry point for the alreef-ui web panel application.
+// Package main is the entry point for the veilo web panel application.
 // It initializes the database, web server, and handles command-line operations for managing the panel.
 package main
 
@@ -20,18 +20,18 @@ import (
 	"time"
 	_ "unsafe"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/crypto/nodetoken"
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/sub"
-	"github.com/adibchehade/alreef-ui/v3/internal/tunnelmonitor"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/sys"
-	"github.com/adibchehade/alreef-ui/v3/internal/web"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/global"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/panel"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/tgbot"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/crypto/nodetoken"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/sub"
+	"github.com/adibchehade/veilo/v3/internal/tunnelmonitor"
+	"github.com/adibchehade/veilo/v3/internal/util/sys"
+	"github.com/adibchehade/veilo/v3/internal/web"
+	"github.com/adibchehade/veilo/v3/internal/web/global"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service/panel"
+	"github.com/adibchehade/veilo/v3/internal/web/service/tgbot"
 
 	"github.com/joho/godotenv"
 	"github.com/op/go-logging"
@@ -75,7 +75,7 @@ func initNodeTokenCrypto() error {
 	return nil
 }
 
-// runWebServer initializes and starts the web server for the alreef-ui panel.
+// runWebServer initializes and starts the web server for the veilo panel.
 func runWebServer() {
 	log.Printf("Starting %v %v", config.GetName(), config.GetPanelVersion())
 
@@ -100,7 +100,7 @@ func runWebServer() {
 		logger.Info(line)
 	}
 
-	if os.Getenv("ALREEF_PPROF") == "true" {
+	if os.Getenv("VEILO_PPROF") == "true" {
 		go func() {
 			logger.Info("pprof profiling server listening on 127.0.0.1:6060")
 			if err := http.ListenAndServe("127.0.0.1:6060", nil); err != nil {
@@ -173,7 +173,7 @@ func runWebServer() {
 	monitorCfg := tunnelmonitor.ConfigFromEnv()
 	if monitorCfg.Enabled {
 		if monitorCfg.ProxyURL == "" {
-			logger.Warning("Tunnel health monitor enabled without ALREEF_TUNNEL_HEALTH_PROXY: the probe measures host connectivity, not the xray tunnel, so failures will restart xray without fixing host network issues")
+			logger.Warning("Tunnel health monitor enabled without VEILO_TUNNEL_HEALTH_PROXY: the probe measures host connectivity, not the xray tunnel, so failures will restart xray without fixing host network issues")
 		}
 
 		monitorCtx, cancel := context.WithCancel(context.Background())
@@ -573,7 +573,7 @@ func GetApiToken(getApiToken bool, tokenName, tokenScope string) {
 	fmt.Println("apiToken:", created.Token)
 }
 
-// migrateDb performs database migration operations for the alreef-ui panel.
+// migrateDb performs database migration operations for the veilo panel.
 func migrateDb() {
 	inboundService := service.InboundService{}
 
@@ -598,7 +598,7 @@ func migrateDb() {
 }
 
 // loadServiceEnvFile loads the systemd EnvironmentFile so CLI subcommands like
-// "alreef setting" hit the same database backend as the panel. godotenv.Load does
+// "veilo setting" hit the same database backend as the panel. godotenv.Load does
 // not override variables already in the environment, so it is a no-op for the
 // systemd-managed service.
 func loadServiceEnvFile() {
@@ -613,7 +613,7 @@ func loadServiceEnvFile() {
 	}
 }
 
-// main is the entry point of the alreef-ui application.
+// main is the entry point of the veilo application.
 // It parses command-line arguments to run the web server, migrate database, or update settings.
 func main() {
 	loadServiceEnvFile()
@@ -635,7 +635,7 @@ func main() {
 	var migrateRestore string
 	var migrateOut string
 	migrateDbCmd.StringVar(&migrateDsn, "dsn", "", "Destination PostgreSQL DSN (postgres://user:pass@host:port/db?sslmode=disable)")
-	migrateDbCmd.StringVar(&migrateSrc, "src", "", "Source SQLite file (defaults to the configured alreef.db)")
+	migrateDbCmd.StringVar(&migrateSrc, "src", "", "Source SQLite file (defaults to the configured veilo.db)")
 	migrateDbCmd.StringVar(&migrateDump, "dump", "", "Write a portable SQL text dump of --src to this file (.db -> .dump)")
 	migrateDbCmd.StringVar(&migrateRestore, "restore", "", "Rebuild a SQLite database from this SQL text dump (.dump -> .db); requires --out")
 	migrateDbCmd.StringVar(&migrateOut, "out", "", "Destination SQLite file for --restore (must not already exist)")
@@ -815,7 +815,7 @@ func commandHelp() string {
 	return `
 Commands:
     run            run web panel
-    migrate        migrate from other/old alreef
+    migrate        migrate from other/old veilo
     migrate-db     SQLite <-> .dump (--dump/--restore) or copy into PostgreSQL (--dsn)
     encrypt-tokens encrypt node bearer tokens with the configured active key
     setting        set settings
@@ -838,7 +838,7 @@ func installAmneziaWGKernelModule() {
 	if os.Geteuid() != 0 {
 		exe, err := os.Executable()
 		if err != nil || exe == "" {
-			exe = "/usr/local/alreef/alreef"
+			exe = "/usr/local/veilo/veilo"
 		}
 		fmt.Println("run as root: sudo " + exe + " install-awg-kernel")
 		return

@@ -1,6 +1,6 @@
 ---
 title: Migration
-description: Migrate to alreef-ui from alreef, between servers, or between alreef-ui versions.
+description: Migrate to veilo from veilo, between servers, or between veilo versions.
 icon: ArrowRightLeft
 ---
 
@@ -13,12 +13,12 @@ Moving to a new server is a database move:
 <Step>
 ### Back up the old server
 
-Copy the database (default `/etc/alreef/alreef.db`) and your certificates. See
+Copy the database (default `/etc/veilo/veilo.db`) and your certificates. See
 [Backup & restore](/docs/operations/backup-restore).
 </Step>
 
 <Step>
-### Install alreef-ui on the new server
+### Install veilo on the new server
 
 Use the same install method and a compatible version. See
 [Installation](/docs/guide/installation).
@@ -33,17 +33,17 @@ panel. Update any IP/domain-specific settings.
 
 </Steps>
 
-## Between alreef-ui versions
+## Between veilo versions
 
 Within the same backend, upgrading is usually just re-running the installer or
 pulling a new image — the panel migrates its own database. Across **major**
-versions, read the [release notes](https://github.com/adibchehade/alreef-ui/releases)
+versions, read the [release notes](https://github.com/adibchehade/veilo/releases)
 first and take a backup.
 
-## From alreef
+## From veilo
 
-Importing an older alreef panel's database directly into alreef-ui is **not
-supported** — the schemas differ. Install alreef-ui fresh and recreate
+Importing an older veilo panel's database directly into veilo is **not
+supported** — the schemas differ. Install veilo fresh and recreate
 inbounds/clients, exporting share links from the old panel as you go.
 
 <Callout type="warn">

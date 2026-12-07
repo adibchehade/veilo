@@ -12,17 +12,17 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	noderuntime "github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	noderuntime "github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 // Reuses the two-node cycle fixture, measuring the master's target-node merge
 // separately so outside ownership can vary without changing its reported workload.
 func TestNodeSnapshotSharedCacheScale(t *testing.T) {
-	if os.Getenv("ALREEF_SHARED_CACHE_BENCH") != "1" {
-		t.Skip("set ALREEF_SHARED_CACHE_BENCH=1 and ALREEF_SCALE_TEST=1 or PostgreSQL to measure")
+	if os.Getenv("VEILO_SHARED_CACHE_BENCH") != "1" {
+		t.Skip("set VEILO_SHARED_CACHE_BENCH=1 and VEILO_SCALE_TEST=1 or PostgreSQL to measure")
 	}
 	for _, n := range scaleSizes(t, 512, 4096) {
 		for _, sharing := range []string{"none", "mixed", "all"} {

@@ -1,7 +1,7 @@
 package job
 
 import (
-	"github.com/adibchehade/alreef-ui/v3/internal/eventbus"
+	"github.com/adibchehade/veilo/v3/internal/eventbus"
 
 	"github.com/shirou/gopsutil/v4/mem"
 )

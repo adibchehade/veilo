@@ -13,15 +13,15 @@ type pwaAsset struct {
 }
 
 var pwaAssets = map[string]pwaAsset{
-	"manifest.webmanifest":    {path: "dist/manifest.webmanifest", contentType: "application/manifest+json; charset=utf-8"},
-	"pwa-register.js":         {path: "dist/pwa-register.js", contentType: "application/javascript; charset=utf-8"},
-	"service-worker.js":       {path: "dist/service-worker.js", contentType: "application/javascript; charset=utf-8"},
-	"icons/alreef-ui-16.png":  {path: "dist/icons/alreef-ui-16.png", contentType: "image/png"},
-	"icons/alreef-ui-24.png":  {path: "dist/icons/alreef-ui-24.png", contentType: "image/png"},
-	"icons/alreef-ui-32.png":  {path: "dist/icons/alreef-ui-32.png", contentType: "image/png"},
-	"icons/alreef-ui-64.png":  {path: "dist/icons/alreef-ui-64.png", contentType: "image/png"},
-	"icons/alreef-ui-192.png": {path: "dist/icons/alreef-ui-192.png", contentType: "image/png"},
-	"icons/alreef-ui-512.png": {path: "dist/icons/alreef-ui-512.png", contentType: "image/png"},
+	"manifest.webmanifest": {path: "dist/manifest.webmanifest", contentType: "application/manifest+json; charset=utf-8"},
+	"pwa-register.js":      {path: "dist/pwa-register.js", contentType: "application/javascript; charset=utf-8"},
+	"service-worker.js":    {path: "dist/service-worker.js", contentType: "application/javascript; charset=utf-8"},
+	"icons/veilo-16.png":   {path: "dist/icons/veilo-16.png", contentType: "image/png"},
+	"icons/veilo-24.png":   {path: "dist/icons/veilo-24.png", contentType: "image/png"},
+	"icons/veilo-32.png":   {path: "dist/icons/veilo-32.png", contentType: "image/png"},
+	"icons/veilo-64.png":   {path: "dist/icons/veilo-64.png", contentType: "image/png"},
+	"icons/veilo-192.png":  {path: "dist/icons/veilo-192.png", contentType: "image/png"},
+	"icons/veilo-512.png":  {path: "dist/icons/veilo-512.png", contentType: "image/png"},
 }
 
 func servePWAAsset(c *gin.Context, assetName string) {

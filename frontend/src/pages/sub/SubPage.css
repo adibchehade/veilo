@@ -1,13 +1,13 @@
 .subscription-page {
-  --bg-page: #e6e8ec;
+  --bg-page: #f1f2f8;
   --bg-card: #ffffff;
   min-height: 100vh;
   background: var(--bg-page);
 }
 
 .subscription-page.is-dark {
-  --bg-page: #1a1b1f;
-  --bg-card: #23252b;
+  --bg-page: #11131f;
+  --bg-card: #191c2c;
 }
 
 .subscription-page.is-dark.is-ultra {

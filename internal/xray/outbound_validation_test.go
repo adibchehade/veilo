@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/link"
+	"github.com/adibchehade/veilo/v3/internal/util/link"
 )
 
 // TestValidateOutboundConfig_RejectsUnencryptedPublicVless covers xray-core
@@ -111,7 +111,7 @@ func TestValidateOutboundConfig_RejectsXhttpDownloadSettingsTheDialerPanicsOn(t 
 // look beside its own binary; the xray child finds a relative script in its bin folder.
 func TestValidateOutboundConfig_FindsANoiseScriptBesideTheXrayBinary(t *testing.T) {
 	bin := t.TempDir()
-	t.Setenv("ALREEF_BIN_FOLDER", bin)
+	t.Setenv("VEILO_BIN_FOLDER", bin)
 	t.Chdir(t.TempDir())
 	if err := os.WriteFile(filepath.Join(bin, "noise.lua"), []byte("function HandleNoise(plan) end\n"), 0o600); err != nil {
 		t.Fatalf("write script: %v", err)

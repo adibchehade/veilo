@@ -1,4 +1,4 @@
-// Package web provides the main web server implementation for the alreef-ui panel,
+// Package web provides the main web server implementation for the veilo panel,
 // including HTTP/HTTPS serving, routing, templates, and background job scheduling.
 package web
 
@@ -19,30 +19,30 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawgkern"
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawgnet"
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/eventbus"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/mtproto"
-	"github.com/adibchehade/alreef-ui/v3/internal/tuic"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/cronspec"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/sys"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/controller"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/job"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/locale"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/middleware"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/network"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/runtime"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/discord"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/email"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/panel"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/tgbot"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/wechat"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/websocket"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/amneziawgkern"
+	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/eventbus"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/mtproto"
+	"github.com/adibchehade/veilo/v3/internal/tuic"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/adibchehade/veilo/v3/internal/util/cronspec"
+	"github.com/adibchehade/veilo/v3/internal/util/sys"
+	"github.com/adibchehade/veilo/v3/internal/web/controller"
+	"github.com/adibchehade/veilo/v3/internal/web/job"
+	"github.com/adibchehade/veilo/v3/internal/web/locale"
+	"github.com/adibchehade/veilo/v3/internal/web/middleware"
+	"github.com/adibchehade/veilo/v3/internal/web/network"
+	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service/discord"
+	"github.com/adibchehade/veilo/v3/internal/web/service/email"
+	"github.com/adibchehade/veilo/v3/internal/web/service/panel"
+	"github.com/adibchehade/veilo/v3/internal/web/service/tgbot"
+	"github.com/adibchehade/veilo/v3/internal/web/service/wechat"
+	"github.com/adibchehade/veilo/v3/internal/web/websocket"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 
 	"github.com/gin-contrib/gzip"
 	"github.com/gin-contrib/sessions"
@@ -117,7 +117,7 @@ func EmbeddedDist() embed.FS {
 	return distFS
 }
 
-// Server represents the main web server for the alreef-ui panel with controllers, services, and scheduled jobs.
+// Server represents the main web server for the veilo panel with controllers, services, and scheduled jobs.
 type Server struct {
 	httpServer *http.Server
 	listener   net.Listener
@@ -239,7 +239,7 @@ func (s *Server) initRouter() (*gin.Engine, error) {
 		sessionOptions.MaxAge = sessionMaxAge * 60 // minutes -> seconds
 	}
 	store.Options(sessionOptions)
-	engine.Use(sessions.Sessions("alreef-ui", store))
+	engine.Use(sessions.Sessions("veilo", store))
 	engine.Use(func(c *gin.Context) {
 		c.Set("base_path", basePath)
 	})
@@ -632,9 +632,9 @@ func (s *Server) start(restartXray bool, startTgBot bool) (err error) {
 	}
 	if _, configured, envErr := config.GetPortOverride(); configured {
 		if envErr != nil {
-			logger.Warning("Ignoring invalid ALREEF_PORT; using configured web port:", port, envErr)
+			logger.Warning("Ignoring invalid VEILO_PORT; using configured web port:", port, envErr)
 		} else {
-			logger.Info("Using ALREEF_PORT override for web panel port:", port)
+			logger.Info("Using VEILO_PORT override for web panel port:", port)
 		}
 	}
 	listenAddr := net.JoinHostPort(listen, strconv.Itoa(port))
@@ -759,7 +759,7 @@ func (s *Server) start(restartXray bool, startTgBot bool) (err error) {
 		if err := s.tgbotService.TestConnection(); err != nil {
 			return fmt.Errorf("telegram API test failed: %w", err)
 		}
-		s.tgbotService.SendMsgToTgbotAdmins("✅ Test message from alreef-ui")
+		s.tgbotService.SendMsgToTgbotAdmins("✅ Test message from veilo")
 		return nil
 	})
 

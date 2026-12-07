@@ -27,9 +27,9 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { HttpUtil, LanguageManager } from '@/utils';
 import { FormField, rhfZodValidate } from '@/components/form/rhf';
 import { setMessageInstance } from '@/utils/messageBus';
-import SponsorSlot from '@/components/sponsor/SponsorSlot';
 import { pauseAnimationsUntilLeave, themeModeKey, useTheme } from '@/hooks/useTheme';
 import { LoginFormSchema, TwoFactorCodeSchema, type LoginFormValues } from '@/schemas/login';
+import veiloLogo from '@/assets/veilo-logo.svg';
 import './LoginPage.css';
 
 const HEADLINE_INTERVAL_MS = 2000;
@@ -183,8 +183,8 @@ export default function LoginPage() {
             ) : (
               <div className="login-card">
                 <div className="brand">
-                  <span className="brand-name">Alreef</span>
-                  <span className="brand-accent" aria-hidden="true" />
+                  <img className="brand-logo" src={veiloLogo} alt="" width={64} height={64} />
+                  <span className="brand-name">Veilo</span>
                 </div>
                 <h2 className="welcome">
                   <b key={headlineIndex}>{headlineWords[headlineIndex]}</b>
@@ -251,7 +251,6 @@ export default function LoginPage() {
                     </Form.Item>
                   </Form>
                 </FormProvider>
-                <SponsorSlot slot="login" variant="compact" className="login-sponsor" />
               </div>
             )}
           </div>

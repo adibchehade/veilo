@@ -3,7 +3,7 @@ package amneziawgnet
 import (
 	"net/netip"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/amneziawg"
+	"github.com/adibchehade/veilo/v3/internal/amneziawg"
 )
 
 // PeerIndex resolves a decapsulated connection's tunnel-internal source

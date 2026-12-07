@@ -19,10 +19,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/common"
-	wgutil "github.com/adibchehade/alreef-ui/v3/internal/util/wireguard"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/util/common"
+	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
 
 	"github.com/xtls/xray-core/app/proxyman"
 	"github.com/xtls/xray-core/app/proxyman/command"
@@ -1142,7 +1142,7 @@ func (x *XrayAPI) RemoveWireguardUsers(inboundTag, email string) error {
 
 // wireguardRemovalEmail labels the one peer about to go: the core removes by email
 // only, and all of a client's devices share theirs.
-const wireguardRemovalEmail = "alreef-ui-wireguard-peer-removal"
+const wireguardRemovalEmail = "veilo-wireguard-peer-removal"
 
 // RemoveWireguardPeer removes one peer by public key and leaves every other peer and
 // its session alone: it relabels the peer in place, then removes that label.

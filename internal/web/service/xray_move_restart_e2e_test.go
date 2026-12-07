@@ -13,10 +13,10 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/inboundmove"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/logger"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/inboundmove"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 func prepareXrayMoveE2E(t *testing.T) *gorm.DB {
@@ -27,8 +27,8 @@ func prepareXrayMoveE2E(t *testing.T) *gorm.DB {
 	}
 	db := initTrafficTestDB(t)
 	dir := t.TempDir()
-	t.Setenv("ALREEF_BIN_FOLDER", dir)
-	t.Setenv("ALREEF_LOG_FOLDER", dir)
+	t.Setenv("VEILO_BIN_FOLDER", dir)
+	t.Setenv("VEILO_LOG_FOLDER", dir)
 	if err := os.Symlink(bin, filepath.Join(dir, xray.GetBinaryName())); err != nil {
 		t.Fatal(err)
 	}

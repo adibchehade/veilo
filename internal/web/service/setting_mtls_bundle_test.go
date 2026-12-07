@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
 )
 
 func mustNodeCAPEM(t *testing.T, name string) string {

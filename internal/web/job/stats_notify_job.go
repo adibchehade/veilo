@@ -1,8 +1,8 @@
 package job
 
 import (
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service"
-	"github.com/adibchehade/alreef-ui/v3/internal/web/service/tgbot"
+	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/adibchehade/veilo/v3/internal/web/service/tgbot"
 )
 
 // LoginStatus represents the status of a login attempt.

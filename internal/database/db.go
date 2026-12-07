@@ -22,12 +22,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/config"
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/crypto"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/maskcompat"
-	"github.com/adibchehade/alreef-ui/v3/internal/util/random"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/util/crypto"
+	"github.com/adibchehade/veilo/v3/internal/util/maskcompat"
+	"github.com/adibchehade/veilo/v3/internal/util/random"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 
 	"github.com/mattn/go-sqlite3"
 	"gorm.io/driver/postgres"
@@ -65,7 +65,7 @@ func Dialect() string {
 	return db.Name()
 }
 
-const sqliteBackupDirPrefix = ".alreef-backup-"
+const sqliteBackupDirPrefix = ".veilo-backup-"
 
 func allModels() []any {
 	return []any{
@@ -1931,7 +1931,7 @@ func resetIpLimitsWithoutFail2ban() error {
 	}
 
 	// An explicit enforcement choice can change independently of client limits.
-	if _, configured := os.LookupEnv("ALREEF_ENABLE_FAIL2BAN"); configured {
+	if _, configured := os.LookupEnv("VEILO_ENABLE_FAIL2BAN"); configured {
 		return db.Create(&model.HistoryOfSeeders{SeederName: "ResetIpLimitNoFail2ban"}).Error
 	}
 
@@ -2013,7 +2013,7 @@ const (
 // fail2banEnforcementState separates "fail2ban is not installed" from "the probe
 // itself failed", so a transient failure never drives an irreversible cleanup.
 func fail2banEnforcementState() (fail2banState, error) {
-	if v, ok := os.LookupEnv("ALREEF_ENABLE_FAIL2BAN"); ok && v != "true" {
+	if v, ok := os.LookupEnv("VEILO_ENABLE_FAIL2BAN"); ok && v != "true" {
 		return fail2banAbsent, nil
 	}
 	if runtime.GOOS == "windows" {
@@ -3588,7 +3588,7 @@ func openDB(dbPath string, initialize bool, lease *MaintenanceLease, finish func
 	case "postgres":
 		dsn := config.GetDBDSN()
 		if dsn == "" {
-			return errors.New("ALREEF_DB_TYPE=postgres but ALREEF_DB_DSN is empty")
+			return errors.New("VEILO_DB_TYPE=postgres but VEILO_DB_DSN is empty")
 		}
 		db, err = openPostgresWithRetry(dsn, c)
 		if err != nil {
@@ -3622,8 +3622,8 @@ func openDB(dbPath string, initialize bool, lease *MaintenanceLease, finish func
 			"PRAGMA journal_mode=" + journal,
 			"PRAGMA busy_timeout=10000",
 			"PRAGMA synchronous=" + sync,
-			fmt.Sprintf("PRAGMA cache_size=-%d", envInt("ALREEF_DB_CACHE_MB", 32)*1024),
-			fmt.Sprintf("PRAGMA mmap_size=%d", int64(envInt("ALREEF_DB_MMAP_MB", 256))*1024*1024),
+			fmt.Sprintf("PRAGMA cache_size=-%d", envInt("VEILO_DB_CACHE_MB", 32)*1024),
+			fmt.Sprintf("PRAGMA mmap_size=%d", int64(envInt("VEILO_DB_MMAP_MB", 256))*1024*1024),
 			"PRAGMA temp_store=MEMORY",
 		}
 		for _, p := range pragmas {
@@ -3640,11 +3640,11 @@ func openDB(dbPath string, initialize bool, lease *MaintenanceLease, finish func
 	var maxOpen, maxIdle int
 	switch config.GetDBKind() {
 	case "postgres":
-		maxOpen = envInt("ALREEF_DB_MAX_OPEN_CONNS", 25)
-		maxIdle = envInt("ALREEF_DB_MAX_IDLE_CONNS", 25)
+		maxOpen = envInt("VEILO_DB_MAX_OPEN_CONNS", 25)
+		maxIdle = envInt("VEILO_DB_MAX_IDLE_CONNS", 25)
 	default:
-		maxOpen = envInt("ALREEF_DB_MAX_OPEN_CONNS", 8)
-		maxIdle = envInt("ALREEF_DB_MAX_IDLE_CONNS", 4)
+		maxOpen = envInt("VEILO_DB_MAX_OPEN_CONNS", 8)
+		maxIdle = envInt("VEILO_DB_MAX_IDLE_CONNS", 4)
 	}
 	sqlDB.SetMaxOpenConns(maxOpen)
 	sqlDB.SetMaxIdleConns(maxIdle)
@@ -3783,7 +3783,7 @@ func restrictSQLiteFilePerms(dbPath string) error {
 }
 
 func sqliteJournalMode() string {
-	switch strings.ToUpper(strings.TrimSpace(os.Getenv("ALREEF_DB_JOURNAL_MODE"))) {
+	switch strings.ToUpper(strings.TrimSpace(os.Getenv("VEILO_DB_JOURNAL_MODE"))) {
 	case "DELETE":
 		return "DELETE"
 	default:
@@ -3817,7 +3817,7 @@ func cleanupSQLiteBackupDirs(dir string) error {
 }
 
 func sqliteSynchronous() string {
-	switch strings.ToUpper(strings.TrimSpace(os.Getenv("ALREEF_DB_SYNCHRONOUS"))) {
+	switch strings.ToUpper(strings.TrimSpace(os.Getenv("VEILO_DB_SYNCHRONOUS"))) {
 	case "OFF":
 		return "OFF"
 	case "NORMAL":

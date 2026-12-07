@@ -1,5 +1,5 @@
 // Package nodee2e drives a real master panel and a real node panel, each its own
-// process, through the node-sync paths. Gated by ALREEF_NODE_E2E_BINARY.
+// process, through the node-sync paths. Gated by VEILO_NODE_E2E_BINARY.
 package nodee2e
 
 import (
@@ -21,17 +21,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/database/model"
-	"github.com/adibchehade/alreef-ui/v3/internal/xray"
+	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/adibchehade/veilo/v3/internal/xray"
 )
 
 const settleTimeout = 30 * time.Second
 
 func panelBinary(t *testing.T) string {
 	t.Helper()
-	bin := os.Getenv("ALREEF_NODE_E2E_BINARY")
+	bin := os.Getenv("VEILO_NODE_E2E_BINARY")
 	if bin == "" {
-		t.Skip("ALREEF_NODE_E2E_BINARY not set; run `make node-e2e`")
+		t.Skip("VEILO_NODE_E2E_BINARY not set; run `make node-e2e`")
 	}
 	abs, err := filepath.Abs(bin)
 	if err != nil {
@@ -84,16 +84,16 @@ func freePort(t *testing.T) int {
 
 func (p *panel) env() []string {
 	env := append(os.Environ(),
-		"ALREEF_DB_FOLDER="+filepath.Join(p.dir, "db"),
-		"ALREEF_LOG_FOLDER="+filepath.Join(p.dir, "log"),
-		"ALREEF_BIN_FOLDER="+filepath.Join(p.dir, "bin"),
-		"ALREEF_ENABLE_FAIL2BAN=false",
+		"VEILO_DB_FOLDER="+filepath.Join(p.dir, "db"),
+		"VEILO_LOG_FOLDER="+filepath.Join(p.dir, "log"),
+		"VEILO_BIN_FOLDER="+filepath.Join(p.dir, "bin"),
+		"VEILO_ENABLE_FAIL2BAN=false",
 		"MSYS_NO_PATHCONV=1",
 	)
 	if p.pgDSN != "" {
-		return append(env, "ALREEF_DB_TYPE=postgres", "ALREEF_DB_DSN="+p.pgDSN)
+		return append(env, "VEILO_DB_TYPE=postgres", "VEILO_DB_DSN="+p.pgDSN)
 	}
-	return append(env, "ALREEF_DB_TYPE=sqlite")
+	return append(env, "VEILO_DB_TYPE=sqlite")
 }
 
 func (p *panel) cli(args ...string) string {
@@ -136,13 +136,13 @@ func preparePanel(t *testing.T, bin, name string) *panel {
 			t.Fatal(err)
 		}
 	}
-	if dsn := os.Getenv("ALREEF_NODE_E2E_POSTGRES_DSN"); dsn != "" {
+	if dsn := os.Getenv("VEILO_NODE_E2E_POSTGRES_DSN"); dsn != "" {
 		p.pgDSN = newFixturePostgres(t, dsn)
 	}
 	p.cli("setting", "-username", "e2e", "-password", "e2e-pass", "-port", strconv.Itoa(p.port), "-webBasePath", "/")
 	db, closeDB := p.openDB(false)
 	defer closeDB()
-	if core := os.Getenv("ALREEF_NODE_E2E_XRAY_BINARY"); core != "" {
+	if core := os.Getenv("VEILO_NODE_E2E_XRAY_BINARY"); core != "" {
 		installFixtureCore(t, p, core)
 		p.corePort = freePort(t)
 		if err := db.Create(&model.Setting{Key: "xrayTemplateConfig", Value: fixtureXrayTemplate(p.corePort, 0)}).Error; err != nil {

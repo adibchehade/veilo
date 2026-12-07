@@ -1,6 +1,6 @@
-# Contributing to alreef-ui-docs
+# Contributing to veilo-docs
 
-Thanks for helping improve the alreef-ui documentation and product site!
+Thanks for helping improve the veilo documentation and product site!
 
 ## Prerequisites
 

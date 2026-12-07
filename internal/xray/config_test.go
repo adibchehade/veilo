@@ -3,7 +3,7 @@ package xray
 import (
 	"testing"
 
-	"github.com/adibchehade/alreef-ui/v3/internal/util/json_util"
+	"github.com/adibchehade/veilo/v3/internal/util/json_util"
 )
 
 func makeConfig() *Config {
