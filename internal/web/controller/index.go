@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/web/entity"
 	"github.com/adibchehade/veilo/v3/internal/web/middleware"
 	"github.com/adibchehade/veilo/v3/internal/web/service"
 	"github.com/adibchehade/veilo/v3/internal/web/service/panel"
