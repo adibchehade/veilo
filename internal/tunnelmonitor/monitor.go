@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/util/netproxy"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/util/netproxy"
 )
 
 const (

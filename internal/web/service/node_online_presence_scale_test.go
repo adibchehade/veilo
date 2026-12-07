@@ -11,8 +11,8 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 type presenceBenchQueries struct {

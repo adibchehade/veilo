@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/logger"
 
 	"github.com/mymmrac/telego"
 	"github.com/mymmrac/telego/telegoapi"

@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/logger"
 )
 
 // The REALITY watch checks a target from this server and, after realityWatchFailLimit failures

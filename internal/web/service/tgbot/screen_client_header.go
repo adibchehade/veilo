@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/util/common"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/util/common"
 )
 
 // A config with no quota reports unlimited rather than zero left, which a

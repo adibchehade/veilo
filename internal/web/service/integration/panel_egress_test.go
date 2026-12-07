@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/util/netproxy"
+	"github.com/veilonow/veilonow/v3/internal/util/netproxy"
 )
 
 func recordingProxy(t *testing.T, hits *int64) *httptest.Server {

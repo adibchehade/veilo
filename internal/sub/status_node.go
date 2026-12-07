@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
 )
 
 type statusNode struct {

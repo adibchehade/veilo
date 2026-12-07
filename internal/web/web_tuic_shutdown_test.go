@@ -14,12 +14,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/tuic"
-	"github.com/adibchehade/veilo/v3/internal/web/job"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/tuic"
+	"github.com/veilonow/veilonow/v3/internal/web/job"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 func TestGracefulShutdownPersistsFinalTuicTraffic(t *testing.T) {

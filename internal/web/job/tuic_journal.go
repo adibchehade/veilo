@@ -11,8 +11,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/veilo/v3/internal/config"
-	"github.com/adibchehade/veilo/v3/internal/tuic"
+	"github.com/veilonow/veilonow/v3/internal/config"
+	"github.com/veilonow/veilonow/v3/internal/tuic"
 )
 
 var tuicJournalMu sync.Mutex

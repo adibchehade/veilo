@@ -5,8 +5,8 @@ import (
 	"encoding/base64"
 	"net/http"
 
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/web/session"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/web/session"
 
 	"github.com/gin-gonic/gin"
 )

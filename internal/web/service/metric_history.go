@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/config"
-	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/config"
+	"github.com/veilonow/veilonow/v3/internal/logger"
 )
 
 // MetricSample is one point of any time-series we keep in memory.

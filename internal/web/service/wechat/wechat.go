@@ -14,9 +14,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/veilo/v3/internal/util/netsafe"
-	"github.com/adibchehade/veilo/v3/internal/web/locale"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/util/netsafe"
+	"github.com/veilonow/veilonow/v3/internal/web/locale"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
 )
 
 var (

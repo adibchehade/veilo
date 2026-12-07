@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // An excluded inbound keeps serving its clients, so every renderer must drop

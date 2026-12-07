@@ -13,8 +13,8 @@ import (
 	"github.com/xtls/xray-core/infra/conf"
 	"github.com/xtls/xray-core/transport/internet"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // The JSON subscription hands a MASQUE client a masque outbound that authenticates

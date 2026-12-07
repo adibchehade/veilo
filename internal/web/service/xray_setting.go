@@ -13,10 +13,10 @@ import (
 
 	"github.com/robfig/cron/v3"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/util/common"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/util/common"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // XraySettingService provides business logic for Xray configuration management.

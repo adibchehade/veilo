@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
 )
 
 func TestPersistConfigWritesCurrentSnapshot(t *testing.T) {

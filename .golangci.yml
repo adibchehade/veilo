@@ -46,7 +46,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/adibchehade/veilo
+        - github.com/veilonow/veilonow
   exclusions:
     paths:
       - frontend

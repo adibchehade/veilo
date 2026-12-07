@@ -4,9 +4,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // Nothing archives or cleans up when a client is deleted, so without this run the history

@@ -3,8 +3,8 @@ package service
 import (
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 func TestUpdateInbound_PersistsExcludeFromSub(t *testing.T) {

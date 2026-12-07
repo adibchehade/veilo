@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
-	"github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/util/wireguard"
 )
 
 // egressPortBound reports whether the egress server's Port accepts TCP.

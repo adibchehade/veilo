@@ -24,8 +24,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // TestPairedProductionMixedCreate runs the #7410 topology against real receivers.

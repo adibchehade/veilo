@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // A single getSubs entry can hold several links (one per host of an inbound)

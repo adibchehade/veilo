@@ -3,8 +3,8 @@ package database
 import (
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/testpg"
 )
 
 func TestMigrateNodeClientTrafficDippedWhileFrozenColumn(t *testing.T) {

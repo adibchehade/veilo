@@ -8,13 +8,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
-	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/testpg"
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/amneziawgnet"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	xuilogger "github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/testpg"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 
 	"github.com/op/go-logging"
 )

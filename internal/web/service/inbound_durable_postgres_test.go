@@ -8,9 +8,9 @@ import (
 	"github.com/op/go-logging"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	xuilogger "github.com/veilonow/veilonow/v3/internal/logger"
 )
 
 func durablePostgresDB(t *testing.T) *gorm.DB {

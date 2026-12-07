@@ -13,15 +13,15 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
-	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
-	"github.com/adibchehade/veilo/v3/internal/config"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/tuic"
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
-	"github.com/adibchehade/veilo/v3/internal/util/maskcompat"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/amneziawgnet"
+	"github.com/veilonow/veilonow/v3/internal/config"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/tuic"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/util/maskcompat"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 var (

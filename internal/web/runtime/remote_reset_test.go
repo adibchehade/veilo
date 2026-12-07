@@ -9,7 +9,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // The master replays a node's reset backlog through the node's bulk endpoint.

@@ -1,8 +1,8 @@
 package service
 
 import (
-	"github.com/adibchehade/veilo/v3/internal/web/runtime"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/web/runtime"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // LocalRuntimeDeps bridges the local runtime to the core this service owns.

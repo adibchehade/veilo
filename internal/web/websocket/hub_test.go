@@ -9,7 +9,7 @@ import (
 
 	"github.com/op/go-logging"
 
-	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
+	xuilogger "github.com/veilonow/veilonow/v3/internal/logger"
 )
 
 func TestMain(m *testing.M) {

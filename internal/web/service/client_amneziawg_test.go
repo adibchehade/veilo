@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // AmneziaWG's own kernel interface Address is exactly the configured

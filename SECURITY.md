@@ -12,9 +12,6 @@ repository's **Security** tab and click **Report a vulnerability**. Include
 the affected veilo version, reproduction steps, and the impact you see.
 You will receive replies in the advisory thread.
 
-If you cannot use GitHub's private reporting, email the security contact
-at adibchehade@gmail.com.
-
 There is no bug-bounty program. Fixes ship in the next release, and the
 advisory is published after a fixed version is available.
 

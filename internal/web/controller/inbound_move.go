@@ -10,9 +10,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/veilo/v3/internal/database/inboundmove"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
-	"github.com/adibchehade/veilo/v3/internal/web/session"
+	"github.com/veilonow/veilonow/v3/internal/database/inboundmove"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/web/session"
 )
 
 type InboundMoveInput struct {

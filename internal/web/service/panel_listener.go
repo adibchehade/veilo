@@ -3,11 +3,11 @@ package service
 import (
 	"strconv"
 
-	"github.com/adibchehade/veilo/v3/internal/config"
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/util/common"
-	"github.com/adibchehade/veilo/v3/internal/web/entity"
+	"github.com/veilonow/veilonow/v3/internal/config"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/util/common"
+	"github.com/veilonow/veilonow/v3/internal/web/entity"
 
 	"gorm.io/gorm"
 )

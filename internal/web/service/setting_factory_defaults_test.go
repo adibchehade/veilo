@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/util/reflect_util"
-	"github.com/adibchehade/veilo/v3/internal/web/entity"
+	"github.com/veilonow/veilonow/v3/internal/util/reflect_util"
+	"github.com/veilonow/veilonow/v3/internal/web/entity"
 )
 
 func allSettingJSONTags(t *testing.T) map[string]bool {

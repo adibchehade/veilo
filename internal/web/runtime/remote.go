@@ -21,16 +21,16 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
-	"github.com/adibchehade/veilo/v3/internal/crypto/nodetoken"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
-	"github.com/adibchehade/veilo/v3/internal/util/netsafe"
-	"github.com/adibchehade/veilo/v3/internal/util/wirecodec"
-	"github.com/adibchehade/veilo/v3/internal/web/entity"
-	"github.com/adibchehade/veilo/v3/internal/web/snapshotdiag"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/crypto/nodetoken"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/util/netsafe"
+	"github.com/veilonow/veilonow/v3/internal/util/wirecodec"
+	"github.com/veilonow/veilonow/v3/internal/web/entity"
+	"github.com/veilonow/veilonow/v3/internal/web/snapshotdiag"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 const remoteHTTPTimeout = 10 * time.Second

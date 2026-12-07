@@ -50,7 +50,7 @@ Cross-building the Linux SQLite target from Windows (or vice versa) requires a s
 ## First-time setup
 
 ```bash
-git clone https://github.com/adibchehade/veilo.git
+git clone https://github.com/veilonow/veilonow.git
 cd veilo
 
 cp .env.example .env
@@ -321,6 +321,6 @@ must match the override, for example `VEILO_PORT: "8080"` with `ports: ["8080:80
 
 ## Issues
 
-- Bug reports and feature requests: [GitHub Issues](https://github.com/adibchehade/veilo/issues)
+- Bug reports and feature requests: [GitHub Issues](https://github.com/veilonow/veilonow/issues)
 
 Before filing a bug, include the OS, Go version, panel version (`/panel/api/server/status` or the dashboard footer), and the relevant excerpt from `veilo/veilo.log`.

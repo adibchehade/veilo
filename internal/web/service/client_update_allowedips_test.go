@@ -3,7 +3,7 @@ package service
 import (
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // seedDualProtocolClient creates a WireGuard inbound and an AmneziaWG inbound

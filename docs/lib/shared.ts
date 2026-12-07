@@ -8,15 +8,15 @@ export const docsContentRoute = '/llms.mdx/docs';
 // The veilo product repository — used for the navbar GitHub link,
 // build-time star/release stats, and install commands.
 export const productRepo = {
-  user: 'adibchehade',
-  repo: 'veilo',
+  user: 'veilonow',
+  repo: 'veilonow',
   branch: 'main',
 };
 
 // Where these docs live in the veilo monorepo — used for "Edit on GitHub" links.
 export const gitConfig = {
-  user: 'adibchehade',
-  repo: 'veilo',
+  user: 'veilonow',
+  repo: 'veilonow',
   branch: 'main',
   docsDir: 'docs/content/docs',
 };

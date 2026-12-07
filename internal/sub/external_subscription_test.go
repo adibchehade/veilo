@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // allowLoopbackProvider lets a test serve its provider from httptest on 127.0.0.1, which

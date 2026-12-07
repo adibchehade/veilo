@@ -11,9 +11,9 @@ import (
 	"testing"
 	"unicode/utf16"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // Discord's published caps, pinned here and not read from the package so the

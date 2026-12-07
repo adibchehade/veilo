@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	"github.com/adibchehade/veilo/v3/internal/util/sys"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/util/sys"
 )
 
 func TestContainerStatusOnlyOverridesCPUSwapAndUptime(t *testing.T) {

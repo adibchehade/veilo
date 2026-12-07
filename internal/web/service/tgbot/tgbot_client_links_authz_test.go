@@ -5,12 +5,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/web/global"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/web/global"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 
 	"github.com/mymmrac/telego"
 )

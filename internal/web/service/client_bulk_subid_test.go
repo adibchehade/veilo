@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 func TestBulkCreateAllocatesIndependentSubscriptionIDsAlongsideCreate(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
 
 	"github.com/mymmrac/telego"
 )

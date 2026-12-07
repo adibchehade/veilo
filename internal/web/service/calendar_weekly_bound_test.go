@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 func TestWeeklyRenewalSearchFailsClosed(t *testing.T) {

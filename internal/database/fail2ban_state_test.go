@@ -7,8 +7,8 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/config"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/config"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // stubFail2banClient puts a fail2ban-client on PATH whose exit code the test picks.

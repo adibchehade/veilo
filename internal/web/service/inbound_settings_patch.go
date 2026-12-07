@@ -7,9 +7,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/util/common"
-	"github.com/adibchehade/veilo/v3/internal/util/random"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/util/common"
+	"github.com/veilonow/veilonow/v3/internal/util/random"
 )
 
 // rawClientHeader captures only hot-path fields when scanning bystander client

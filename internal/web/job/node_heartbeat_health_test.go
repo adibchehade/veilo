@@ -8,11 +8,11 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/eventbus"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
-	"github.com/adibchehade/veilo/v3/internal/web/websocket"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/eventbus"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/web/websocket"
 )
 
 func TestHeartbeatPreservesHealthWhilePublisherIsBlocked(t *testing.T) {

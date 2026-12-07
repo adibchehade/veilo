@@ -11,13 +11,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/util/crypto"
-	"github.com/adibchehade/veilo/v3/internal/web/locale"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
-	"github.com/adibchehade/veilo/v3/internal/web/service/discord"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/util/crypto"
+	"github.com/veilonow/veilonow/v3/internal/web/locale"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/web/service/discord"
 )
 
 func TestValidateRegex(t *testing.T) {

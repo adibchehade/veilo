@@ -4,9 +4,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/util/common"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/util/common"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // NodeView is the browser/API read contract for nodes. Credentials are

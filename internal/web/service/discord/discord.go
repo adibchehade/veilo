@@ -14,13 +14,13 @@ import (
 	"time"
 	"unicode/utf16"
 
-	"github.com/adibchehade/veilo/v3/internal/web/locale"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/web/locale"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
 )
 
 const (
 	defaultDiscordBaseURL = "https://discord.com/api/v10"
-	discordUserAgent      = "DiscordBot (https://github.com/adibchehade/veilo, 3.x)"
+	discordUserAgent      = "DiscordBot (https://github.com/veilonow/veilonow, 3.x)"
 
 	ColorGreen  = 0x2ECC71
 	ColorRed    = 0xE74C3C

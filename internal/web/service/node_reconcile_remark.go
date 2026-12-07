@@ -8,12 +8,12 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/inboundmove"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/util/wirecodec"
-	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/inboundmove"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/util/wirecodec"
+	"github.com/veilonow/veilonow/v3/internal/web/runtime"
 )
 
 var ErrInboundDeleteFence = errors.New("inbound remark deferred: receiver scope is ambiguous or contains a pending client")

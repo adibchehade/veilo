@@ -10,11 +10,11 @@ import (
 	"github.com/op/go-logging"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/testpg"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	xuilogger "github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/testpg"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
 )
 
 func TestClientIpWritersPreserveCanonicalBytes(t *testing.T) {

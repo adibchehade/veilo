@@ -3,8 +3,8 @@ package database
 import (
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/config"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/config"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 func TestNodeDownNotifiedSeederMarksOfflineNodesAnnounced(t *testing.T) {

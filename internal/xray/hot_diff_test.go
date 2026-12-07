@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	xuilogger "github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	xuilogger "github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
 
 	"github.com/op/go-logging"
 	"github.com/xtls/xray-core/proxy/shadowsocks"

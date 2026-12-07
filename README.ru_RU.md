@@ -8,12 +8,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/adibchehade/veilo/releases"><img src="https://img.shields.io/github/v/release/adibchehade/veilo" alt="Release"></a>
-  <a href="https://github.com/adibchehade/veilo/actions"><img src="https://img.shields.io/github/actions/workflow/status/adibchehade/veilo/release.yml.svg" alt="Build"></a>
-  <a href="#"><img src="https://img.shields.io/github/go-mod/go-version/adibchehade/veilo.svg" alt="GO Version"></a>
-  <a href="https://github.com/adibchehade/veilo/releases/latest"><img src="https://img.shields.io/github/downloads/adibchehade/veilo/total.svg" alt="Downloads"></a>
+  <a href="https://github.com/veilonow/veilonow/releases"><img src="https://img.shields.io/github/v/release/veilonow/veilonow" alt="Release"></a>
+  <a href="https://github.com/veilonow/veilonow/actions"><img src="https://img.shields.io/github/actions/workflow/status/veilonow/veilonow/release.yml.svg" alt="Build"></a>
+  <a href="#"><img src="https://img.shields.io/github/go-mod/go-version/veilonow/veilonow.svg" alt="GO Version"></a>
+  <a href="https://github.com/veilonow/veilonow/releases/latest"><img src="https://img.shields.io/github/downloads/veilonow/veilonow/total.svg" alt="Downloads"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.en.html"><img src="https://img.shields.io/badge/license-GPL%20V3-blue.svg?longCache=true" alt="License"></a>
-  <a href="https://pkg.go.dev/github.com/adibchehade/veilo/v3"><img src="https://pkg.go.dev/badge/github.com/adibchehade/veilo/v3.svg" alt="Go Reference"></a>
+  <a href="https://pkg.go.dev/github.com/veilonow/veilonow/v3"><img src="https://pkg.go.dev/badge/github.com/veilonow/veilonow/v3.svg" alt="Go Reference"></a>
   <a href="https://docs.veilonow.io"><img src="https://img.shields.io/badge/docs-docs.veilonow.io-22d3ee" alt="Documentation"></a>
 </p>
 
@@ -74,19 +74,19 @@
 ## Быстрый старт
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh)
+bash <(curl -Ls https://raw.githubusercontent.com/veilonow/veilonow/main/install.sh)
 ```
 
 Чтобы установить конкретную версию, добавьте её тег (например, `v3.7.0`):
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh) v3.7.0
+bash <(curl -Ls https://raw.githubusercontent.com/veilonow/veilonow/main/install.sh) v3.7.0
 ```
 
 Чтобы установить скользящую **dev**-сборку (новейший предварительный релиз по каждому коммиту из ветки `main`, а не стабильный релиз), передайте `dev-latest`:
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh) dev-latest
+bash <(curl -Ls https://raw.githubusercontent.com/veilonow/veilonow/main/install.sh) dev-latest
 ```
 
 Во время установки генерируются случайные имя пользователя, пароль и путь доступа. После установки выполните `veilo`, чтобы открыть меню управления, где можно запускать/останавливать сервис, просматривать или сбрасывать учётные данные для входа, управлять SSL-сертификатами и многое другое.
@@ -146,7 +146,7 @@ docker compose --profile postgres up -d
 Образ включает Fail2ban (включён по умолчанию) для применения **лимитов IP** по каждому клиенту. Fail2ban блокирует нарушителей с помощью `iptables`, что требует возможности `NET_ADMIN`. `docker-compose.yml` уже предоставляет её через `cap_add`; если вы вместо этого запускаете контейнер через `docker run`, добавьте возможности самостоятельно, иначе блокировки будут регистрироваться, но никогда не применяться:
 
 ```bash
-docker run -d --cap-add=NET_ADMIN --cap-add=NET_RAW ... ghcr.io/adibchehade/veilo
+docker run -d --cap-add=NET_ADMIN --cap-add=NET_RAW ... ghcr.io/veilonow/veilonow
 ```
 
 ## Переменные окружения
@@ -208,16 +208,16 @@ English · فارسی · العربية · 中文（简体） · 中文（繁體
 
 ## История звёзд
 
-<a href="https://www.star-history.com/?repos=adibchehade%2Fveilo&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=veilonow%2Fveilonow&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=adibchehade/veilo&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=adibchehade/veilo&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=adibchehade/veilo&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=veilonow/veilonow&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=veilonow/veilonow&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=veilonow/veilonow&type=date&legend=top-left" />
  </picture>
 </a>
 
 <p align="center">
- <a href="https://www.star-history.com/adibchehade/veilo">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=adibchehade/veilo&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=adibchehade/veilo&type=trending" /></picture>
+ <a href="https://www.star-history.com/veilonow/veilonow">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=veilonow/veilonow&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=veilonow/veilonow&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=veilonow/veilonow&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=veilonow/veilonow&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=veilonow/veilonow&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=veilonow/veilonow&type=trending" /></picture>
  </a>
 </p>

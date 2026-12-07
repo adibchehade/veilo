@@ -28,3 +28,4 @@ echo "Veilo rename done."
 
 # Final repo: adibchehade/veilo
 grep -rlI --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.rebrand "adibchehade/alreef-ui" . | xargs -r perl -pi -e 's#adibchehade/alreef-ui#adibchehade/veilo#g'
+grep -rlI --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.rebrand "adibchehade/veilo" . | xargs -r perl -pi -e 's#adibchehade/veilo#veilonow/veilonow#g'

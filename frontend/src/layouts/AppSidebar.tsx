@@ -44,7 +44,7 @@ import './AppSidebar.css';
 // Mac glyph to the Linux and Windows operators who are most of this panel's.
 const SHORTCUT_MODIFIER = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent) ? '⌘' : 'Ctrl';
 const DOCS_URL = 'https://docs.veilonow.io/';
-const REPO_URL = 'https://github.com/adibchehade/veilo';
+const REPO_URL = 'https://github.com/veilonow/veilonow';
 const LOGOUT_KEY = '__logout__';
 const RAIL_WIDTH = 72;
 const SIDER_WIDTH = 220;

@@ -17,11 +17,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/config"
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/util/version"
-	"github.com/adibchehade/veilo/v3/internal/web/global"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/config"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/util/version"
+	"github.com/veilonow/veilonow/v3/internal/web/global"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
 )
 
 // PanelService provides business logic for panel management operations.
@@ -41,7 +41,7 @@ type PanelUpdateInfo struct {
 }
 
 const (
-	panelUpdaterURL      = "https://raw.githubusercontent.com/adibchehade/veilo/main/update.sh"
+	panelUpdaterURL      = "https://raw.githubusercontent.com/veilonow/veilonow/main/update.sh"
 	maxPanelUpdaterBytes = 2 << 20
 	maxPanelReleaseBytes = 2 << 20
 	// devReleaseTag is the fixed-tag rolling pre-release the CI force-moves to the
@@ -437,9 +437,9 @@ func fetchLatestPanelVersion() (string, error) {
 // fetchPanelRelease fetches a release from GitHub. An empty tag resolves the
 // latest stable release; a non-empty tag (e.g. dev-latest) resolves that tag.
 func fetchPanelRelease(tag string) (*service.Release, error) {
-	url := "https://api.github.com/repos/adibchehade/veilo/releases/latest"
+	url := "https://api.github.com/repos/veilonow/veilonow/releases/latest"
 	if tag != "" {
-		url = "https://api.github.com/repos/adibchehade/veilo/releases/tags/" + tag
+		url = "https://api.github.com/repos/veilonow/veilonow/releases/tags/" + tag
 	}
 	client := (&service.SettingService{}).NewProxiedHTTPClient(10 * time.Second)
 	req, reqErr := http.NewRequestWithContext(context.Background(), http.MethodGet, url, nil)

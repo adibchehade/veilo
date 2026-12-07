@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 func TestUpdateTuicInboundResyncsBridgeOnTagRename(t *testing.T) {

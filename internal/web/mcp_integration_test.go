@@ -16,14 +16,14 @@ import (
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/robfig/cron/v3"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/sub"
-	"github.com/adibchehade/veilo/v3/internal/web/global"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
-	"github.com/adibchehade/veilo/v3/internal/web/service/panel"
-	"github.com/adibchehade/veilo/v3/internal/web/session"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/sub"
+	"github.com/veilonow/veilonow/v3/internal/web/global"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/web/service/panel"
+	"github.com/veilonow/veilonow/v3/internal/web/session"
 )
 
 func setMCPEnabled(t *testing.T, enabled bool) {

@@ -17,10 +17,10 @@ import (
 	"os"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/util/common"
-	"github.com/adibchehade/veilo/v3/internal/util/wireguard"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/util/common"
+	"github.com/veilonow/veilonow/v3/internal/util/wireguard"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
 )
 
 // WarpService provides business logic for Cloudflare WARP integration.

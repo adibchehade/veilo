@@ -3,9 +3,9 @@ package service
 import (
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/web/runtime"
 )
 
 // A node-backed inbound whose central tag carries the n<id>- prefix must

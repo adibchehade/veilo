@@ -11,8 +11,8 @@ export interface InstallOptions {
   webBasePath: string;
 }
 
-const REPO_RAW = 'https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh';
-const IMAGE = 'ghcr.io/adibchehade/veilo:latest';
+const REPO_RAW = 'https://raw.githubusercontent.com/veilonow/veilonow/main/install.sh';
+const IMAGE = 'ghcr.io/veilonow/veilonow:latest';
 
 function isLatest(version: string): boolean {
   const v = version.trim().toLowerCase();

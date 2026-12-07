@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // TestNodeSync walks one master/node pair per enrollment scope through every

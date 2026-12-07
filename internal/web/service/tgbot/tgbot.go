@@ -17,12 +17,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/eventbus"
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/util/common"
-	"github.com/adibchehade/veilo/v3/internal/web/global"
-	"github.com/adibchehade/veilo/v3/internal/web/locale"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/eventbus"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/util/common"
+	"github.com/veilonow/veilonow/v3/internal/web/global"
+	"github.com/veilonow/veilonow/v3/internal/web/locale"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
 
 	"github.com/mymmrac/telego"
 	ta "github.com/mymmrac/telego/telegoapi"

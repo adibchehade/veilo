@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/util/maskcompat"
+	"github.com/veilonow/veilonow/v3/internal/util/maskcompat"
 )
 
 // Outbound is the minimal shape we emit for each parsed link.

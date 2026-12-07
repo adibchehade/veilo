@@ -9,13 +9,13 @@ import (
 
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
-	"github.com/adibchehade/veilo/v3/internal/amneziawgkern"
-	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/amneziawgkern"
+	"github.com/veilonow/veilonow/v3/internal/amneziawgnet"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	wgutil "github.com/veilonow/veilonow/v3/internal/util/wireguard"
 )
 
 // A real X25519 pair, so PublicKeyFromPrivate agrees with the stored value.

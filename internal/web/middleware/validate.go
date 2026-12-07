@@ -10,7 +10,7 @@ import (
 	"github.com/gin-gonic/gin/binding"
 	"github.com/go-playground/validator/v10"
 
-	"github.com/adibchehade/veilo/v3/internal/web/entity"
+	"github.com/veilonow/veilonow/v3/internal/web/entity"
 )
 
 var validate = validator.New(validator.WithRequiredStructEnabled())

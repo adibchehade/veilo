@@ -14,7 +14,7 @@ import (
 
 	"github.com/apernet/quic-go"
 
-	"github.com/adibchehade/veilo/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/logger"
 )
 
 func TestEnsureStartsServerAndReconciles(t *testing.T) {

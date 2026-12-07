@@ -13,9 +13,9 @@ import (
 	"github.com/goccy/go-json"
 	yaml "github.com/goccy/go-yaml"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	wgutil "github.com/veilonow/veilonow/v3/internal/util/wireguard"
 )
 
 type SubClashService struct {

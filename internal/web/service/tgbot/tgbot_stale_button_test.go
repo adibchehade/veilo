@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 
 	"github.com/mymmrac/telego"
 )

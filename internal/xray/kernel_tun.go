@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
 )
 
 // ForceUserspaceWireGuardTun sets noKernelTun on every WireGuard outbound and returns the tags

@@ -21,10 +21,10 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	noderuntime "github.com/adibchehade/veilo/v3/internal/web/runtime"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	noderuntime "github.com/veilonow/veilonow/v3/internal/web/runtime"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 func snapshotSourceFixture(t *testing.T, n, inbounds int) (*gorm.DB, scaleDataset) {

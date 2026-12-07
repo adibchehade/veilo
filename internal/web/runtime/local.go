@@ -13,14 +13,14 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
-	"github.com/adibchehade/veilo/v3/internal/amneziawgkern"
-	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/mtproto"
-	"github.com/adibchehade/veilo/v3/internal/tuic"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/amneziawgkern"
+	"github.com/veilonow/veilonow/v3/internal/amneziawgnet"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/mtproto"
+	"github.com/veilonow/veilonow/v3/internal/tuic"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 type LocalDeps struct {

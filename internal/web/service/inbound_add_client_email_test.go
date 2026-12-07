@@ -3,7 +3,7 @@ package service
 import (
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // /clients/add refuses these emails and subIds, while /inbounds/add still

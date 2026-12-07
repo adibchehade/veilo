@@ -8,12 +8,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/adibchehade/veilo/releases"><img src="https://img.shields.io/github/v/release/adibchehade/veilo" alt="Release"></a>
-  <a href="https://github.com/adibchehade/veilo/actions"><img src="https://img.shields.io/github/actions/workflow/status/adibchehade/veilo/release.yml.svg" alt="Build"></a>
-  <a href="#"><img src="https://img.shields.io/github/go-mod/go-version/adibchehade/veilo.svg" alt="GO Version"></a>
-  <a href="https://github.com/adibchehade/veilo/releases/latest"><img src="https://img.shields.io/github/downloads/adibchehade/veilo/total.svg" alt="Downloads"></a>
+  <a href="https://github.com/veilonow/veilonow/releases"><img src="https://img.shields.io/github/v/release/veilonow/veilonow" alt="Release"></a>
+  <a href="https://github.com/veilonow/veilonow/actions"><img src="https://img.shields.io/github/actions/workflow/status/veilonow/veilonow/release.yml.svg" alt="Build"></a>
+  <a href="#"><img src="https://img.shields.io/github/go-mod/go-version/veilonow/veilonow.svg" alt="GO Version"></a>
+  <a href="https://github.com/veilonow/veilonow/releases/latest"><img src="https://img.shields.io/github/downloads/veilonow/veilonow/total.svg" alt="Downloads"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.en.html"><img src="https://img.shields.io/badge/license-GPL%20V3-blue.svg?longCache=true" alt="License"></a>
-  <a href="https://pkg.go.dev/github.com/adibchehade/veilo/v3"><img src="https://pkg.go.dev/badge/github.com/adibchehade/veilo/v3.svg" alt="Go Reference"></a>
+  <a href="https://pkg.go.dev/github.com/veilonow/veilonow/v3"><img src="https://pkg.go.dev/badge/github.com/veilonow/veilonow/v3.svg" alt="Go Reference"></a>
   <a href="https://docs.veilonow.io"><img src="https://img.shields.io/badge/docs-docs.veilonow.io-22d3ee" alt="Documentation"></a>
 </p>
 
@@ -74,19 +74,19 @@ Veilo 作为原始 Veilo 项目的增强分支（fork），增加了更广泛的
 ## 快速开始
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh)
+bash <(curl -Ls https://raw.githubusercontent.com/veilonow/veilonow/main/install.sh)
 ```
 
 若要安装特定版本，请在命令后附加对应的标签（例如 `v3.7.0`）：
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh) v3.7.0
+bash <(curl -Ls https://raw.githubusercontent.com/veilonow/veilonow/main/install.sh) v3.7.0
 ```
 
 若要安装滚动更新的 **dev** 版本（来自 `main` 的最新逐次提交预发布版本，而非稳定版本），请传入 `dev-latest`：
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/adibchehade/veilo/main/install.sh) dev-latest
+bash <(curl -Ls https://raw.githubusercontent.com/veilonow/veilonow/main/install.sh) dev-latest
 ```
 
 安装过程中会生成随机的用户名、密码和访问路径。安装完成后，运行 `veilo` 打开管理菜单，您可以在其中启动/停止服务、查看或重置登录凭据、管理 SSL 证书等。
@@ -146,7 +146,7 @@ docker compose --profile postgres up -d
 该镜像捆绑了 Fail2ban（默认启用），用于强制执行按客户端的 **IP 限制**。Fail2ban 使用 `iptables` 封禁违规者，这需要 `NET_ADMIN` 权限。`docker-compose.yml` 已通过 `cap_add` 授予该权限；如果您改用 `docker run` 启动容器，请自行添加这些权限，否则封禁只会被记录而永远不会生效：
 
 ```bash
-docker run -d --cap-add=NET_ADMIN --cap-add=NET_RAW ... ghcr.io/adibchehade/veilo
+docker run -d --cap-add=NET_ADMIN --cap-add=NET_RAW ... ghcr.io/veilonow/veilonow
 ```
 
 ## 环境变量
@@ -208,16 +208,16 @@ English · فارسی · العربية · 中文（简体） · 中文（繁體
 
 ## 星标历史
 
-<a href="https://www.star-history.com/?repos=adibchehade%2Fveilo&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=veilonow%2Fveilonow&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=adibchehade/veilo&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=adibchehade/veilo&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=adibchehade/veilo&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=veilonow/veilonow&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=veilonow/veilonow&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=veilonow/veilonow&type=date&legend=top-left" />
  </picture>
 </a>
 
 <p align="center">
- <a href="https://www.star-history.com/adibchehade/veilo">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=adibchehade/veilo&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=adibchehade/veilo&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=adibchehade/veilo&type=trending" /></picture>
+ <a href="https://www.star-history.com/veilonow/veilonow">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=veilonow/veilonow&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=veilonow/veilonow&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=veilonow/veilonow&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=veilonow/veilonow&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=veilonow/veilonow&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=veilonow/veilonow&type=trending" /></picture>
  </a>
 </p>

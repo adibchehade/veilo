@@ -3,7 +3,7 @@ package runtime
 import (
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // Only a later call for the same node pruned its pooled client, so a deleted

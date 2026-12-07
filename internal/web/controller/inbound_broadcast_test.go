@@ -15,14 +15,14 @@ import (
 	"github.com/robfig/cron/v3"
 	"gorm.io/gorm"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/web/entity"
-	"github.com/adibchehade/veilo/v3/internal/web/global"
-	"github.com/adibchehade/veilo/v3/internal/web/session"
-	"github.com/adibchehade/veilo/v3/internal/web/websocket"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/web/entity"
+	"github.com/veilonow/veilonow/v3/internal/web/global"
+	"github.com/veilonow/veilonow/v3/internal/web/session"
+	"github.com/veilonow/veilonow/v3/internal/web/websocket"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 type inboundBroadcastServer struct{ hub *websocket.Hub }

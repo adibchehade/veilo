@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
 )
 
 // Loyalsoldier and runetfreedom write "<hash>  geoip.dat"; FDeghy writes

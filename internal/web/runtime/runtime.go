@@ -3,7 +3,7 @@ package runtime
 import (
 	"context"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 // ClientApplyResult describes an acknowledged mutation. The direct peer retries its own downstream nodes.

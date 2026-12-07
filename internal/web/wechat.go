@@ -1,6 +1,6 @@
 package web
 
-import "github.com/adibchehade/veilo/v3/internal/web/job"
+import "github.com/veilonow/veilonow/v3/internal/web/job"
 
 func (s *Server) reloadWechatJobs() {
 	s.wechatScheduleMu.Lock()

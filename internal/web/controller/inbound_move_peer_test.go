@@ -16,12 +16,12 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/inboundmove"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/testpg"
-	"github.com/adibchehade/veilo/v3/internal/util/crypto"
-	"github.com/adibchehade/veilo/v3/internal/web/runtime"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/inboundmove"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/testpg"
+	"github.com/veilonow/veilonow/v3/internal/util/crypto"
+	"github.com/veilonow/veilonow/v3/internal/web/runtime"
 )
 
 func TestInboundMovePeerBindsReservationsToAuthenticatedIdentity(t *testing.T) {

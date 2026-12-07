@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/tuic"
+	"github.com/veilonow/veilonow/v3/internal/amneziawgnet"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/tuic"
 )
 
 // checkForwardedPortsConflict only ran from the AmneziaWG save path, so an

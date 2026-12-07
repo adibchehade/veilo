@@ -12,13 +12,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
-	"github.com/adibchehade/veilo/v3/internal/util/maskcompat"
-	"github.com/adibchehade/veilo/v3/internal/util/random"
-	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/util/maskcompat"
+	"github.com/veilonow/veilonow/v3/internal/util/random"
+	wgutil "github.com/veilonow/veilonow/v3/internal/util/wireguard"
 )
 
 //go:embed default.json

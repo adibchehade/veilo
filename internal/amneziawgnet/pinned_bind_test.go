@@ -9,7 +9,7 @@ import (
 
 	awgconn "github.com/amnezia-vpn/amneziawg-go/v3/conn"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
 )
 
 func TestParseListenAddr(t *testing.T) {

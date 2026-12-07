@@ -4,10 +4,10 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawgnet"
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
-	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/amneziawgnet"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
+	wgutil "github.com/veilonow/veilonow/v3/internal/util/wireguard"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 func amneziawgnetEgressPortForTest() int { return amneziawgnet.EgressPort() }

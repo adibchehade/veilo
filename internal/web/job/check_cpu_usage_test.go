@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/eventbus"
+	"github.com/veilonow/veilonow/v3/internal/eventbus"
 
 	"github.com/shirou/gopsutil/v4/cpu"
 )

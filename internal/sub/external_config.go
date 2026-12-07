@@ -8,11 +8,11 @@ import (
 
 	"github.com/goccy/go-json"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
-	"github.com/adibchehade/veilo/v3/internal/util/link"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/util/link"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
 )
 
 // externalLinkEntry is one client × external-link row resolved for a request.

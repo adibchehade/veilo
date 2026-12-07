@@ -11,8 +11,8 @@ import (
 
 	"github.com/gin-contrib/gzip"
 
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/web/snapshotdiag"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/web/snapshotdiag"
 )
 
 type brokenSnapshotResponse struct{ http.ResponseWriter }

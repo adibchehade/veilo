@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	wgutil "github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	wgutil "github.com/veilonow/veilonow/v3/internal/util/wireguard"
 )
 
 const (

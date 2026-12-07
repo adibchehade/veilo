@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
-	"github.com/adibchehade/veilo/v3/internal/util/wireguard"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/util/wireguard"
 )
 
 // TestPeerIndexLookupMatchesDeviceAllowedIPs catches Lookup attributing a

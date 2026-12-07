@@ -10,8 +10,8 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/adibchehade/veilo/v3/internal/util/common"
-	"github.com/adibchehade/veilo/v3/internal/util/cronspec"
+	"github.com/veilonow/veilonow/v3/internal/util/common"
+	"github.com/veilonow/veilonow/v3/internal/util/cronspec"
 )
 
 type Msg struct {

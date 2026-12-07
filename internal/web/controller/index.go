@@ -5,12 +5,12 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/web/middleware"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
-	"github.com/adibchehade/veilo/v3/internal/web/service/panel"
-	"github.com/adibchehade/veilo/v3/internal/web/service/tgbot"
-	"github.com/adibchehade/veilo/v3/internal/web/session"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/web/middleware"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/web/service/panel"
+	"github.com/veilonow/veilonow/v3/internal/web/service/tgbot"
+	"github.com/veilonow/veilonow/v3/internal/web/session"
 
 	"github.com/gin-gonic/gin"
 )

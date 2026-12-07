@@ -12,10 +12,10 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	noderuntime "github.com/adibchehade/veilo/v3/internal/web/runtime"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	noderuntime "github.com/veilonow/veilonow/v3/internal/web/runtime"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // Reuses the two-node cycle fixture, measuring the master's target-node merge

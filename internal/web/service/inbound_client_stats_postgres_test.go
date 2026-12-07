@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/testpg"
+	"github.com/veilonow/veilonow/v3/internal/testpg"
 )
 
 func TestClientStatsIdentitiesPostgres(t *testing.T) {

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/util/netsafe"
+	"github.com/veilonow/veilonow/v3/internal/util/netsafe"
 )
 
 // SanitizeHTTPURL validates and normalizes an http(s) URL without resolving

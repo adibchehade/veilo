@@ -2282,13 +2282,13 @@ _install_xui_service_unit() {
 # fails with "Failed to fetch veilo version"), and falls back to the API.
 resolve_latest_tag() {
     local url tag
-    url=$(curl -sSLI -o /dev/null -w '%{url_effective}' --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://github.com/adibchehade/veilo/releases/latest" 2>/dev/null)
+    url=$(curl -sSLI -o /dev/null -w '%{url_effective}' --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://github.com/veilonow/veilonow/releases/latest" 2>/dev/null)
     tag=${url##*/tag/}
     if [[ "$tag" != "$url" && -n "$tag" && "$tag" != "latest" ]]; then
         echo "$tag"
         return 0
     fi
-    curl -Ls --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://api.github.com/repos/adibchehade/veilo/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/'
+    curl -Ls --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://api.github.com/repos/veilonow/veilonow/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/'
 }
 
 # Releases publish <asset>.sha256 next to each archive. A mismatch or a failed
@@ -2327,7 +2327,7 @@ require_repo_files() {
     shift
     [[ "${ref}" == "main" ]] && return 0
     for name in "$@"; do
-        status=$(curl -sIL --retry 3 --connect-timeout 15 -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/adibchehade/veilo/${ref}/${name}")
+        status=$(curl -sIL --retry 3 --connect-timeout 15 -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/veilonow/veilonow/${ref}/${name}")
         if [[ "${status}" != "200" ]]; then
             echo -e "${red}${name} is not available for ${ref} (HTTP ${status})${plain}"
             echo -e "${red}Install a release that ships it, or 'dev' for the rolling build. Your existing installation has not been touched.${plain}"
@@ -2352,7 +2352,7 @@ install_veilo() {
             exit 1
         fi
         echo -e "Got veilo latest version: ${tag_version}, beginning the installation..."
-        curl -fLR --retry 5 --retry-delay 3 --connect-timeout 15 --speed-limit 1 --speed-time 300 -o ${xui_folder}-linux-$(arch).tar.gz https://github.com/adibchehade/veilo/releases/download/${tag_version}/veilo-linux-$(arch).tar.gz
+        curl -fLR --retry 5 --retry-delay 3 --connect-timeout 15 --speed-limit 1 --speed-time 300 -o ${xui_folder}-linux-$(arch).tar.gz https://github.com/veilonow/veilonow/releases/download/${tag_version}/veilo-linux-$(arch).tar.gz
         if [[ $? -ne 0 ]]; then
             echo -e "${red}Downloading veilo failed, please be sure that your server can access GitHub ${plain}"
             exit 1
@@ -2362,7 +2362,7 @@ install_veilo() {
             echo -e "${red}Downloaded veilo release archive is empty${plain}"
             exit 1
         fi
-        verify_release_checksum "https://github.com/adibchehade/veilo/releases/download/${tag_version}/veilo-linux-$(arch).tar.gz" "${xui_folder}-linux-$(arch).tar.gz"
+        verify_release_checksum "https://github.com/veilonow/veilonow/releases/download/${tag_version}/veilo-linux-$(arch).tar.gz" "${xui_folder}-linux-$(arch).tar.gz"
     else
         tag_version=$1
         # The rolling dev channel ships under a fixed, non-semver tag that is
@@ -2381,7 +2381,7 @@ install_veilo() {
             fi
         fi
 
-        url="https://github.com/adibchehade/veilo/releases/download/${tag_version}/veilo-linux-$(arch).tar.gz"
+        url="https://github.com/veilonow/veilonow/releases/download/${tag_version}/veilo-linux-$(arch).tar.gz"
         echo -e "Beginning to install veilo ${tag_version}"
         curl -fLR --retry 5 --retry-delay 3 --connect-timeout 15 --speed-limit 1 --speed-time 300 -o ${xui_folder}-linux-$(arch).tar.gz ${url}
         if [[ $? -ne 0 ]]; then
@@ -2408,7 +2408,7 @@ install_veilo() {
     require_repo_files "${script_ref}" "${required_files[@]}"
     local xui_script_temp="/usr/bin/veilo-temp.$$"
     rm -f "${xui_script_temp}"
-    curl -fLRo "${xui_script_temp}" "https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.sh"
+    curl -fLRo "${xui_script_temp}" "https://raw.githubusercontent.com/veilonow/veilonow/${script_ref}/veilo.sh"
     if [[ $? -ne 0 ]]; then
         rm -f "${xui_script_temp}"
         echo -e "${red}Failed to download veilo.sh${plain}"
@@ -2568,7 +2568,7 @@ install_veilo() {
     if [[ $release == "alpine" ]]; then
         xui_rc_temp="/etc/init.d/veilo.tmp.$$"
         rm -f "${xui_rc_temp}"
-        curl -fLRo "${xui_rc_temp}" "https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.rc"
+        curl -fLRo "${xui_rc_temp}" "https://raw.githubusercontent.com/veilonow/veilonow/${script_ref}/veilo.rc"
         if [[ $? -ne 0 ]]; then
             rm -f "${xui_rc_temp}"
             echo -e "${red}Failed to download veilo.rc${plain}"
@@ -2633,13 +2633,13 @@ install_veilo() {
             echo -e "${yellow}Service files not found in tar.gz, downloading from GitHub...${plain}"
             case "${release}" in
                 ubuntu | debian | armbian)
-                    service_unit_url="https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.service.debian"
+                    service_unit_url="https://raw.githubusercontent.com/veilonow/veilonow/${script_ref}/veilo.service.debian"
                     ;;
                 arch | manjaro | parch)
-                    service_unit_url="https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.service.arch"
+                    service_unit_url="https://raw.githubusercontent.com/veilonow/veilonow/${script_ref}/veilo.service.arch"
                     ;;
                 *)
-                    service_unit_url="https://raw.githubusercontent.com/adibchehade/veilo/${script_ref}/veilo.service.rhel"
+                    service_unit_url="https://raw.githubusercontent.com/veilonow/veilonow/${script_ref}/veilo.service.rhel"
                     ;;
             esac
 

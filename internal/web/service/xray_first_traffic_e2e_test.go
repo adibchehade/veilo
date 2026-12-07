@@ -18,8 +18,8 @@ import (
 	"github.com/google/uuid"
 	stats "github.com/xtls/xray-core/app/stats/command"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 func TestManagedXrayFirstTrafficAfterStartAndReplacement(t *testing.T) {

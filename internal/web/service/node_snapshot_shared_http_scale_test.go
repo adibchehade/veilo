@@ -23,11 +23,11 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	noderuntime "github.com/adibchehade/veilo/v3/internal/web/runtime"
-	"github.com/adibchehade/veilo/v3/internal/web/snapshotdiag"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	noderuntime "github.com/veilonow/veilonow/v3/internal/web/runtime"
+	"github.com/veilonow/veilonow/v3/internal/web/snapshotdiag"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // TestNodeSnapshotSharedHTTPScale is an opt-in A/B harness, not a CI latency gate.

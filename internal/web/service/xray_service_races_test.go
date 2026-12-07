@@ -14,8 +14,8 @@ import (
 	statscommand "github.com/xtls/xray-core/app/stats/command"
 	"google.golang.org/grpc"
 
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 type stubXrayStatsServer struct {

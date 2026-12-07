@@ -24,8 +24,8 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: |
-            adibchehade/veilo
-            ghcr.io/adibchehade/veilo
+            veilonow/veilonow
+            ghcr.io/veilonow/veilonow
           tags: |
             type=ref,event=branch
             type=ref,event=tag

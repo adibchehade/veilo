@@ -3,7 +3,7 @@ package controller
 import (
 	"strconv"
 
-	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
 
 	"github.com/gin-gonic/gin"
 )

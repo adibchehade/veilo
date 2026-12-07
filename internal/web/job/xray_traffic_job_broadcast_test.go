@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 func TestSplitMovedClientTraffics(t *testing.T) {

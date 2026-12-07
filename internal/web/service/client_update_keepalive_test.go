@@ -3,7 +3,7 @@ package service
 import (
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
 )
 
 func inboundKeepAlive(t *testing.T, inboundSvc *InboundService, ibId int, email string) int {

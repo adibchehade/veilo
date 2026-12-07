@@ -422,7 +422,7 @@ export default function SubscriptionGeneralTab({
                   <>
                     {t('pages.settings.subThemeDirDesc')}{' '}
                     <a
-                      href="https://github.com/adibchehade/veilo/blob/main/docs/custom-subscription-templates.md"
+                      href="https://github.com/veilonow/veilonow/blob/main/docs/custom-subscription-templates.md"
                       target="_blank"
                       rel="noopener noreferrer"
                     >

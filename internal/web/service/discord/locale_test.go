@@ -8,8 +8,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/eventbus"
-	"github.com/adibchehade/veilo/v3/internal/web/locale"
+	"github.com/veilonow/veilonow/v3/internal/eventbus"
+	"github.com/veilonow/veilonow/v3/internal/web/locale"
 )
 
 type fixedTgLang struct{}

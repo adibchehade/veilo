@@ -13,8 +13,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 func TestSendBanLogsFile(t *testing.T) {

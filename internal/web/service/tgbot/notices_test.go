@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/eventbus"
+	"github.com/veilonow/veilonow/v3/internal/eventbus"
 )
 
 // noticeServer records sendMessage/sendDocument/editMessageText with the visible body, so a test can

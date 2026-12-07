@@ -12,7 +12,7 @@ import (
 
 	"github.com/op/go-logging"
 
-	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/veilonow/veilonow/v3/internal/config"
 
 	"gopkg.in/natefinch/lumberjack.v2"
 )

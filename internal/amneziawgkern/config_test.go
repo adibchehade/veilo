@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/amneziawg"
+	"github.com/veilonow/veilonow/v3/internal/amneziawg"
 )
 
 func testInstance() amneziawg.Instance {

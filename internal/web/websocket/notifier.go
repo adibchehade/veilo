@@ -2,8 +2,8 @@
 package websocket
 
 import (
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/web/global"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/web/global"
 )
 
 // GetHub returns the global WebSocket hub instance.

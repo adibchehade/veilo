@@ -5,9 +5,9 @@ import (
 	"path"
 	"strings"
 
-	"github.com/adibchehade/veilo/v3/internal/web/entity"
-	"github.com/adibchehade/veilo/v3/internal/web/middleware"
-	"github.com/adibchehade/veilo/v3/internal/web/session"
+	"github.com/veilonow/veilonow/v3/internal/web/entity"
+	"github.com/veilonow/veilonow/v3/internal/web/middleware"
+	"github.com/veilonow/veilonow/v3/internal/web/session"
 
 	"github.com/gin-gonic/gin"
 )

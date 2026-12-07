@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/crypto/nodetoken"
-	"github.com/adibchehade/veilo/v3/internal/database/dbtest"
-	piaprotocol "github.com/adibchehade/veilo/v3/internal/pia"
+	"github.com/veilonow/veilonow/v3/internal/crypto/nodetoken"
+	"github.com/veilonow/veilonow/v3/internal/database/dbtest"
+	piaprotocol "github.com/veilonow/veilonow/v3/internal/pia"
 )
 
 type fakePiaAuth struct{ token string }

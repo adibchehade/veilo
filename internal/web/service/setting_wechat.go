@@ -7,12 +7,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/adibchehade/veilo/v3/internal/database"
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/eventbus"
-	"github.com/adibchehade/veilo/v3/internal/util/cronspec"
-	"github.com/adibchehade/veilo/v3/internal/util/netsafe"
-	"github.com/adibchehade/veilo/v3/internal/web/entity"
+	"github.com/veilonow/veilonow/v3/internal/database"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/eventbus"
+	"github.com/veilonow/veilonow/v3/internal/util/cronspec"
+	"github.com/veilonow/veilonow/v3/internal/util/netsafe"
+	"github.com/veilonow/veilonow/v3/internal/web/entity"
 )
 
 func (s *SettingService) GetWechatEnable() (bool, error) { return s.getBool("wechatEnable") }

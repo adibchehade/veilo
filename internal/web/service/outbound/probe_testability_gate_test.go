@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // A direct, DNS, loopback or blackhole outbound is not a tunnel, so the probe

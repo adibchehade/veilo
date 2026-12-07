@@ -3,9 +3,9 @@
 package job
 
 import (
-	"github.com/adibchehade/veilo/v3/internal/eventbus"
-	"github.com/adibchehade/veilo/v3/internal/logger"
-	"github.com/adibchehade/veilo/v3/internal/web/service"
+	"github.com/veilonow/veilonow/v3/internal/eventbus"
+	"github.com/veilonow/veilonow/v3/internal/logger"
+	"github.com/veilonow/veilonow/v3/internal/web/service"
 )
 
 // EventBus is set from web layer to publish events.

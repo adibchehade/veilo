@@ -3,7 +3,7 @@ package xray
 import (
 	"bytes"
 
-	"github.com/adibchehade/veilo/v3/internal/util/json_util"
+	"github.com/veilonow/veilonow/v3/internal/util/json_util"
 )
 
 // Config represents the complete Xray configuration structure.

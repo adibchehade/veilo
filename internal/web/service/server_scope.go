@@ -4,7 +4,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/adibchehade/veilo/v3/internal/util/sys"
+	"github.com/veilonow/veilonow/v3/internal/util/sys"
 )
 
 const containerHistoryPrefix = "lxc-v1/"

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adibchehade/veilo/v3/internal/config"
+	"github.com/veilonow/veilonow/v3/internal/config"
 
 	"github.com/gin-gonic/gin"
 )

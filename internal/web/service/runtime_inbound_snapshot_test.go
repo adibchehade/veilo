@@ -9,9 +9,9 @@ import (
 	"github.com/xtls/xray-core/core"
 	"github.com/xtls/xray-core/features/inbound"
 
-	"github.com/adibchehade/veilo/v3/internal/database/model"
-	"github.com/adibchehade/veilo/v3/internal/web/runtime"
-	"github.com/adibchehade/veilo/v3/internal/xray"
+	"github.com/veilonow/veilonow/v3/internal/database/model"
+	"github.com/veilonow/veilonow/v3/internal/web/runtime"
+	"github.com/veilonow/veilonow/v3/internal/xray"
 )
 
 // localRuntimeOnCore wires the panel's own runtime deps to an in-process core, whose
