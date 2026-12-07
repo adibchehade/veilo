@@ -31,10 +31,10 @@ export const telegramChannel = 'veilo_support';
 export const telegramChannelUrl = `https://t.me/${telegramChannel}`;
 
 // Support the developer — donation page with funding goals/targets.
-export const donateUrl = 'https://alreef.es/';
+export const donateUrl = 'https://veilonow.io/';
 
 // Public site origin, used for metadataBase / canonical URLs / OG images.
 // Defaults to the production domain, so the env var is optional. Use `||` (not
 // `??`) so an empty string — e.g. an unset `${{ vars.NEXT_PUBLIC_SITE_URL }}`
 // in CI — also falls back instead of shipping a blank origin.
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://docs.alreef.es';
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://docs.veilonow.io';

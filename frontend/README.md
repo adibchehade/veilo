@@ -242,7 +242,7 @@ Reusable components in `src/components/` are developed and documented in
 **Storybook** (`@storybook/react-vite`). It is a component workbench, not part
 of the shipped panel — nothing here is embedded into the Go binary. The built
 Storybook is published with the docs site at
-[docs.alreef.es/storybook](https://docs.alreef.es/storybook/) by
+[docs.veilonow.io/storybook](https://docs.veilonow.io/storybook/) by
 `.github/workflows/docs-deploy.yml`.
 
 ```sh
